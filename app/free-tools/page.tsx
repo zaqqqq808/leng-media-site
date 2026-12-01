@@ -4,6 +4,7 @@ import CalendlyPopupLink from '@/components/CalendlyPopupLink'
 import styles from './page.module.css'
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo'
 import JsonLd from '@/components/JsonLd'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 export const metadata = pageMetadata({
   title: 'Free Growth Tools – Leng Media',
@@ -99,7 +100,7 @@ export default function FreeTools() {
           <span className="section-label">// Want more?</span>
           <h2 className="section-title">Let&apos;s work<br />together.</h2>
           <p className={styles.ctaSub}>These are just the tools we give away. Imagine what we build for clients.</p>
-          <CalendlyPopupLink href="https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=Free+Tools" className="btn-primary" style={{marginTop:40,display:'inline-block'}}>Book a Call</CalendlyPopupLink>
+          <CalendlyPopupLink href={`${CALENDLY_INTRO}?utm_campaign=Free+Tools`} className="btn-primary" style={{marginTop:40,display:'inline-block'}}>Book a Call</CalendlyPopupLink>
         </ScrollReveal>
       </section>
     </>

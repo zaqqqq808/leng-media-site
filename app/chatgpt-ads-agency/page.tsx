@@ -7,6 +7,7 @@ import CalendlyPopupLink from '@/components/CalendlyPopupLink'
 import styles from './page.module.css'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd } from '@/lib/seo'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 export const metadata: Metadata = {
   title: 'ChatGPT Ads Agency | AI Ads Agency – Leng Media',
@@ -160,7 +161,7 @@ export default function ChatGPTAdsAgencyPage() {
           </p>
           <div className={styles.heroCtas}>
             <CalendlyPopupLink
-              href="https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=ChatGPT+Ads+Agency"
+              href={`${CALENDLY_INTRO}?utm_campaign=ChatGPT+Ads+Agency`}
               className={styles.heroBtn}
             >
               Book a Free Strategy Call
@@ -221,7 +222,7 @@ export default function ChatGPTAdsAgencyPage() {
       <div className={styles.midCta}>
         <p className={styles.midCtaText}>Ready to run ChatGPT ads for your brand?</p>
         <CalendlyPopupLink
-          href="https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=ChatGPT+Ads+Agency"
+          href={`${CALENDLY_INTRO}?utm_campaign=ChatGPT+Ads+Agency`}
           className={styles.midCtaBtn}
         >
           Book a Call
@@ -353,7 +354,7 @@ export default function ChatGPTAdsAgencyPage() {
           <h2 className="section-title">Be first on <em>ChatGPT.</em></h2>
           <p className={styles.ctaSub}>Book a free strategy call. We will map out exactly what a ChatGPT ad campaign looks like for your brand.</p>
           <CalendlyPopupLink
-            href="https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=ChatGPT+Ads+Agency"
+            href={`${CALENDLY_INTRO}?utm_campaign=ChatGPT+Ads+Agency`}
             className="btn-primary"
             style={{ fontSize: 12, padding: '18px 52px' }}
           >

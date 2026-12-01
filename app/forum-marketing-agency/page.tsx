@@ -6,9 +6,10 @@ import CalendlyPopupLink from '@/components/CalendlyPopupLink'
 import styles from './page.module.css'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, pageMetadata, SITE_URL } from '@/lib/seo'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 const PATH = '/forum-marketing-agency'
-const CALENDLY = 'https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=Forum+Marketing+Agency'
+const CALENDLY = `${CALENDLY_INTRO}?utm_campaign=Forum+Marketing+Agency`
 const LINK = { color: 'var(--neon)', textDecoration: 'underline' }
 
 export const metadata = pageMetadata({

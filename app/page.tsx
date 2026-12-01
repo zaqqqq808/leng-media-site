@@ -7,6 +7,7 @@ import ClientLogo from '@/components/ClientLogo'
 import CalendlyPopupLink from '@/components/CalendlyPopupLink'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 export const metadata = pageMetadata({
   title: 'Leng Media – Performance Marketing & AI Agency for Ecommerce Brands',
@@ -62,7 +63,7 @@ export default function Home() {
           <Typewriter />
           <p className={styles.heroTagline}>One of the fastest growing performance marketing agencies for ambitious brands. Human strategy, modern tools.</p>
           <div className={styles.heroCtas}>
-            <CalendlyPopupLink href="https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=Homepage+Hero" className="btn-primary">Let&apos;s Talk</CalendlyPopupLink>
+            <CalendlyPopupLink href={`${CALENDLY_INTRO}?utm_campaign=Homepage+Hero`} className="btn-primary">Let&apos;s Talk</CalendlyPopupLink>
             <Link href="#services" className="btn-ghost">Explore services <span>→</span></Link>
           </div>
           <p className={styles.heroNote}><span className={styles.heroNoteDot} aria-hidden="true" />We only take on a few new clients each month.</p>
@@ -157,7 +158,7 @@ export default function Home() {
           <span className="section-label">// 04 — Get in touch</span>
           <h2 className="section-title">Want to <em>chat?</em></h2>
           <p className={styles.ctaSub}>We only take on a few new clients each month. Book a call before this month&apos;s spots go.</p>
-          <CalendlyPopupLink href="https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=Homepage+Footer" className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Book a Call</CalendlyPopupLink>
+          <CalendlyPopupLink href={`${CALENDLY_INTRO}?utm_campaign=Homepage+Footer`} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Book a Call</CalendlyPopupLink>
         </ScrollReveal>
       </section>
     </>

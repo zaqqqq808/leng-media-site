@@ -1,6 +1,7 @@
 import { currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import styles from '../course.module.css'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 export default async function AiCoursePage() {
   const user = await currentUser()
@@ -30,7 +31,7 @@ export default async function AiCoursePage() {
           Pick a time that works. The session is 60 minutes over Zoom. Bring your store, your ad account, or whatever you want to work on — we will dig in.
         </p>
         <a
-          href="https://calendly.com/zaq-lengmedia/leng-media-intro-call"
+          href={CALENDLY_INTRO}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.btn}

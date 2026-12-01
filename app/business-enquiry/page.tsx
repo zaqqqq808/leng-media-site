@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import ScrollReveal from '@/components/ScrollReveal'
 import ContactForm from '@/components/ContactForm'
-import CalendlyPopupLink from '@/components/CalendlyPopupLink'
+import BookingTopics from '@/components/BookingTopics'
 import styles from './page.module.css'
 import { pageMetadata } from '@/lib/seo'
 
@@ -10,8 +10,6 @@ export const metadata = pageMetadata({
   description: 'Book a discovery call with the Leng Media team. Tell us about your goals and we\'ll show you how we can help.',
   path: '/business-enquiry',
 })
-
-const CALENDLY_URL = 'https://calendly.com/zaq-lengmedia/leng-media-intro-call'
 
 export default function BusinessEnquiry() {
   return (
@@ -31,16 +29,10 @@ export default function BusinessEnquiry() {
           <div className={styles.optionLabel}>
             <span className="section-label">// Option 01</span>
             <h2 className={styles.optionTitle}>Book a call</h2>
-            <p className={styles.optionDesc}>Choose a time that works for you. A focused 30-minute conversation about your goals and how we can help.</p>
+            <p className={styles.optionDesc}>Pick what you want to talk about and choose a time. A focused 30-minute conversation about your goals and how we can help.</p>
           </div>
           <div className={styles.calendarSide}>
-            <CalendlyPopupLink
-              href={CALENDLY_URL}
-              className="btn-primary"
-              style={{ fontSize: 12, padding: '16px 40px', display: 'inline-block' }}
-            >
-              Book a Call →
-            </CalendlyPopupLink>
+            <BookingTopics />
           </div>
         </ScrollReveal>
 

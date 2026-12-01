@@ -5,6 +5,7 @@ import CalendlyPopupLink from '@/components/CalendlyPopupLink'
 import styles from './page.module.css'
 import type { Metadata } from 'next'
 import { POSTS_BY_DATE } from '@/lib/blog-posts'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 export const metadata: Metadata = {
   title: 'Blog – Leng Media | AI & Ecommerce Growth',
@@ -63,7 +64,7 @@ export default function Blog() {
         <ScrollReveal>
           <span className="section-label">// Want results, not just reading?</span>
           <h2 className="section-title">Let&apos;s work<br />together.</h2>
-          <CalendlyPopupLink href="https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=Blog" className="btn-primary" style={{ marginTop: 40, display: 'inline-block' }}>Book a Call</CalendlyPopupLink>
+          <CalendlyPopupLink href={`${CALENDLY_INTRO}?utm_campaign=Blog`} className="btn-primary" style={{ marginTop: 40, display: 'inline-block' }}>Book a Call</CalendlyPopupLink>
         </ScrollReveal>
       </section>
     </>

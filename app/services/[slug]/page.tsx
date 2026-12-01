@@ -19,6 +19,7 @@ import { SERVICES } from '@/lib/services'
 import { FunnelDiagram, TrafficChart } from './charts'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
+import { CALENDLY_INTRO, CALENDLY_WEBSITE } from '@/lib/calendly'
 
 // Same client list as the homepage trusted-by grid
 const CLIENTS = [
@@ -180,7 +181,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <h1 className={styles.title}>Websites worth staring at.</h1>
           <p className={styles.tagline}>{s.tagline}</p>
           <div className={styles.heroCtas}>
-            <CalendlyPopupLink href={withCalendlyService('https://calendly.com/zaq-lengmedia/website-build-discovery-call', 'Website Building')} className={styles.heroCtaBtn}>Get Your Quote →</CalendlyPopupLink>
+            <CalendlyPopupLink href={withCalendlyService(CALENDLY_WEBSITE, 'Website Building')} className={styles.heroCtaBtn}>Get Your Quote →</CalendlyPopupLink>
             <ScrollToLink targetId="examples" className={styles.heroCtaBtnGhost}>See Our Work</ScrollToLink>
           </div>
           <p className={styles.heroNote}><span className={styles.heroNoteDot} aria-hidden="true" />We only take on a few builds each month.</p>
@@ -496,7 +497,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </ScrollReveal>
           <PortfolioGrid
             projects={s.portfolio.projects}
-            ctaHref={withCalendlyService('https://calendly.com/zaq-lengmedia/website-build-discovery-call', 'Website Building')}
+            ctaHref={withCalendlyService(CALENDLY_WEBSITE, 'Website Building')}
           />
         </section>
       )}
@@ -662,7 +663,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <div className={styles.proofImageWrap}>
                   <span className={styles.proofImageLabel}>// Campaign Screenshot · May–Jun 2025</span>
                   <Image src={s.proof.proofImage} alt="Meta Ads Manager: May to Jun 2025 campaign results" width={2114} height={766} sizes="(max-width: 768px) 100vw, 1100px" className={styles.proofImage} />
-                  <p className={styles.proofImageCaption}>A snapshot of one of our clients&apos; campaigns.<br />If you&apos;d like to know how we can help you just <CalendlyPopupLink href={withCalendlyService('https://calendly.com/zaq-lengmedia/leng-media-intro-call', s.name)} className={styles.proofImageLink}>book a call</CalendlyPopupLink>.</p>
+                  <p className={styles.proofImageCaption}>A snapshot of one of our clients&apos; campaigns.<br />If you&apos;d like to know how we can help you just <CalendlyPopupLink href={withCalendlyService(CALENDLY_INTRO, s.name)} className={styles.proofImageLink}>book a call</CalendlyPopupLink>.</p>
                 </div>
               </ScrollReveal>
             )}
@@ -710,14 +711,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <>
               <h2 className="section-title">Ready to <em>get noticed?</em></h2>
               <p className={styles.ctaSub}>Every week on a slow site is sales going to your competitors. Book a 20-minute call and get a fixed quote within 24 hours.</p>
-              <CalendlyPopupLink href={withCalendlyService('https://calendly.com/zaq-lengmedia/website-build-discovery-call', 'Website Building')} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Get Your Quote →</CalendlyPopupLink>
+              <CalendlyPopupLink href={withCalendlyService(CALENDLY_WEBSITE, 'Website Building')} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Get Your Quote →</CalendlyPopupLink>
               <WhatsAppLink href="/whatsapp?service=website" className={styles.ctaWa}>Or message us on WhatsApp</WhatsAppLink>
             </>
           ) : (
             <>
               <h2 className="section-title">Want to <em>chat?</em></h2>
               <p className={styles.ctaSub}>Every month you wait, your competitors pull further ahead. Book a call and we&apos;ll tell you honestly if we can help.</p>
-              <CalendlyPopupLink href={withCalendlyService('https://calendly.com/zaq-lengmedia/leng-media-intro-call', s.name)} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Book a Call</CalendlyPopupLink>
+              <CalendlyPopupLink href={withCalendlyService(CALENDLY_INTRO, s.name)} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Book a Call</CalendlyPopupLink>
             </>
           )}
         </ScrollReveal>
@@ -760,7 +761,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* STICKY MOBILE CTA — website-builds only */}
       {slug === 'website-builds' && (
         <StickyMobileCta
-          href={withCalendlyService('https://calendly.com/zaq-lengmedia/website-build-discovery-call', 'Website Building')}
+          href={withCalendlyService(CALENDLY_WEBSITE, 'Website Building')}
           whatsappHref="/whatsapp?service=website"
         />
       )}

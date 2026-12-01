@@ -1,6 +1,7 @@
 import { currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import styles from '../course.module.css'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 const MODULES = [
   { num: '01', tag: 'RESEARCH',   name: 'Winning Product Algo',     desc: 'Our checklist for finding products that sell before you buy inventory.' },
@@ -39,7 +40,7 @@ export default async function EcommerceProtocolPage() {
           You have 4 bi-weekly 1-on-1 calls with us included. Book the first one now so it is in the diary. Come with questions, share your screen, and we will work through whatever is blocking you.
         </p>
         <a
-          href="https://calendly.com/zaq-lengmedia/leng-media-intro-call"
+          href={CALENDLY_INTRO}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.btn}

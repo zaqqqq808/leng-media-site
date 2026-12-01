@@ -23,7 +23,9 @@ export interface Post {
   content: Block[]
 }
 
-export const CALENDLY = 'https://calendly.com/zaq-lengmedia/leng-media-intro-call'
+import { CALENDLY_INTRO } from './calendly'
+
+export const CALENDLY = CALENDLY_INTRO
 
 export const POSTS: Record<string, Post> = {
   'what-is-an-ai-automation-agency': {
@@ -655,7 +657,7 @@ export const POSTS: Record<string, Post> = {
         "type": "callout",
         "text": "Find out what forums, and AI, say about your brand. We’ll check all five, live, on a free call.",
         "cta": "Book a Free Strategy Call →",
-        "href": "https://calendly.com/zaq-lengmedia/leng-media-intro-call?utm_campaign=Reddit+SEO+Blog"
+        "href": `${CALENDLY_INTRO}?utm_campaign=Reddit+SEO+Blog`
       }
     ]
   },

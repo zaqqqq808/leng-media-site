@@ -1,0 +1,68 @@
+.wrap { width: 100%; }
+
+.prompt {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 20px;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.card {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: var(--surface);
+  padding: 20px 42px 22px 20px;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.card:hover { background: var(--accent-tint); }
+
+.label {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.blurb {
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.arrow {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  font-size: 13px;
+  color: var(--grey-4);
+  transition: color .2s ease, transform .2s ease;
+}
+.card:hover .arrow { color: var(--neon); transform: translate(2px, -2px); }
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .arrow { transition: none; }
+  .card:hover .arrow { transform: none; }
+}
