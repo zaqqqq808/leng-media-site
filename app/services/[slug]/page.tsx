@@ -365,33 +365,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className={styles.auditHeading}>{s.levers.heading}</h2>
             <p className={styles.auditIntro}>{s.levers.intro}</p>
           </ScrollReveal>
-          <ScrollReveal delay={1}>
-            <div className={styles.worked}>
-              <span className={styles.workedNote}>{s.levers.worked.note}</span>
-              <h3 className={styles.workedHeading}>{s.levers.worked.heading}</h3>
-              <div className={styles.workedTable} role="table">
-                <div className={styles.workedHead} role="row">
-                  <span role="columnheader">Metric</span>
-                  <span role="columnheader">Today</span>
-                  <span role="columnheader">After 5%</span>
-                  <span role="columnheader">Lever</span>
-                </div>
-                {s.levers.worked.rows.map(row => (
-                  <div
-                    key={row.label}
-                    role="row"
-                    className={`${styles.workedRow} ${row.total ? styles.workedRowTotal : ''}`}
-                  >
-                    <span role="cell" className={styles.workedLabel}>{row.label}</span>
-                    <span role="cell" className={styles.workedBefore}>{row.before}</span>
-                    <span role="cell" className={styles.workedAfter}>{row.after}</span>
-                    <span role="cell" className={styles.workedLever}>{row.lever}</span>
-                  </div>
-                ))}
-              </div>
-              <p className={styles.workedCaption}>{s.levers.worked.caption}</p>
-            </div>
-          </ScrollReveal>
           <GrowthStack items={s.levers.items} />
           <ScrollReveal>
             <ul className={styles.leversClose}>

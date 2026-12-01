@@ -1094,70 +1094,6 @@
 .bodyWide { grid-template-columns: 1fr; }
 .bodyWide .bodyLeft { max-width: 900px; }
 
-/* worked example */
-.worked {
-  margin-top: 44px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  padding: 32px 34px 30px;
-}
-.workedNote {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--neon);
-}
-.workedHeading {
-  font-size: 21px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin: 10px 0 26px;
-}
-.workedTable { display: flex; flex-direction: column; }
-.workedHead, .workedRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) 110px 110px minmax(0, 1fr);
-  gap: 16px;
-  align-items: baseline;
-  padding: 13px 0;
-  border-top: 1px solid var(--line-soft);
-}
-.workedHead {
-  border-top: 0;
-  padding-top: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: 9.5px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.workedLabel { font-size: 15px; color: var(--ink-2); }
-.workedBefore { font-size: 15px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.workedAfter { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.workedLever {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.workedRowTotal { border-top: 1px solid var(--line); }
-.workedRowTotal .workedLabel { color: var(--ink); }
-.workedRowTotal .workedAfter,
-.workedRowTotal .workedLever { color: var(--neon); }
-.workedRowTotal .workedAfter { font-size: 19px; }
-.workedCaption {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--ink-3);
-  max-width: 760px;
-}
-
 /* bulleted close */
 .leversClose {
   list-style: none;
@@ -1194,29 +1130,6 @@
 }
 
 @media (max-width: 900px) {
-  .worked { padding: 24px 22px 26px; }
-  .workedHead { display: none; }
-  .workedRow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'label before' 'lever after';
-    gap: 4px 14px;
-    padding: 16px 0;
-  }
-  .workedLabel { grid-area: label; }
-  .workedLever { grid-area: lever; }
-  .workedBefore { grid-area: before; text-align: right; }
-  .workedAfter { grid-area: after; text-align: right; }
-  .workedBefore::before,
-  .workedAfter::before {
-    font-family: var(--font-mono), monospace;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-right: 8px;
-  }
-  .workedBefore::before { content: 'Today'; }
-  .workedAfter::before { content: 'After'; }
   .leversClose { grid-template-columns: 1fr; gap: 14px; }
   .deliverables { padding: 60px 24px; }
   .deliverablesList { grid-template-columns: 1fr; }

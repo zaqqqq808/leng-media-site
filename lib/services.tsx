@@ -130,13 +130,6 @@ export interface Service {
     label: string
     heading: string
     intro: string
-    /** Worked example that shows why the gains multiply. */
-    worked: {
-      note: string
-      heading: string
-      rows: { label: string; before: string; after: string; lever: string; total?: boolean }[]
-      caption: string
-    }
     items: {
       name: string
       /** Icon key drawn by GrowthStack. */
@@ -436,18 +429,7 @@ export const SERVICES: Record<string, Service> = {
     levers: {
       label: '// The levers',
       heading: 'Then we pull five levers. Five percent on each is not twenty five percent.',
-      intro: 'Growth is almost never one big win. It is small, boring gains on every lever at once. Each lever moves a different part of the revenue equation, so the gains land on top of each other instead of beside each other.',
-      worked: {
-        note: '// Why they multiply',
-        heading: 'Three 5% gains, worth 15.8% together.',
-        rows: [
-          { label: 'Sessions a month', before: '20,000', after: '21,000', lever: 'SEO, social, paid' },
-          { label: 'Conversion rate', before: '2.00%', after: '2.10%', lever: 'Website and CRO' },
-          { label: 'Average order value', before: '£60', after: '£63', lever: 'Email, bundles, upsells' },
-          { label: 'Revenue a month', before: '£24,000', after: '£27,783', lever: '+15.8%', total: true },
-        ],
-        caption: 'The extra traffic lands on a site that converts better, and every one of those orders is worth more. Each 5% is earned on a number the last 5% already grew. Do it on all five levers and it is 27.6%, not 25%.',
-      },
+      intro: 'Growth is almost never one big win. It is small, boring gains on every lever at once. Each lever moves a different part of the revenue equation, so the gains land on top of each other instead of beside each other. Drag the sliders and see what that does to a year.',
       items: [
         {
           name: 'Website and CRO',
