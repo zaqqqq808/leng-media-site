@@ -1,0 +1,237 @@
+/* Shared panel shell */
+.panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 30px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.note {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+.panelHeading {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 10px 0 26px;
+}
+.panelBody { flex: 1; }
+.caption {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+/* Bars draw themselves when the panel scrolls in */
+.bar, .stackSeg, .profitBar {
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 01 funnel ---------- */
+.funnelRows { list-style: none; margin: 0; padding: 0; }
+.funnelRow {
+  display: grid;
+  grid-template-columns: 128px 58px 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.funnelRow:first-child { border-top: 0; padding-top: 0; }
+.funnelLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.funnelCount {
+  font-size: 14px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.funnelPct {
+  font-size: 14px;
+  color: var(--neon);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.track {
+  display: block;
+  height: 8px;
+  background: var(--grey-1);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.bar { display: block; height: 100%; background: var(--neon); }
+.funnelDrop {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ---------- 02 margin ---------- */
+.stack {
+  display: flex;
+  height: 30px;
+  border: 1px solid var(--line-soft);
+  background: var(--grey-1);
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+.stackSeg {
+  display: block;
+  height: 100%;
+  background: var(--grey-3);
+  border-right: 1px solid var(--bg);
+  flex-shrink: 0;
+}
+.stackSeg:nth-child(2) { background: #4a4a4a; }
+.stackSeg:nth-child(3) { background: #565656; }
+.stackSeg:nth-child(4) { background: #626262; }
+.stackSeg:nth-child(5) { background: #6e6e6e; }
+.stackSegGood { background: var(--neon) !important; border-right: 0; }
+
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.legendRow { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); }
+.legendRowGood { color: var(--ink); }
+.swatch {
+  width: 10px; height: 10px; flex-shrink: 0;
+  background: var(--grey-3);
+  border: 1px solid var(--line);
+}
+.swatchGood { background: var(--neon); border-color: var(--neon); }
+.legendLabel { flex: 1; min-width: 0; }
+.legendValue { font-variant-numeric: tabular-nums; color: var(--ink); }
+.legendRowGood .legendValue { color: var(--neon); font-size: 17px; }
+
+/* ---------- 03 profit centres ---------- */
+.profitRows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.profitRow {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 14px;
+}
+.profitLabel { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.axis {
+  position: relative;
+  display: block;
+  height: 14px;
+  width: 100%;
+}
+.axis::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  border-left: 1px dashed var(--line);
+}
+.profitBar {
+  position: absolute;
+  top: 1px;
+  height: 12px;
+  display: block;
+}
+.profitBarGood { left: 50%; background: var(--neon); }
+.profitBarBad {
+  right: 50%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--grey-4) 0 3px,
+    var(--grey-2) 3px 7px
+  );
+}
+.profitValue {
+  font-size: 14px;
+  color: var(--ink-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.profitValueGood { color: var(--neon); }
+
+/* ---------- 04 SWOT ---------- */
+.swot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.swotCell {
+  background: var(--surface);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.swotCellIn { opacity: 1; transform: none; }
+.swotKey {
+  font-family: var(--font-mono), monospace;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--neon);
+}
+.swotTitle {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.swotLine { font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+
+/* ---------- tiles ---------- */
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.tile {
+  background: var(--bg);
+  padding: 28px 24px 30px;
+}
+.tileIcon { width: 26px; height: 26px; color: var(--neon); display: block; margin-bottom: 18px; }
+.tileTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+.tileLine { font-size: 13px; line-height: 1.65; color: var(--ink-3); margin: 0; }
+
+@media (max-width: 1100px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .panel { padding: 24px 22px 26px; }
+  .funnelRow { grid-template-columns: minmax(0, 1fr) 58px 46px; }
+  .track { grid-column: 1 / -1; }
+  .profitRow { grid-template-columns: 110px minmax(0, 1fr) 50px; gap: 10px; }
+  .profitLabel { font-size: 12px; }
+  .swot { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar, .stackSeg, .profitBar, .swotCell { transition: none !important; }
+}

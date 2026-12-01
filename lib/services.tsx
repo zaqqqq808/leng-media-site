@@ -84,6 +84,57 @@ export interface Service {
     }[]
     proofImages?: { src: string; alt: string }[]
   }
+  /** Opening audit: the four charts we build before touching a channel. */
+  audit?: {
+    label: string
+    heading: string
+    intro: string
+    funnel: {
+      note: string
+      heading: string
+      steps: { label: string; count: string; pct: string; drop: string }[]
+      caption: string
+    }
+    margin: {
+      note: string
+      heading: string
+      /** Values must be money strings that add up to the whole order. */
+      segments: { label: string; value: string; good?: boolean }[]
+      caption: string
+    }
+    profit: {
+      note: string
+      heading: string
+      /** pct is bar length relative to the longest row, 0 to 100. */
+      rows: { label: string; value: string; pct: number; good: boolean }[]
+      caption: string
+    }
+    swot: {
+      note: string
+      heading: string
+      cells: { key: string; title: string; line: string }[]
+      caption: string
+    }
+    tilesLabel: string
+    tiles: { key: string; title: string; line: string }[]
+    close: string
+  }
+  /** The five growth levers, with the compounding calculator. */
+  levers?: {
+    label: string
+    heading: string
+    intro: string
+    items: {
+      name: string
+      /** Icon key drawn by GrowthStack. */
+      icon: 'web' | 'search' | 'social' | 'ads' | 'email'
+      /** Which part of the revenue equation this lever moves. */
+      moves: string
+      summary: string
+      plays: string[]
+    }[]
+    close: string
+  }
   /** Screenshot-led case study shown after the overview. */
   caseStudy?: {
     heading: string
@@ -293,6 +344,139 @@ export const SERVICES: Record<string, Service> = {
       'CRO, funnel optimisation and landing page strategy',
       'Weekly performance reviews and ongoing strategic pivots',
     ],
+    audit: {
+      label: '// Week one',
+      heading: 'When you hire us as your fractional CMO, this is what we do first.',
+      intro: 'Before we touch a single channel, we build a commercial picture of the business. Four charts, your numbers in them, and a ranked list of where the next pound of profit is hiding.',
+      funnel: {
+        note: '// 01 · Where the traffic leaks',
+        heading: 'Who arrives, who actually buys.',
+        steps: [
+          { label: 'Sessions', count: '24,800', pct: '100%', drop: 'What you paid to get here' },
+          { label: 'Added to cart', count: '1,290', pct: '5.2%', drop: '94.8% leave with nothing' },
+          { label: 'Reached checkout', count: '880', pct: '3.5%', drop: '32% of carts never start' },
+          { label: 'Completed', count: '430', pct: '1.7%', drop: '51% of checkouts never finish' },
+        ],
+        caption: 'Lift checkout completion ten points on this store and it is 88 more orders a month, on the same ad spend.',
+      },
+      margin: {
+        note: '// 02 · Where the margin goes',
+        heading: 'What is left of a £100 order.',
+        segments: [
+          { label: 'Cost of goods', value: '£38' },
+          { label: 'Shipping and fulfilment', value: '£11' },
+          { label: 'Payment and platform fees', value: '£4' },
+          { label: 'Ad cost per order', value: '£21' },
+          { label: 'Rent, staff, software', value: '£14' },
+          { label: 'Contribution left', value: '£12', good: true },
+        ],
+        caption: 'Rent, staff, warehousing and the apps nobody cancelled all come out of this. Most founders have never seen the last bar.',
+      },
+      profit: {
+        note: '// 03 · Profit centres and the rest',
+        heading: 'What makes money, what is subsidised.',
+        rows: [
+          { label: 'Email and SMS', value: '+42%', pct: 100, good: true },
+          { label: 'Core range, full price', value: '+31%', pct: 74, good: true },
+          { label: 'Organic and direct', value: '+24%', pct: 57, good: true },
+          { label: 'Discount buyers', value: '−8%', pct: 19, good: false },
+          { label: 'Clearance range', value: '−17%', pct: 40, good: false },
+        ],
+        caption: 'Ranked by contribution, not revenue. The lines below the axis are usually the ones with the biggest budget.',
+      },
+      swot: {
+        note: '// 04 · Where you sit',
+        heading: 'SWOT, written as actions.',
+        cells: [
+          { key: 'S', title: 'Strengths', line: 'Repeat rate and reviews beat the category. Lead with it.' },
+          { key: 'W', title: 'Weaknesses', line: 'Mobile product pages lose half the traffic that lands on them.' },
+          { key: 'O', title: 'Opportunities', line: 'No brand in the category owns the AI answers yet.' },
+          { key: 'T', title: 'Threats', line: 'Two competitors are buying your brand terms at a loss.' },
+        ],
+        caption: 'Plus competitor benchmarking on price, offer and share of search, and what your reviews say people really buy.',
+      },
+      tilesLabel: '// Also in week one',
+      tiles: [
+        { key: 'data', title: 'Data you can trust', line: 'Tracking, attribution and reporting rebuilt before any decision rests on them.' },
+        { key: 'cash', title: 'Cash and inventory', line: 'Stock cover, supplier terms and the ceiling on spend your working capital can fund.' },
+        { key: 'team', title: 'Team and capability', line: 'Who owns what today, and what to hire, train or outsource.' },
+        { key: 'stack', title: 'Tech and tooling', line: 'The stack audited, the duplicate subscriptions cut, AI used where it saves hours.' },
+      ],
+      close: 'That is the picture. Your real numbers, your real costs, and the point at which most of our clients stop guessing.',
+    },
+    levers: {
+      label: '// The levers',
+      heading: 'Then we pull five levers. Five percent on each is not twenty five percent.',
+      intro: 'Growth is almost never one big win. It is small, boring gains on every lever at once. Each of these moves a different part of the revenue equation, so they multiply rather than add. Drag the sliders and see what that does to a year.',
+      items: [
+        {
+          name: 'Website and CRO',
+          icon: 'web',
+          moves: 'Conversion rate',
+          summary: 'The same traffic, buying more often. The cheapest growth in the business, and the one most brands skip because it is not new.',
+          plays: [
+            'Speed and Core Web Vitals, measured on real mobile devices',
+            'Product page rebuilds: imagery, proof, objections, delivery promise',
+            'Checkout friction: fields, payment methods, wallets, guest checkout',
+            'Offer architecture: bundles, thresholds, upsells and gifting',
+            'Split testing and heat map reviews on a weekly cycle',
+          ],
+        },
+        {
+          name: 'SEO, AI SEO and GMB',
+          icon: 'search',
+          moves: 'Qualified traffic',
+          summary: 'Demand that does not switch off when the ad spend does. Now split across Google and the AI answers that increasingly sit in front of it.',
+          plays: [
+            'Technical foundations: crawl, index, schema, internal linking',
+            'Content built against commercial intent, not traffic for its own sake',
+            'Digital PR and link acquisition that survives an audit',
+            'AI search visibility: being the brand cited in ChatGPT and Perplexity answers',
+            'Google Business Profile: categories, services, photos, posts and Q and A',
+          ],
+        },
+        {
+          name: 'Organic social',
+          icon: 'social',
+          moves: 'Reach and trust',
+          summary: 'The cheapest creative testing ground you have, and the reason paid ads get cheaper over time.',
+          plays: [
+            'Platform choice based on where your buyers already are',
+            'Hook libraries and formats tested in public before you pay to boost them',
+            'Creator seeding and affiliate programmes that pay on performance',
+            'UGC pipelines so the content never runs dry',
+            'Community management and DM flows that close sales',
+          ],
+        },
+        {
+          name: 'Paid ads',
+          icon: 'ads',
+          moves: 'Volume at a price you can pay',
+          summary: 'The accelerator, not the engine. It works when the margin maths and the landing pages behind it already work.',
+          plays: [
+            'Account structure rebuilt around contribution margin, not ROAS',
+            'Creative volume: enough new angles each month to keep CPMs honest',
+            'Offer testing, which beats audience testing nine times out of ten',
+            'Landing pages built for the ad, not the homepage',
+            'Incrementality and geo testing, so you know what spend is really buying',
+          ],
+        },
+        {
+          name: 'Email and SMS',
+          icon: 'email',
+          moves: 'Repeat purchases and AOV',
+          summary: 'The margin channel. You have already paid to acquire these people once, and most brands take one bite at them.',
+          plays: [
+            'Core flows: welcome, abandoned browse, abandoned cart, post purchase, winback',
+            'Campaign calendar built around margin, not just promotions',
+            'Segmentation by behaviour, value and purchase cycle',
+            'Deliverability: authentication, list hygiene, inbox placement',
+            'List growth on site, in pack and from paid social',
+          ],
+        },
+      ],
+      close: 'Each one of these is a deep industry with its own specialists, its own tooling and hundreds of possible strategies. Nobody is world class at all five, which is why brands end up with five agencies who never speak to each other and a founder trying to referee. A fractional CMO owns the whole equation, decides which five percent is cheapest to buy next, and makes the five work as one. Put the audit and the levers together and you have the complete picture.',
+    },
     offer: {
       heading: 'A 90-day growth roadmap. Yours to keep, either way.',
       what: 'A 60-minute strategy session with a senior marketer, followed by a written 90-day roadmap: channels, budget split, and priorities for your brand.',
@@ -422,7 +606,7 @@ export const SERVICES: Record<string, Service> = {
       galleryUrl: 'https://scroll-animation-mockups.vercel.app',
       items: [
         { name: 'MATRIX: Petroleum & Energy', tag: 'Cinematic reveal · Gold accents', url: 'https://scroll-animation-mockups.vercel.app/matrix-home.html' },
-        { name: 'MATRIX: Petroleum & Energy — Variation', tag: 'Origin-story hero · Canvas animation', url: 'https://scroll-animation-mockups.vercel.app/matrix-origin-hero.html' },
+        { name: 'MATRIX: Petroleum & Energy (Variation)', tag: 'Origin-story hero · Canvas animation', url: 'https://scroll-animation-mockups.vercel.app/matrix-origin-hero.html' },
         { name: 'SILVIA: Fine Silver', tag: 'Pinned hero · Layered parallax', url: 'https://scroll-animation-mockups.vercel.app/11-silvia.html' },
         { name: 'PHG: Home Sauna & Recovery', tag: 'Ecommerce product page', url: 'https://scroll-animation-mockups.vercel.app/phg-product.html' },
         { name: 'COCOCHOCO: Hair & Beauty', tag: 'Editorial · Countdown offer', url: 'https://scroll-animation-mockups.vercel.app/cocochoco-home.html' },

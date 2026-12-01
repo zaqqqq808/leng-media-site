@@ -12,6 +12,8 @@ import WhatsAppLink from '@/components/WhatsAppLink'
 import ScrollToLink from '@/components/ScrollToLink'
 import StickyMobileCta from '@/components/StickyMobileCta'
 import PortfolioGrid from '@/components/PortfolioGrid'
+import GrowthStack from '@/components/GrowthStack'
+import { LeakFunnel, MarginSplit, ProfitCentres, SwotGrid, AuditTiles } from '@/components/AuditVisuals'
 import styles from './page.module.css'
 import { SERVICES } from '@/lib/services'
 import { FunnelDiagram, TrafficChart } from './charts'
@@ -316,6 +318,57 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </ScrollReveal>
             </div>
           )}
+        </section>
+      )}
+
+      {/* AUDIT — the commercial audit we run first */}
+      {s.audit && (
+        <section className={styles.auditSection}>
+          <ScrollReveal className={styles.auditHead}>
+            <span className="section-label">{s.audit.label}</span>
+            <h2 className={styles.auditHeading}>{s.audit.heading}</h2>
+            <p className={styles.auditIntro}>{s.audit.intro}</p>
+          </ScrollReveal>
+
+          <div className={styles.auditPanels}>
+            <ScrollReveal delay={1}>
+              <LeakFunnel {...s.audit.funnel} />
+            </ScrollReveal>
+            <ScrollReveal delay={2}>
+              <MarginSplit {...s.audit.margin} />
+            </ScrollReveal>
+            <ScrollReveal delay={1}>
+              <ProfitCentres {...s.audit.profit} />
+            </ScrollReveal>
+            <ScrollReveal delay={2}>
+              <SwotGrid {...s.audit.swot} />
+            </ScrollReveal>
+          </div>
+
+          <ScrollReveal style={{ marginTop: 72, marginBottom: 28 }}>
+            <span className="section-label">{s.audit.tilesLabel}</span>
+          </ScrollReveal>
+          <ScrollReveal delay={1}>
+            <AuditTiles tiles={s.audit.tiles} />
+          </ScrollReveal>
+          <ScrollReveal>
+            <p className={styles.auditClose}>{s.audit.close}</p>
+          </ScrollReveal>
+        </section>
+      )}
+
+      {/* LEVERS — the five channels, compounding */}
+      {s.levers && (
+        <section className={`${styles.leversSection} theme-dark`}>
+          <ScrollReveal className={styles.auditHead}>
+            <span className="section-label">{s.levers.label}</span>
+            <h2 className={styles.auditHeading}>{s.levers.heading}</h2>
+            <p className={styles.auditIntro}>{s.levers.intro}</p>
+          </ScrollReveal>
+          <GrowthStack items={s.levers.items} />
+          <ScrollReveal>
+            <p className={styles.leversClose}>{s.levers.close}</p>
+          </ScrollReveal>
         </section>
       )}
 

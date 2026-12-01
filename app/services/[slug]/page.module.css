@@ -1031,3 +1031,61 @@
   .examples { padding: 60px 24px; }
   .examplesGrid { grid-template-columns: 1fr; }
 }
+
+/* ===== AUDIT (fractional CMO) ===== */
+.auditSection {
+  padding: 100px 52px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.auditHead { max-width: 860px; }
+.auditHeading {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(30px, 4.2vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+.auditIntro {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink-2);
+  max-width: 720px;
+}
+
+/* four illustrated panels */
+.auditPanels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.auditPanels > * { height: 100%; }
+.auditClose {
+  margin-top: 44px;
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+/* ===== LEVERS ===== */
+.leversSection {
+  padding: 100px 52px;
+  border-bottom: 1px solid var(--line);
+  background: var(--black);
+}
+.leversClose {
+  margin-top: 48px;
+  max-width: 820px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .auditSection, .leversSection { padding: 64px 24px; }
+  .auditPanels { grid-template-columns: 1fr; gap: 16px; }
+}
