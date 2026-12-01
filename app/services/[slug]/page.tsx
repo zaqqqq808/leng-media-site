@@ -293,7 +293,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* BODY */}
       {slug !== 'website-builds' && (
-        <section className={styles.body}>
+        <section className={`${styles.body} ${s.outcomesAtEnd ? styles.bodyWide : ''}`}>
           <div className={styles.bodyLeft}>
             <ScrollReveal>
               <span className="section-label">// Overview</span>
@@ -304,7 +304,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </ScrollReveal>
             ))}
           </div>
-          {s.outcomes.length > 0 && (
+          {s.outcomes.length > 0 && !s.outcomesAtEnd && (
             <div className={styles.bodyRight}>
               <ScrollReveal delay={2}>
                 <span className="section-label">// Deliverables</span>
@@ -365,18 +365,84 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className={styles.auditHeading}>{s.levers.heading}</h2>
             <p className={styles.auditIntro}>{s.levers.intro}</p>
           </ScrollReveal>
+          <ScrollReveal delay={1}>
+            <div className={styles.worked}>
+              <span className={styles.workedNote}>{s.levers.worked.note}</span>
+              <h3 className={styles.workedHeading}>{s.levers.worked.heading}</h3>
+              <div className={styles.workedTable} role="table">
+                <div className={styles.workedHead} role="row">
+                  <span role="columnheader">Metric</span>
+                  <span role="columnheader">Today</span>
+                  <span role="columnheader">After 5%</span>
+                  <span role="columnheader">Lever</span>
+                </div>
+                {s.levers.worked.rows.map(row => (
+                  <div
+                    key={row.label}
+                    role="row"
+                    className={`${styles.workedRow} ${row.total ? styles.workedRowTotal : ''}`}
+                  >
+                    <span role="cell" className={styles.workedLabel}>{row.label}</span>
+                    <span role="cell" className={styles.workedBefore}>{row.before}</span>
+                    <span role="cell" className={styles.workedAfter}>{row.after}</span>
+                    <span role="cell" className={styles.workedLever}>{row.lever}</span>
+                  </div>
+                ))}
+              </div>
+              <p className={styles.workedCaption}>{s.levers.worked.caption}</p>
+            </div>
+          </ScrollReveal>
           <GrowthStack items={s.levers.items} />
           <ScrollReveal>
-            <p className={styles.leversClose}>{s.levers.close}</p>
+            <ul className={styles.leversClose}>
+              {s.levers.close.map(point => (
+                <li key={point} className={styles.leversClosePoint}>
+                  <span className={styles.leversCloseDot}>◆</span>{point}
+                </li>
+              ))}
+            </ul>
           </ScrollReveal>
         </section>
       )}
 
       {/* CASE STUDY — screenshot-led example of the service in action */}
-      {s.caseStudy && (
+      {s.caseStudy && s.caseStudy.layout === 'grid' && (
+        <section className={styles.caseSection}>
+          <ScrollReveal className={styles.auditHead}>
+            <span className="section-label">{s.caseStudy.label ?? '// Case study'}</span>
+            <h2 className={styles.auditHeading}>{s.caseStudy.heading}</h2>
+            <p className={styles.auditIntro}>{s.caseStudy.intro}</p>
+          </ScrollReveal>
+          <ScrollReveal delay={1}>
+            <ul className={styles.caseGrid}>
+              {s.caseStudy.items.map(item => (
+                <li key={item.src} className={styles.caseCard}>
+                  <span className={styles.caseShot}>
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 760px) 50vw, (max-width: 1200px) 33vw, 20vw"
+                      className={styles.caseImg}
+                    />
+                  </span>
+                  <span className={styles.caseText}>
+                    <span className={styles.caseLabel}>{item.label}</span>
+                    <span className={styles.caseCaption}>{item.caption}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
+          <ScrollReveal>
+            <p className={styles.caseResult}>{s.caseStudy.result}</p>
+          </ScrollReveal>
+        </section>
+      )}
+      {s.caseStudy && s.caseStudy.layout !== 'grid' && (
         <section className={`${styles.performanceSection} theme-dark`}>
           <ScrollReveal>
-            <span className="section-label">// Case study</span>
+            <span className="section-label">{s.caseStudy.label ?? '// Case study'}</span>
             <h2 className={styles.seoHeading}>{s.caseStudy.heading}</h2>
             <p className={styles.performanceCopy}>{s.caseStudy.intro}</p>
           </ScrollReveal>
@@ -639,6 +705,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className={styles.websiteFaqHeading}>What you need to know before booking.</h2>
           </ScrollReveal>
           <WebsiteFaqAccordion items={s.websiteFaq} />
+        </section>
+      )}
+
+      {/* DELIVERABLES — moved to the foot of the page */}
+      {s.outcomesAtEnd && s.outcomes.length > 0 && (
+        <section className={styles.deliverables}>
+          <ScrollReveal style={{ marginBottom: 36 }}>
+            <span className="section-label">// Deliverables</span>
+            <h2 className={styles.auditGroupsHeading}>What we own once we are in.</h2>
+          </ScrollReveal>
+          <ScrollReveal delay={1}>
+            <ul className={styles.deliverablesList}>
+              {s.outcomes.map(o => (
+                <li key={o} className={styles.outcome}>
+                  <span className={styles.outcomeDot}>◆</span>{o}
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
         </section>
       )}
 

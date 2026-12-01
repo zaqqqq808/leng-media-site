@@ -10,6 +10,8 @@ export interface Service {
   metaDescription: string
   description: React.ReactNode[]
   outcomes: string[]
+  /** Render the deliverables list as its own section near the foot of the page. */
+  outcomesAtEnd?: boolean
   related: string[]
   /** Guides and tools to link from the service page ("Further reading"). */
   reading?: { label: string; href: string }[]
@@ -105,8 +107,12 @@ export interface Service {
     profit: {
       note: string
       heading: string
-      /** pct is bar length relative to the longest row, 0 to 100. */
-      rows: { label: string; value: string; pct: number; good: boolean }[]
+      /** pct is bar length against the biggest row in the panel, 0 to 100. */
+      centres: {
+        label: string
+        rows: { label: string; value: string; pct: number; negative?: boolean; cost?: boolean }[]
+      }[]
+      footer: string
       caption: string
     }
     swot: {
@@ -124,6 +130,13 @@ export interface Service {
     label: string
     heading: string
     intro: string
+    /** Worked example that shows why the gains multiply. */
+    worked: {
+      note: string
+      heading: string
+      rows: { label: string; before: string; after: string; lever: string; total?: boolean }[]
+      caption: string
+    }
     items: {
       name: string
       /** Icon key drawn by GrowthStack. */
@@ -133,10 +146,14 @@ export interface Service {
       summary: string
       plays: string[]
     }[]
-    close: string
+    close: string[]
   }
   /** Screenshot-led case study shown after the overview. */
   caseStudy?: {
+    /** Defaults to "// Case study". */
+    label?: string
+    /** 'grid' condenses the shots into squares instead of a long scroll. */
+    layout?: 'grid'
     heading: string
     intro: string
     items: { label: string; caption: string; src: string; alt: string; width: number; height: number }[]
@@ -323,15 +340,13 @@ export const SERVICES: Record<string, Service> = {
   },
   'fractional-cmo': {
     num: '05',
+    outcomesAtEnd: true,
     name: 'Fractional CMO Services',
     metaTitle: 'Fractional CMO Services for Ecommerce & DTC Brands',
     tagline: 'Fractional CMO services for ecommerce and DTC brands in the USA and UK. Senior marketing leadership without the full-time salary.',
     metaDescription: 'Leng Media provides fractional CMO services for ecommerce and DTC brands in the USA and UK. From £15,000/month.',
     description: [
-      'Most brands find us at the same point. Revenue is growing, marketing is working at some level, but there is no one senior enough to own it. The founder is still signing off on creative. The junior team has no north star. A full time CMO at £200k feels premature. That is the gap a fractional CMO fills, and it is what we do.',
-      'We have helped many brands scale through fractional CMO, with clients regularly exceeding their growth targets. We are now applying those same skills internally and launching our own brands. We are transparent about the progress and results, so you can see exactly what we are capable of before committing to anything.',
-      'We work across both online and offline. With decades of experience on both brand and agency side, we are veterans of the game. We can come in purely as a strategic partner, setting direction and attending leadership meetings, or assume full control of execution across every channel. Most clients land somewhere in between and we adapt accordingly.',
-      'If you are at the point where your marketing needs a senior owner, get on a call with us. We will get under the skin of your goals, understand where you are today, and tell you honestly whether we are the right fit.',
+      'Most brands find us at the same point. Revenue is growing, marketing half works, and nobody senior owns it. The founder is still signing off creative, the junior team has no north star, and a full time CMO at £200k feels premature. That is the gap we fill. We have decades on both the brand and the agency side, online and offline, and we will either set the direction and sit in your leadership meetings or take full control of execution across every channel. Most clients land somewhere in between, and we adapt.',
     ],
     outcomes: [
       'Marketing strategy, annual planning and full budget allocation',
@@ -373,16 +388,30 @@ export const SERVICES: Record<string, Service> = {
         caption: 'Rent, staff, warehousing and the apps nobody cancelled all come out of this. Most founders have never seen the last bar.',
       },
       profit: {
-        note: '// 03 · Profit centres and the rest',
-        heading: 'What makes money, what is subsidised.',
-        rows: [
-          { label: 'Email and SMS', value: '+42%', pct: 100, good: true },
-          { label: 'Core range, full price', value: '+31%', pct: 74, good: true },
-          { label: 'Organic and direct', value: '+24%', pct: 57, good: true },
-          { label: 'Discount buyers', value: '−8%', pct: 19, good: false },
-          { label: 'Clearance range', value: '−17%', pct: 40, good: false },
+        note: '// 03 · Profit centres and cost centres',
+        heading: 'What earns, what it costs to trade.',
+        centres: [
+          {
+            label: '// Profit centres · contribution a month',
+            rows: [
+              { label: 'DTC site, full price', value: '£86k', pct: 100 },
+              { label: 'Marketplaces', value: '£24k', pct: 28 },
+              { label: 'Wholesale and trade', value: '£19k', pct: 22 },
+              { label: 'Clearance range', value: '−£6k', pct: 7, negative: true },
+            ],
+          },
+          {
+            label: '// Cost centres · cost a month',
+            rows: [
+              { label: 'Warehouse and fulfilment', value: '£31k', pct: 36, cost: true },
+              { label: 'Service and returns', value: '£14k', pct: 16, cost: true },
+              { label: 'Office, finance, admin', value: '£12k', pct: 14, cost: true },
+              { label: 'Software and apps', value: '£7k', pct: 8, cost: true },
+            ],
+          },
         ],
-        caption: 'Ranked by contribution, not revenue. The lines below the axis are usually the ones with the biggest budget.',
+        footer: '£123k earned, £64k to keep the lights on, £59k left to fund growth.',
+        caption: 'Cost centres are not waste, they are the price of trading. They only have to be sized against what the profit centres throw off. And some profit centres turn out to be cost centres once you load them with discounts and returns, like the clearance range above.',
       },
       swot: {
         note: '// 04 · Where you sit',
@@ -407,7 +436,18 @@ export const SERVICES: Record<string, Service> = {
     levers: {
       label: '// The levers',
       heading: 'Then we pull five levers. Five percent on each is not twenty five percent.',
-      intro: 'Growth is almost never one big win. It is small, boring gains on every lever at once. Each of these moves a different part of the revenue equation, so they multiply rather than add. Drag the sliders and see what that does to a year.',
+      intro: 'Growth is almost never one big win. It is small, boring gains on every lever at once. Each lever moves a different part of the revenue equation, so the gains land on top of each other instead of beside each other.',
+      worked: {
+        note: '// Why they multiply',
+        heading: 'Three 5% gains, worth 15.8% together.',
+        rows: [
+          { label: 'Sessions a month', before: '20,000', after: '21,000', lever: 'SEO, social, paid' },
+          { label: 'Conversion rate', before: '2.00%', after: '2.10%', lever: 'Website and CRO' },
+          { label: 'Average order value', before: '£60', after: '£63', lever: 'Email, bundles, upsells' },
+          { label: 'Revenue a month', before: '£24,000', after: '£27,783', lever: '+15.8%', total: true },
+        ],
+        caption: 'The extra traffic lands on a site that converts better, and every one of those orders is worth more. Each 5% is earned on a number the last 5% already grew. Do it on all five levers and it is 27.6%, not 25%.',
+      },
       items: [
         {
           name: 'Website and CRO',
@@ -475,7 +515,12 @@ export const SERVICES: Record<string, Service> = {
           ],
         },
       ],
-      close: 'Each one of these is a deep industry with its own specialists, its own tooling and hundreds of possible strategies. Nobody is world class at all five, which is why brands end up with five agencies who never speak to each other and a founder trying to referee. A fractional CMO owns the whole equation, decides which five percent is cheapest to buy next, and makes the five work as one. Put the audit and the levers together and you have the complete picture.',
+      close: [
+        'Each of the five is a deep industry, with its own specialists, its own tooling and hundreds of possible strategies.',
+        'Nobody is world class at all five. That is why brands end up with five agencies who never speak to each other, and a founder trying to referee.',
+        'A fractional CMO owns the whole equation and decides which five percent is cheapest to buy next.',
+        'Put the audit and the levers together and you have the complete picture.',
+      ],
     },
     offer: {
       heading: 'A 90-day growth roadmap. Yours to keep, either way.',
@@ -487,46 +532,48 @@ export const SERVICES: Record<string, Service> = {
       ctaHref: 'https://calendly.com/zaq-lengmedia/leng-media-intro-call',
     },
     caseStudy: {
-      heading: 'Spot the opportunity. Ship it in days.',
-      intro: 'One example of how we work. A UK ecommerce client was running its affiliate programme on an off-the-shelf app. The fees grew with every sale, and the experience looked nothing like their brand. So we built them their own affiliate platform.',
+      label: '// Next step',
+      layout: 'grid',
+      heading: 'Then we spot the revenue opportunities.',
+      intro: 'The audit almost always turns up growth that is not on anyone\u2019s channel plan. Here is a recent one. A UK ecommerce client was running its affiliate programme on an off the shelf app: a monthly fee plus up to 2% of every referral sale, on a page that looked nothing like their brand. So we built them their own.',
       items: [
         {
-          label: '// The problem · a typical affiliate app',
-          caption: 'A monthly plan plus up to 2% of every referral sale. The bigger the programme grows, the more the app takes.',
+          label: '// 01 · The old way',
+          caption: 'A monthly plan, plus up to 2% of every referral sale, forever.',
           src: '/case-affiliate-problem-pricing.png',
-          alt: 'Affiliate app pricing: monthly plans from $29.99 to $199.99, plus 1% to 2% of referral sales',
+          alt: 'Affiliate app pricing: monthly plans plus 1% to 2% of referral sales',
           width: 1600, height: 431,
         },
         {
-          label: '// The fix · a branded application page',
-          caption: 'Creators apply on the brand’s own subdomain. Each application lands in the affiliate manager’s inbox to approve.',
+          label: '// 02 · Branded sign up',
+          caption: 'Creators apply on the brand\u2019s own subdomain.',
           src: '/case-affiliate-apply.png',
           alt: 'Affiliate application page with benefits and an apply form',
           width: 1600, height: 1000,
         },
         {
-          label: '// Affiliate dashboard',
-          caption: 'Approved affiliates get their link and discount code straight away, with live stats and a feed of real payouts to keep them motivated.',
+          label: '// 03 · Affiliate dashboard',
+          caption: 'Link, code, live stats and a feed of real payouts.',
           src: '/case-affiliate-dashboard.png',
           alt: 'Affiliate dashboard showing a referral link, discount code, stats and a payout feed',
           width: 1600, height: 1100,
         },
         {
-          label: '// Trade-price stock',
-          caption: 'Affiliates generate a one-time 50% code to buy their own stock, limited to one a month.',
+          label: '// 04 · Trade price stock',
+          caption: 'A one time 50% code, once a month, for their own kit.',
           src: '/case-affiliate-stock.png',
           alt: 'Stock page showing a one-time 50% off code',
           width: 1600, height: 650,
         },
         {
-          label: '// Friday payouts',
-          caption: 'Orders sync from Shopify automatically. Each Friday the manager sees who is owed, pays them, and records it in one click.',
+          label: '// 05 · Friday payouts',
+          caption: 'Orders sync from Shopify. Paid and recorded in one click.',
           src: '/case-affiliate-admin-payouts.png',
           alt: 'Admin payout screen listing affiliates owed this Friday',
           width: 1600, height: 1075,
         },
       ],
-      result: 'The result: no monthly plan, no cut of sales, and an affiliate programme that looks and feels like the brand. Spotting levers like this, and actioning them fast, is what a fractional CMO is for. Screens show sample data; client details are hidden.',
+      result: 'No monthly plan, no cut of the sales, and a programme that looks like the brand. Finding openings like this and shipping them in days is the part of the job that pays for itself. Screens show sample data, client details hidden.',
     },
     related: ['direct-response', 'lead-generation', 'agency-assist'],
   },

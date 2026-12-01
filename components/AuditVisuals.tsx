@@ -121,31 +121,46 @@ export function MarginSplit({
 
 /* ---------------- 03 · profit centres ---------------- */
 
-export interface ProfitRow { label: string; value: string; pct: number; good: boolean }
+export interface CentreRow { label: string; value: string; pct: number; negative?: boolean; cost?: boolean }
+export interface CentreGroup { label: string; rows: CentreRow[] }
 
 export function ProfitCentres({
-  note, heading, rows, caption,
-}: { note: string; heading: string; rows: ProfitRow[]; caption: string }) {
+  note, heading, centres, footer, caption,
+}: { note: string; heading: string; centres: CentreGroup[]; footer: string; caption: string }) {
   const { ref, drawn } = useDrawn<HTMLDivElement>()
+  let n = 0
   return (
     <Panel note={note} heading={heading} caption={caption} innerRef={ref}>
-      <ul className={styles.profitRows}>
-        {rows.map((row, i) => (
-          <li key={row.label} className={styles.profitRow}>
-            <span className={styles.profitLabel}>{row.label}</span>
-            <span className={styles.axis}>
-              <span
-                className={`${styles.profitBar} ${row.good ? styles.profitBarGood : styles.profitBarBad}`}
-                style={{
-                  width: drawn ? `${row.pct / 2}%` : 0,
-                  transitionDelay: `${i * 110}ms`,
-                }}
-              />
-            </span>
-            <span className={`${styles.profitValue} ${row.good ? styles.profitValueGood : ''}`}>{row.value}</span>
-          </li>
-        ))}
-      </ul>
+      {centres.map(group => (
+        <div key={group.label} className={styles.centreGroup}>
+          <span className={styles.centreLabel}>{group.label}</span>
+          <ul className={styles.profitRows}>
+            {group.rows.map(row => {
+              const delay = n++ * 100
+              const tone = row.negative
+                ? styles.profitBarBad
+                : row.cost
+                  ? styles.profitBarCost
+                  : styles.profitBarGood
+              return (
+                <li key={row.label} className={styles.profitRow}>
+                  <span className={styles.profitLabel}>{row.label}</span>
+                  <span className={styles.axis}>
+                    <span
+                      className={`${styles.profitBar} ${tone}`}
+                      style={{ width: drawn ? `${row.pct}%` : 0, transitionDelay: `${delay}ms` }}
+                    />
+                  </span>
+                  <span className={`${styles.profitValue} ${row.negative || row.cost ? '' : styles.profitValueGood}`}>
+                    {row.value}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+      <p className={styles.centreFooter}>{footer}</p>
     </Panel>
   )
 }
