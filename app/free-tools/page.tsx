@@ -8,11 +8,18 @@ import { CALENDLY_INTRO } from '@/lib/calendly'
 
 export const metadata = pageMetadata({
   title: 'Free Growth Tools – Leng Media',
-  description: 'Free ecommerce growth tools, ad spec cheat sheets and AI guides used by our top performing clients. No email required — download and apply immediately.',
+  description: 'Free ecommerce growth tools: a full store audit against your sector benchmarks, ad spec cheat sheets and AI guides used by our top performing clients.',
   path: '/free-tools',
 })
 
 const TOOLS = [
+  {
+    name: 'Ecommerce Audit: funnel, margin and priorities',
+    desc: 'Put in your funnel metrics and your costs. Get your contribution margin, the ROAS you actually break even at, every stage scored against your sector, and a ranked list of what to fix first.',
+    href: '/free-tools/ecommerce-audit',
+    free: true,
+    category: 'Strategy',
+  },
   {
     name: 'Google Display Network (GDN) Ad Specs Cheat Sheet',
     desc: 'Every ad size, format and spec you need for GDN campaigns in one clean reference sheet.',

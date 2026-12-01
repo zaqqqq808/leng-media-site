@@ -24,6 +24,7 @@ export const SERVICE_LINKS: SiteLink[] = [
 export const RESOURCE_LINKS: SiteLink[] = [
   { label: 'Blog', href: '/blog' },
   { label: 'Free Growth Tools', href: '/free-tools' },
+  { label: 'Free Ecommerce Audit Tool', href: '/free-tools/ecommerce-audit' },
   { label: 'AI for Ecommerce Cheat Sheet', href: '/free-tools/ai-cheat-sheet' },
   { label: 'GDN Ad Specs Cheat Sheet', href: '/free-tools/gdn-ad-specs' },
   { label: 'PPC AI Skills for Claude', href: '/free-tools/ppc-ai-skills' },

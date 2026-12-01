@@ -15,6 +15,7 @@ const PAGES: { path: string; priority: number }[] = [
   { path: '/ai-course', priority: 0.7 },
   { path: '/ai-software-tutorials', priority: 0.6 },
   { path: '/free-tools', priority: 0.6 },
+  { path: '/free-tools/ecommerce-audit', priority: 0.8 },
   { path: '/free-tools/ai-cheat-sheet', priority: 0.6 },
   { path: '/free-tools/gdn-ad-specs', priority: 0.5 },
   { path: '/free-tools/ppc-ai-skills', priority: 0.5 },

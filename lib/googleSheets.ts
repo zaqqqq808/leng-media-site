@@ -59,6 +59,107 @@ async function sheetsAccessToken(): Promise<string> {
   return cached.token
 }
 
+/** One finished free audit. Stored a column per figure rather than as a blob,
+ *  so the sheet can be filtered later: every brand under 20% contribution
+ *  margin, everyone whose checkout is the worst gap, and so on. */
+export interface AuditSheetRow {
+  name: string
+  email: string
+  company: string
+  sector: string
+  currency: string
+  score: number
+  grade: string
+  sessions: number
+  conversionRate: number
+  aov: number
+  orders: number
+  revenue: number
+  cpa: number
+  adSpend: number
+  fixedCosts: number
+  contributionPerOrder: number
+  contributionMarginPct: number
+  breakEvenRoas: number
+  operatingProfit: number
+  topPriority: string
+  biggestGap: string
+  channelMix: string
+  swotGiven: string
+  /** ZeroBounce verdict, or why there isn't one. Filter the follow up list on
+   *  this: "valid" is confirmed deliverable, "not_checked" and "check_failed"
+   *  were let through without a real verdict. */
+  emailStatus: string
+}
+
+const AUDIT_TAB = 'Audits'
+const AUDIT_HEADERS = [
+  'Timestamp', 'Name', 'Email', 'Company', 'Sector', 'Currency', 'Score', 'Grade',
+  'Sessions', 'Conversion %', 'AOV', 'Orders', 'Revenue', 'CPA', 'Ad spend', 'Fixed costs',
+  'Contribution per order', 'Contribution margin %', 'Break even ROAS', 'Operating profit',
+  'Top priority', 'Biggest gap', 'Channel mix', 'SWOT given', 'Email status',
+]
+
+/** Creates the Audits tab the first time one is submitted, so the sheet does
+ *  not have to be prepared by hand before the tool goes live. */
+async function ensureAuditTab(sheetId: string, token: string) {
+  const meta = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}?fields=sheets.properties.title`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  )
+  if (!meta.ok) throw new Error(`Sheets metadata failed ${meta.status}: ${await meta.text()}`)
+  const titles: string[] = ((await meta.json()).sheets ?? []).map((s: { properties: { title: string } }) => s.properties.title)
+  if (titles.includes(AUDIT_TAB)) return
+
+  const add = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}:batchUpdate`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ requests: [{ addSheet: { properties: { title: AUDIT_TAB } } }] }),
+  })
+  if (!add.ok) throw new Error(`Sheets addSheet failed ${add.status}: ${await add.text()}`)
+
+  await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(`${AUDIT_TAB}!A1`)}?valueInputOption=RAW`,
+    {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ values: [AUDIT_HEADERS] }),
+    },
+  )
+}
+
+export async function appendAuditRow(row: AuditSheetRow) {
+  const sheetId = process.env.GOOGLE_SHEETS_SHEET_ID
+  if (!process.env.GOOGLE_SA_EMAIL || !process.env.GOOGLE_WIF_AUDIENCE || !sheetId) {
+    console.error('Google Sheets env vars not configured, skipping audit log')
+    return
+  }
+
+  const token = await sheetsAccessToken()
+  await ensureAuditTab(sheetId, token)
+
+  const round = (n: number) => (Number.isFinite(n) ? Math.round(n * 100) / 100 : '')
+  const range = encodeURIComponent(`${AUDIT_TAB}!A:Y`)
+  const res = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}:append?valueInputOption=USER_ENTERED`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        values: [[
+          new Date().toISOString(), row.name, row.email, row.company, row.sector, row.currency,
+          row.score, row.grade, row.sessions, round(row.conversionRate), round(row.aov),
+          Math.round(row.orders), round(row.revenue), round(row.cpa), round(row.adSpend),
+          round(row.fixedCosts), round(row.contributionPerOrder), round(row.contributionMarginPct),
+          round(row.breakEvenRoas), round(row.operatingProfit), row.topPriority, row.biggestGap,
+          row.channelMix, row.swotGiven, row.emailStatus,
+        ]],
+      }),
+    },
+  )
+  if (!res.ok) throw new Error(`Audit append failed ${res.status}: ${await res.text()}`)
+}
+
 export async function appendLeadRow(row: LeadRow) {
   const sheetId = process.env.GOOGLE_SHEETS_SHEET_ID
 
