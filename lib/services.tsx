@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CALENDLY_INTRO } from '@/lib/calendly'
 
 // Service page copy and config. Read by /services/[slug] and the sitemap.
 
@@ -327,7 +328,7 @@ export const SERVICES: Record<string, Service> = {
       risk: 'No monthly fees. If the leads don’t come, we don’t get paid.',
       qualifier: 'High-ticket products and services only. You fund the ad spend. Limited spots each month.',
       ctaLabel: 'Apply to Partner With Us →',
-      ctaHref: 'https://calendly.com/zaq-lengmedia/leng-media-intro-call',
+      ctaHref: CALENDLY_INTRO,
     },
     related: ['direct-response', 'ai-solutions', 'fractional-cmo'],
   },
@@ -336,10 +337,10 @@ export const SERVICES: Record<string, Service> = {
     outcomesAtEnd: true,
     name: 'Fractional CMO Services',
     metaTitle: 'Fractional CMO Services for Ecommerce & DTC Brands',
-    tagline: 'Fractional CMO services for ecommerce and DTC brands in the USA and UK. Senior marketing leadership without the full-time salary.',
-    metaDescription: 'Leng Media provides fractional CMO services for ecommerce and DTC brands in the USA and UK. From £15,000/month.',
+    tagline: 'For ecommerce and DTC brands doing over $100,000 a month. Senior marketing leadership in the USA and UK, without the full time salary.',
+    metaDescription: 'Fractional CMO services for ecommerce and DTC brands over $100,000 a month, in the USA and UK. $10,000 to $20,000 a month, one to three months.',
     description: [
-      'Most brands find us at the same point. Revenue is growing, marketing half works, and nobody senior owns it. The founder is still signing off creative, the junior team has no north star, and a full time CMO at £200k feels premature. That is the gap we fill. We have decades on both the brand and the agency side, online and offline, and we will either set the direction and sit in your leadership meetings or take full control of execution across every channel. Most clients land somewhere in between, and we adapt.',
+      'We work with brands doing over $100,000 a month. At $10,000 to $20,000 a month for a one to three month engagement, that is the line where the maths works for both of us. Above it, most brands find us at the same point: revenue is growing, marketing half works, and nobody senior owns it. The founder is still signing off creative, the junior team has no north star, and a full time CMO at $200,000 a year feels premature. That is the gap we fill. We have decades on both the brand and the agency side, online and offline, and we will either set the direction and sit in your leadership meetings or take full control of execution across every channel.',
     ],
     outcomes: [
       'Marketing strategy, annual planning and full budget allocation',
@@ -509,9 +510,9 @@ export const SERVICES: Record<string, Service> = {
       what: 'A 60-minute strategy session with a senior marketer, followed by a written 90-day roadmap: channels, budget split, and priorities for your brand.',
       time: 'Roadmap delivered within a week of the call.',
       risk: 'If you don’t hire us, keep the roadmap and run it yourself.',
-      qualifier: 'For brands doing $50k+/month. Limited spots each quarter.',
+      qualifier: 'For brands doing $100k+/month. Limited spots each quarter.',
       ctaLabel: 'Book Your Strategy Session →',
-      ctaHref: 'https://calendly.com/zaq-lengmedia/leng-media-intro-call',
+      ctaHref: CALENDLY_INTRO,
     },
     caseStudy: {
       label: '// Next step',
