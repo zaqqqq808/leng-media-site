@@ -5,11 +5,12 @@ import { appendAuditRow, appendLeadRow } from '@/lib/googleSheets'
 import { validateEmail } from '@/lib/emailValidation'
 import { buildReport, CURRENCY_SYMBOL, type AuditInput, type Currency } from '@/lib/audit/engine'
 
-/** Sender and internal recipient come from the environment so no mailbox is
- *  hardcoded here. Without AUDIT_FROM_EMAIL the report still renders on the
- *  page and still lands in the sheet, it just does not get emailed. */
-const FROM = process.env.AUDIT_FROM_EMAIL
-const NOTIFY = process.env.AUDIT_NOTIFY_EMAIL
+/** Sent from Zaq's own address, because the email ends by asking them to reply
+ *  and a personal sender gets far more replies than a noreply ever will.
+ *  The lengmedia.com domain is already verified in Resend, which is what makes
+ *  this deliverable. Both can be overridden in Vercel without a code change. */
+const FROM = process.env.AUDIT_FROM_EMAIL || 'Zaq Qureshi <zaq@lengmedia.com>'
+const NOTIFY = process.env.AUDIT_NOTIFY_EMAIL || 'zaq@lengmedia.com'
 
 const CURRENCIES: Currency[] = ['GBP', 'USD', 'EUR']
 
@@ -205,7 +206,7 @@ ${report.limits.map(l => `<li style="margin-bottom:8px">${escapeHtml(l)}</li>`).
       const sent = await Promise.allSettled(sends)
       for (const s of sent) if (s.status === 'rejected') console.error('Audit email failed', s.reason)
     } else {
-      console.error('AUDIT_FROM_EMAIL or RESEND_API_KEY not set, audit report not emailed')
+      console.error('RESEND_API_KEY not set, audit report not emailed')
     }
 
     return NextResponse.json({ success: true })
