@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { sameOrigin, looksLikeBot, clientIp, rateLimited, escapeHtml, EMAIL_RE, HONEYPOT_FIELD } from '@/lib/formGuard'
 import { appendAuditRow, appendLeadRow } from '@/lib/googleSheets'
 import { validateEmail } from '@/lib/emailValidation'
+import { auditEmailHtml } from '@/lib/audit/emailReport'
 import { buildReport, CURRENCY_SYMBOL, type AuditInput, type Currency } from '@/lib/audit/engine'
 
 /** Sent from Zaq's own address, because the email ends by asking them to reply
@@ -150,40 +151,7 @@ export async function POST(req: Request) {
 
     if (FROM && process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY)
-      const row = (label: string, value: string, note = '') =>
-        `<tr><td style="padding:10px 0;border-bottom:1px solid #e6e6e6"><strong>${escapeHtml(label)}</strong>${note ? `<br><span style="color:#666;font-size:13px">${escapeHtml(note)}</span>` : ''}</td><td style="padding:10px 0;border-bottom:1px solid #e6e6e6;text-align:right;white-space:nowrap">${escapeHtml(value)}</td></tr>`
-
-      const html = `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:620px;color:#1d1d1d;line-height:1.6">
-<p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;margin:0 0 8px">Leng Media // Ecommerce audit</p>
-<h1 style="font-size:26px;margin:0 0 6px">${escapeHtml(company || name)}: ${report.score}/100, ${escapeHtml(report.grade)}</h1>
-<p style="font-size:16px;margin:0 0 26px">${escapeHtml(report.verdictLine)}</p>
-
-<h2 style="font-size:17px;margin:0 0 10px">The four numbers that matter</h2>
-<table style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:28px">
-${row('Contribution margin', `${e.contributionMarginPct.toFixed(1)}%`, `${money(e.contributionPerOrder)} per order`)}
-${row('Break even ROAS', Number.isFinite(e.breakEvenRoas) ? `${e.breakEvenRoas.toFixed(2)}x` : 'n/a', 'below this, orders lose money')}
-${row('Most you can pay per order', money(e.maxCpa), input.adSpend > 0 ? `you pay ${money(e.cpa)}` : 'no ad spend running')}
-${row('Monthly operating profit', money(e.operatingProfit), `on ${Math.round(e.orders).toLocaleString()} orders`)}
-</table>
-
-<h2 style="font-size:17px;margin:0 0 10px">Your funnel against ${escapeHtml(report.sectorLabel.toLowerCase())}</h2>
-<table style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:28px">
-${report.funnel.map(r => row(r.label, `${r.value.toFixed(1)}%`, r.benchmark !== undefined ? `sector ${r.benchmark.toFixed(1)}%${r.opportunity ? `, gap worth ${money(r.opportunity)}/mo` : ''}` : '')).join('')}
-</table>
-
-<h2 style="font-size:17px;margin:0 0 10px">What to do, in order</h2>
-<ol style="font-size:15px;padding-left:20px;margin:0 0 28px">
-${report.priorities.map(p => `<li style="margin-bottom:14px"><strong>${escapeHtml(p.element)}: ${escapeHtml(p.headline)}</strong>${p.value ? ` <span style="color:#666">(${escapeHtml(money(p.value))}/mo)</span>` : ''}<br>${escapeHtml(p.action)}</li>`).join('')}
-</ol>
-
-<h2 style="font-size:17px;margin:0 0 10px">What this cannot tell you</h2>
-<ul style="font-size:14px;color:#555;padding-left:20px;margin:0 0 28px">
-${report.limits.map(l => `<li style="margin-bottom:8px">${escapeHtml(l)}</li>`).join('')}
-</ul>
-
-<p style="font-size:15px">A real audit runs on your analytics, your ad accounts, your rankings and your competitors, and it ends with a plan rather than a ranked list. If you want that done properly, reply to this email and we will set up a call.</p>
-<p style="font-size:13px;color:#888;margin-top:26px">You got this because you ran the free audit at lengmedia.com. Reply with the word delete and we will remove your data.</p>
-</div>`
+      const html = auditEmailHtml(report, input, name, company)
 
       const sends: Promise<unknown>[] = [
         resend.emails.send({

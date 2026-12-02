@@ -20,6 +20,11 @@ export interface Channels {
   social: number
   email: number
   direct: number
+  /** GA4's AI Assistant channel: arrivals from ChatGPT, Perplexity and the
+   *  like. Counted inside organicSearch as well, because SEO and AEO are one
+   *  element here, but kept separately so the AEO verdict has real evidence
+   *  rather than an admission that it cannot see anything. */
+  aiAssistant?: number
 }
 
 export interface Swot { s: string; w: string; o: string; t: string }
@@ -377,6 +382,21 @@ function channelRows(input: AuditInput, econ: Economics): MetricRow[] {
       : 'Organic is doing real work here, which is an asset that compounds rather than resets each month.',
   })
 
+  // The one part of AEO that can be measured from a form. No published
+  // benchmark exists yet, so this reports the number and what it implies
+  // rather than grading it against an invented average.
+  if (c.aiAssistant !== undefined) {
+    rows.push({
+      label: 'Arrivals from AI assistants',
+      value: c.aiAssistant,
+      unit: '%',
+      verdict: 'unknown',
+      note: c.aiAssistant >= 2
+        ? `People are already arriving having asked an AI about your category, and they convert like a recommendation rather than an ad. There is no published benchmark to grade this against yet, which is itself the point: the brands measuring it now are the ones who will own it before the rest of the category notices.`
+        : 'Barely registering yet. That is the current normal, and it is exactly why the ground is still open: almost nobody in your category is writing for the questions an AI gets asked about products like yours.',
+    })
+  }
+
   if (input.emailRevenueShare !== undefined) {
     const band = EMAIL_SHARE_TARGETS.find(b => econ.revenue <= b.maxMonthlyRevenue) ?? EMAIL_SHARE_TARGETS[EMAIL_SHARE_TARGETS.length - 1]
     const gap = band.low - input.emailRevenueShare
@@ -483,19 +503,30 @@ function priorities(input: AuditInput, econ: Economics, funnel: MetricRow[], cha
     })
   }
 
-  // SEO and AEO, deliberately honest about what the inputs cannot support
+  // SEO and AEO. Still honest about what a form cannot support, but the AI
+  // assistant figure is real evidence when it is given, so the verdict stops
+  // being a shrug.
   const organic = input.channels?.organicSearch
+  const ai = input.channels?.aiAssistant
+  const organicEvidence = organic !== undefined
+    ? `Organic search is ${organic.toFixed(0)}% of your sessions. ${organic < 15 ? 'In most categories that is well under where it should sit, and it is the only channel whose cost per visit falls as it grows.' : 'That is a real asset, and the question becomes whether it is growing or coasting.'}`
+    : 'You skipped the channel split, so nothing here can tell us whether organic is under indexed or already working.'
+  const aiEvidence = ai !== undefined
+    ? ` ${ai.toFixed(1)}% of your traffic now arrives from an AI assistant. ${ai >= 2 ? 'That is already a channel rather than a rounding error, and it is growing from a base of nothing.' : 'Small, but it is the number to watch: it was zero for everyone not long ago.'}`
+    : ''
   raw.push({
     element: 'SEO and AEO',
     headline: organic !== undefined && organic < 15
       ? 'Your cheapest channel is carrying almost nothing'
-      : 'Worth a proper look, but not from these numbers',
-    evidence: organic !== undefined
-      ? `Organic search is ${organic.toFixed(0)}% of your sessions. ${organic < 15 ? 'In most categories that is well under where it should sit, and it is the only channel whose cost per visit falls as it grows.' : 'That is a real asset, and the question becomes whether it is growing or coasting.'}`
-      : 'You skipped the channel split, so nothing here can tell us whether organic is under indexed or already working.',
-    action: 'A real verdict needs your rankings, the search volume in your category and who currently gets cited in AI answers for your buying questions. None of that can be typed into a form, and anyone who grades your SEO without it is guessing.',
-    confidence: 'needsData',
-    score: organic !== undefined && organic < 15 ? 75 : 40,
+      : ai !== undefined && ai >= 2
+        ? 'You are already being recommended by AI. Build on it'
+        : 'Worth a proper look, but not from these numbers',
+    evidence: organicEvidence + aiEvidence,
+    action: ai !== undefined
+      ? 'Write the answers to the questions buyers ask an assistant about your category, not the keywords they used to type. Then make sure the pages carrying those answers are crawlable and quotable. A full verdict still needs your rankings and who gets cited in your category today, which no form can capture.'
+      : 'A real verdict needs your rankings, the search volume in your category and who currently gets cited in AI answers for your buying questions. None of that can be typed into a form, and anyone who grades your SEO without it is guessing.',
+    confidence: ai !== undefined ? 'medium' : 'needsData',
+    score: organic !== undefined && organic < 15 ? 75 : ai !== undefined && ai >= 2 ? 65 : 40,
   })
 
   // Organic social
@@ -567,7 +598,9 @@ export function buildReport(input: AuditInput): Report {
     swotSynthesis: swotSynthesis(input, econ, funnel),
     priorities: priorities(input, econ, funnel, channels),
     limits: [
-      'SEO and AEO cannot be graded from these inputs. That needs your rankings, your category search volume and who currently owns the AI answers for your buying questions.',
+      input.channels?.aiAssistant !== undefined
+        ? 'SEO and AEO are still only half visible here. We can see how much traffic arrives from search and from AI assistants, but not what you rank for, how big the category is, or who gets cited instead of you.'
+        : 'SEO and AEO cannot be graded from these inputs. That needs your rankings, your category search volume and who currently owns the AI answers for your buying questions.',
       'Lifetime value and repeat rate are missing, so every figure here is a first order view. A brand whose customers buy three times a year can pay far more for the first order than this report allows for.',
       'Benchmarks are medians across many stores. Your own last twelve months is a better comparison than any of them, and it is the first thing we pull on a real audit.',
       'Nothing here has seen your site, your ad accounts or your competitors.',

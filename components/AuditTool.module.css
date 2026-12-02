@@ -80,6 +80,13 @@
 }
 .suggestion:hover { background: var(--neon-soft); }
 
+.groupLabel {
+  font-family: var(--font-mono), monospace; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--neon);
+  margin: 30px 0 16px;
+}
+.groupLabel:first-of-type { margin-top: 8px; }
+
 .peek {
   margin: 26px 0 0; padding: 14px 16px;
   border-left: 2px solid var(--neon); background: var(--accent-tint);

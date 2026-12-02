@@ -14,7 +14,12 @@ const START: Fields = {
   sectorId: 'fashion', currency: 'GBP',
   sessions: '', addToCartRate: '', checkoutRate: '', conversionRate: '', aov: '',
   cogsPct: '', shippingPerOrder: '', feesPct: '3', returnsPct: '', adSpend: '', fixedCosts: '',
-  paid: '', organicSearch: '', social: '', email: '', direct: '',
+  // GA4's own channel names, taking session counts straight off the screen.
+  // Asking for percentages meant everyone had to divide first, which is the
+  // step people got wrong or gave up on.
+  gaPaidSearch: '', gaPaidSocial: '', gaCrossNetwork: '', gaOtherPaid: '',
+  gaOrganicSearch: '', gaAiAssistant: '', gaOrganicSocial: '',
+  gaEmail: '', gaReferral: '', gaDirect: '', gaUnassigned: '', gaOtherFree: '',
   emailRevenueShare: '',
   swotS: '', swotW: '', swotO: '', swotT: '',
   name: '', company: '', contactEmail: '',
@@ -25,6 +30,13 @@ const num = (v: string) => {
   return Number.isFinite(n) ? n : NaN
 }
 const has = (v: string) => v.trim() !== '' && Number.isFinite(num(v))
+/** 0 for a blank box, so a skipped channel is simply no sessions. */
+const count = (v: string) => (has(v) ? Math.max(0, num(v)) : 0)
+
+/** GA4 channels we collect, grouped the way the step presents them. */
+const GA_PAID = ['gaPaidSearch', 'gaPaidSocial', 'gaCrossNetwork', 'gaOtherPaid'] as const
+const GA_FREE = ['gaOrganicSearch', 'gaAiAssistant', 'gaOrganicSocial', 'gaEmail', 'gaReferral', 'gaDirect', 'gaUnassigned', 'gaOtherFree'] as const
+const GA_KEYS: string[] = [...GA_PAID, ...GA_FREE]
 
 interface FieldDef {
   key: string
@@ -81,6 +93,13 @@ export default function AuditTool() {
   }
   const currency = f.currency as Currency
 
+  /** Total sessions across the GA4 boxes, for the cross-check against step 2. */
+  const gaTotal = useMemo(
+    () => GA_KEYS.reduce((a, k) => a + count(f[k]), 0),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    GA_KEYS.map(k => f[k]),
+  )
+
   /** Running total so the form rewards finishing it. */
   const peek = useMemo(() => {
     if (!has(f.sessions) || !has(f.conversionRate) || !has(f.aov)) return null
@@ -117,13 +136,11 @@ export default function AuditTool() {
       if (!has(f.fixedCosts)) e.fixedCosts = 'Required. Rent, salaries, software, warehousing.'
     }
     if (which === 3) {
-      const keys = ['paid', 'organicSearch', 'social', 'email', 'direct']
-      const given = keys.filter(k => has(f[k]))
-      if (given.length) {
-        const total = given.reduce((a, k) => a + num(f[k]), 0)
-        if (Math.abs(total - 100) > 5) {
-          e.paid = `Your channel split adds up to ${Math.round(total)}%. It needs to be within five points of 100, or leave the whole step blank.`
-        }
+      // Counts, so there is no total to police. The only thing that breaks the
+      // maths is every box being zero.
+      const given = GA_KEYS.filter(k => has(f[k]))
+      if (given.length && given.reduce((a, k) => a + num(f[k]), 0) <= 0) {
+        e.gaOrganicSearch = 'Those are all zero, so there is nothing to work out. Put your session counts in, or skip the step.'
       }
     }
     if (which === 5) {
@@ -135,9 +152,27 @@ export default function AuditTool() {
     return Object.keys(e).length === 0
   }
 
+  /** GA4 session counts mapped onto the five elements, as percentages.
+   *  Cross-network is paid: that is where Performance Max and Demand Gen land.
+   *  AI Assistant counts inside organic search, because SEO and AEO are one
+   *  element, and is also passed on its own so the AEO verdict has evidence. */
+  const toChannels = () => {
+    if (!GA_KEYS.some(k => has(f[k]))) return undefined
+    const c = Object.fromEntries(GA_KEYS.map(k => [k, count(f[k])])) as Record<string, number>
+    const total = GA_KEYS.reduce((a, k) => a + c[k], 0)
+    if (total <= 0) return undefined
+    const pct = (v: number) => (v / total) * 100
+    return {
+      paid: pct(c.gaPaidSearch + c.gaPaidSocial + c.gaCrossNetwork + c.gaOtherPaid),
+      organicSearch: pct(c.gaOrganicSearch + c.gaAiAssistant),
+      social: pct(c.gaOrganicSocial),
+      email: pct(c.gaEmail),
+      direct: pct(c.gaDirect + c.gaReferral + c.gaUnassigned + c.gaOtherFree),
+      aiAssistant: has(f.gaAiAssistant) ? pct(c.gaAiAssistant) : undefined,
+    }
+  }
+
   const toInput = (): AuditInput => {
-    const channelKeys = ['paid', 'organicSearch', 'social', 'email', 'direct']
-    const anyChannel = channelKeys.some(k => has(f[k]))
     const anySwot = [f.swotS, f.swotW, f.swotO, f.swotT].some(v => v.trim())
     return {
       sectorId: f.sectorId,
@@ -153,13 +188,7 @@ export default function AuditTool() {
       returnsPct: num(f.returnsPct),
       adSpend: num(f.adSpend),
       fixedCosts: num(f.fixedCosts),
-      channels: anyChannel ? {
-        paid: has(f.paid) ? num(f.paid) : 0,
-        organicSearch: has(f.organicSearch) ? num(f.organicSearch) : 0,
-        social: has(f.social) ? num(f.social) : 0,
-        email: has(f.email) ? num(f.email) : 0,
-        direct: has(f.direct) ? num(f.direct) : 0,
-      } : undefined,
+      channels: toChannels(),
       emailRevenueShare: has(f.emailRevenueShare) ? num(f.emailRevenueShare) : undefined,
       swot: anySwot ? { s: f.swotS, w: f.swotW, o: f.swotO, t: f.swotT } : undefined,
     }
@@ -307,14 +336,43 @@ export default function AuditTool() {
         {step === 3 && (
           <>
             <h2 className={styles.stepTitle}>Where the traffic comes from</h2>
-            <p className={styles.stepIntro}>Skippable, but it is the step that earns its place. Without it the report can only grade your site and your margins. With it, it can rank all five growth channels against each other instead of guessing. Roughly right is fine.</p>
+            <p className={styles.stepIntro}>
+              Skippable, but it is the step that earns its place. Without it the report can only grade your site and your margins, and the ranking of the five channels has nothing to stand on.
+              In GA4 it is Reports, then Acquisition, then Traffic acquisition. These are GA4&apos;s own channel names, so copy the session counts straight across and leave anything you do not have blank.
+            </p>
+
+            <p className={styles.groupLabel}>// Paid</p>
             <div className={styles.grid2}>
-              <Field def={{ key: 'paid', label: 'Paid ads', suffix: '%', optional: true, placeholder: '62' }} value={f.paid} error={errors.paid} currency={currency} onChange={set('paid')} />
-              <Field def={{ key: 'organicSearch', label: 'Organic search', suffix: '%', optional: true, placeholder: '11' }} value={f.organicSearch} error={errors.organicSearch} currency={currency} onChange={set('organicSearch')} />
-              <Field def={{ key: 'social', label: 'Organic social', suffix: '%', optional: true, placeholder: '9' }} value={f.social} error={errors.social} currency={currency} onChange={set('social')} />
-              <Field def={{ key: 'email', label: 'Email and SMS', suffix: '%', optional: true, placeholder: '8' }} value={f.email} error={errors.email} currency={currency} onChange={set('email')} />
-              <Field def={{ key: 'direct', label: 'Direct and everything else', suffix: '%', optional: true, placeholder: '10' }} value={f.direct} error={errors.direct} currency={currency} onChange={set('direct')} />
-              <Field def={{ key: 'emailRevenueShare', label: 'Email and SMS share of revenue', suffix: '%', optional: true, hint: 'From Klaviyo or your email platform, last 90 days.', placeholder: '8' }} value={f.emailRevenueShare} error={errors.emailRevenueShare} currency={currency} onChange={set('emailRevenueShare')} />
+              <Field def={{ key: 'gaPaidSearch', label: 'Paid Search', optional: true, hint: 'Google and Bing ads.', placeholder: '0' }} value={f.gaPaidSearch} error={errors.gaPaidSearch} currency={currency} onChange={set('gaPaidSearch')} />
+              <Field def={{ key: 'gaPaidSocial', label: 'Paid Social', optional: true, hint: 'Meta, TikTok, Pinterest ads.', placeholder: '0' }} value={f.gaPaidSocial} error={errors.gaPaidSocial} currency={currency} onChange={set('gaPaidSocial')} />
+              <Field def={{ key: 'gaCrossNetwork', label: 'Cross-network', optional: true, hint: 'Performance Max and Demand Gen.', placeholder: '0' }} value={f.gaCrossNetwork} error={errors.gaCrossNetwork} currency={currency} onChange={set('gaCrossNetwork')} />
+              <Field def={{ key: 'gaOtherPaid', label: 'Any other paid', optional: true, hint: 'Display, Paid Shopping, Paid Video.', placeholder: '0' }} value={f.gaOtherPaid} error={errors.gaOtherPaid} currency={currency} onChange={set('gaOtherPaid')} />
+            </div>
+
+            <p className={styles.groupLabel}>// Everything else</p>
+            <div className={styles.grid2}>
+              <Field def={{ key: 'gaOrganicSearch', label: 'Organic Search', optional: true, hint: 'Free clicks from Google and Bing.', placeholder: '404' }} value={f.gaOrganicSearch} error={errors.gaOrganicSearch} currency={currency} onChange={set('gaOrganicSearch')} />
+              <Field def={{ key: 'gaAiAssistant', label: 'AI Assistant', optional: true, hint: 'ChatGPT, Perplexity and the like. Worth finding: it is the only AEO figure this report can use.', placeholder: '26' }} value={f.gaAiAssistant} error={errors.gaAiAssistant} currency={currency} onChange={set('gaAiAssistant')} />
+              <Field def={{ key: 'gaOrganicSocial', label: 'Organic Social', optional: true, hint: 'Unpaid posts and profile links.', placeholder: '129' }} value={f.gaOrganicSocial} error={errors.gaOrganicSocial} currency={currency} onChange={set('gaOrganicSocial')} />
+              <Field def={{ key: 'gaEmail', label: 'Email', optional: true, hint: 'Your campaigns and flows.', placeholder: '15' }} value={f.gaEmail} error={errors.gaEmail} currency={currency} onChange={set('gaEmail')} />
+              <Field def={{ key: 'gaReferral', label: 'Referral', optional: true, hint: 'Links from other sites.', placeholder: '0' }} value={f.gaReferral} error={errors.gaReferral} currency={currency} onChange={set('gaReferral')} />
+              <Field def={{ key: 'gaDirect', label: 'Direct', optional: true, hint: 'Typed the address or used a bookmark.', placeholder: '216' }} value={f.gaDirect} error={errors.gaDirect} currency={currency} onChange={set('gaDirect')} />
+              <Field def={{ key: 'gaUnassigned', label: 'Unassigned', optional: true, hint: 'GA4 could not place it.', placeholder: '36' }} value={f.gaUnassigned} error={errors.gaUnassigned} currency={currency} onChange={set('gaUnassigned')} />
+              <Field def={{ key: 'gaOtherFree', label: 'Any other', optional: true, hint: 'The small ones: Organic Shopping, Organic Video, Affiliates, SMS.', placeholder: '3' }} value={f.gaOtherFree} error={errors.gaOtherFree} currency={currency} onChange={set('gaOtherFree')} />
+            </div>
+
+            {gaTotal > 0 && (
+              <p className={styles.peek}>
+                That is <strong>{gaTotal.toLocaleString()} sessions</strong> across all channels.
+                {has(f.sessions) && Math.abs(gaTotal - num(f.sessions)) / Math.max(num(f.sessions), 1) > 0.2 && (
+                  <> You entered <strong>{Math.round(num(f.sessions)).toLocaleString()}</strong> earlier, so these two are covering different periods. Worth making them the same month before you go on.</>
+                )}
+              </p>
+            )}
+
+            <p className={styles.groupLabel}>// From your email platform</p>
+            <div className={styles.grid2}>
+              <Field def={{ key: 'emailRevenueShare', label: 'Email and SMS share of revenue', suffix: '%', optional: true, hint: 'From Klaviyo or whatever you send with, last 90 days. This one is a percentage, not a session count.', placeholder: '11' }} value={f.emailRevenueShare} error={errors.emailRevenueShare} currency={currency} onChange={set('emailRevenueShare')} />
             </div>
           </>
         )}
