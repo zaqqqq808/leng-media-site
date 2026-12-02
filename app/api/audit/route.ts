@@ -4,6 +4,7 @@ import { sameOrigin, looksLikeBot, clientIp, rateLimited, escapeHtml, EMAIL_RE, 
 import { appendAuditRow, appendLeadRow } from '@/lib/googleSheets'
 import { validateEmail } from '@/lib/emailValidation'
 import { auditEmailHtml } from '@/lib/audit/emailReport'
+import { fetchSeoInsight } from '@/lib/audit/seo'
 import { buildReport, CURRENCY_SYMBOL, type AuditInput, type Currency } from '@/lib/audit/engine'
 
 /** Sent from Zaq's own address, because the email ends by asking them to reply
@@ -103,7 +104,13 @@ export async function POST(req: Request) {
       )
     }
 
-    const report = buildReport(input)
+    // Ahrefs runs only once the address is known good, so a throwaway address
+    // cannot burn API units. Fails open to null: no key, a bad domain or an
+    // outage simply leaves the SEO section out.
+    const siteUrl = str(body.siteUrl, 300)
+    const seo = siteUrl ? await fetchSeoInsight(siteUrl, input.currency) : null
+
+    const report = buildReport(input, seo)
     const e = report.economics
     const sym = CURRENCY_SYMBOL[input.currency]
     const money = (v: number) => `${v < 0 ? '-' : ''}${sym}${Math.abs(Math.round(v)).toLocaleString()}`
@@ -139,6 +146,9 @@ export async function POST(req: Request) {
           : 'not given',
         swotGiven: input.swot ? 'yes' : 'no',
         emailStatus: check.checked ? [check.status, check.subStatus].filter(Boolean).join(' / ') : check.status,
+        website: seo?.domain ?? siteUrl,
+        domainRating: seo ? seo.domainRating : '',
+        competitorDr: seo && seo.medianCompetitorDr ? seo.medianCompetitorDr : '',
       }),
       appendLeadRow({
         name, email,
@@ -177,7 +187,7 @@ export async function POST(req: Request) {
       console.error('RESEND_API_KEY not set, audit report not emailed')
     }
 
-    return NextResponse.json({ success: true })
+    return NextResponse.json({ success: true, seo })
   } catch (err) {
     console.error('Audit route failed', err)
     return NextResponse.json({ error: 'Failed to build report' }, { status: 500 })

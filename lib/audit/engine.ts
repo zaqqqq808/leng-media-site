@@ -8,6 +8,7 @@ import {
   EMAIL_SHARE_TARGETS, EMAIL_SHARE_COHORT, OPERATING_BUFFER,
   type SourceKey,
 } from './benchmarks'
+import type { SeoInsight } from './seo'
 
 export { SECTORS }
 
@@ -56,7 +57,7 @@ export interface MetricRow {
   label: string
   value: number
   benchmark?: number
-  unit: '%' | 'money' | 'x'
+  unit: '%' | 'money' | 'x' | 'count'
   verdict: Verdict
   /** What the benchmark actually is, for the verdict pill and the figure line.
    *  Not every row is measured against a sector median: some are measured
@@ -103,6 +104,11 @@ export interface Priority {
 
 export interface Report {
   sectorLabel: string
+  /** Null whenever Ahrefs could not be reached, had no key, or the domain was
+   *  not usable. The report then says so rather than guessing. */
+  seo: SeoInsight | null
+  seoRows: MetricRow[]
+  seoImplications: string[]
   currency: Currency
   score: number
   grade: string
@@ -416,6 +422,76 @@ function channelRows(input: AuditInput, econ: Economics): MetricRow[] {
   return rows
 }
 
+/** Organic sessions a month, from their own analytics rather than an estimate. */
+function organicSessions(input: AuditInput): number {
+  if (!input.channels) return 0
+  return input.sessions * (input.channels.organicSearch / 100)
+}
+
+function seoRows(seo: SeoInsight | null): MetricRow[] {
+  if (!seo) return []
+  return [
+    {
+      label: 'Domain Rating',
+      value: seo.domainRating,
+      benchmark: seo.medianCompetitorDr || undefined,
+      unit: 'count',
+      benchmarkLabel: 'the sites you compete with',
+      verdict: judge(seo.domainRating, seo.medianCompetitorDr),
+      note: 'Ahrefs’ measure of how much authority your backlinks carry, on a log scale from 0 to 100. Getting from 20 to 30 is far easier than 60 to 70. This is the number that decides what you are allowed to rank for.',
+    },
+    {
+      label: 'Keywords you rank for',
+      value: seo.organicKeywords,
+      benchmark: seo.medianCompetitorKeywords || undefined,
+      unit: 'count',
+      benchmarkLabel: 'the sites you compete with',
+      verdict: judge(seo.organicKeywords, seo.medianCompetitorKeywords),
+      note: seo.invisible
+        ? 'Ahrefs can find no keywords for you at all. For a small or newer site that is common, and it is a finding rather than a fault: nothing you publish is currently earning a position worth measuring.'
+        : 'Every one of these is a page already earning its place. The gap against the median competitor is the size of the ground still uncovered.',
+    },
+  ]
+}
+
+function seoImplications(input: AuditInput, econ: Economics, seo: SeoInsight | null): string[] {
+  if (!seo) return []
+  const sym = CURRENCY_SYMBOL[input.currency]
+  const out: string[] = []
+  const peers = seo.competitors.length
+
+  if (peers) {
+    out.push(`We looked at the ${peers} sites competing for the same keywords as ${seo.domain}. Their median Domain Rating is ${seo.medianCompetitorDr.toFixed(0)} against your ${seo.domainRating.toFixed(1)}, and the median one ranks for ${Math.round(seo.medianCompetitorKeywords).toLocaleString()} keywords against your ${seo.organicKeywords.toLocaleString()}. Median rather than average on purpose: a competitor set almost always contains one national retailer, and an average against them tells you nothing.`)
+  }
+
+  if (seo.domainRating < seo.medianCompetitorDr * 0.6) {
+    out.push('Authority is your constraint, not content. Publishing more pages while the gap in Domain Rating stays this wide mostly produces pages nobody finds. Links and digital PR come before volume.')
+  } else if (seo.domainRating >= seo.medianCompetitorDr) {
+    out.push('You have the authority to rank and are not using it. When Domain Rating is at or above the people you compete with but the keyword count is not, the bottleneck is coverage: there are not enough pages answering the things buyers search for.')
+  }
+
+  // The money comes from their own analytics, never from a modelled estimate.
+  const organic = organicSessions(input)
+
+  // Ahrefs seeing nothing while their analytics records real organic sessions
+  // looks like a contradiction, so it gets explained rather than left to
+  // undermine the rest. It is also the most useful thing in this section: that
+  // traffic is almost certainly people searching the brand name, which means
+  // none of the category's demand is being captured.
+  if (seo.invisible && organic > 0) {
+    out.push(`Worth reconciling two numbers that look like they disagree. Your analytics records ${Math.round(organic).toLocaleString()} organic sessions a month, and Ahrefs can see no keywords at all. Both are right. Ahrefs indexes positions for category terms, so what it cannot see is almost always brand search: people who already knew your name and typed it in. That is the finding. You are capturing demand you already created and almost none of the demand that exists in the category.`)
+  }
+  if (organic > 0) {
+    const perSession = (input.conversionRate / 100) * econ.preMarketingContribution
+    const today = organic * perSession
+    out.push(`On your own numbers, organic is bringing ${Math.round(organic).toLocaleString()} sessions a month, and at your conversion rate and margin that is worth about ${sym}${Math.round(today).toLocaleString()} a month in contribution. Every further ${sym}${Math.round(today / 10).toLocaleString()} of it is a 10% improvement in organic, and unlike ads it does not stop when you stop paying.`)
+  } else {
+    out.push('You did not give a channel split, so we cannot put a figure on what organic is worth to you today. Add it and the next run will.')
+  }
+
+  return out
+}
+
 function swotSynthesis(input: AuditInput, econ: Economics, funnel: MetricRow[]): string[] {
   if (!input.swot) return []
   const out: string[] = []
@@ -438,7 +514,7 @@ function swotSynthesis(input: AuditInput, econ: Economics, funnel: MetricRow[]):
   return out
 }
 
-function priorities(input: AuditInput, econ: Economics, funnel: MetricRow[], channels: MetricRow[]): Priority[] {
+function priorities(input: AuditInput, econ: Economics, funnel: MetricRow[], channels: MetricRow[], seo: SeoInsight | null): Priority[] {
   const sym = CURRENCY_SYMBOL[input.currency]
   const raw: (Omit<Priority, 'rank'> & { score: number })[] = []
 
@@ -514,19 +590,32 @@ function priorities(input: AuditInput, econ: Economics, funnel: MetricRow[], cha
   const aiEvidence = ai !== undefined
     ? ` ${ai.toFixed(1)}% of your traffic now arrives from an AI assistant. ${ai >= 2 ? 'That is already a channel rather than a rounding error, and it is growing from a base of nothing.' : 'Small, but it is the number to watch: it was zero for everyone not long ago.'}`
     : ''
+  const drGap = seo && seo.medianCompetitorDr > 0 ? seo.medianCompetitorDr - seo.domainRating : 0
+  const authorityBound = Boolean(seo && seo.medianCompetitorDr > 0 && seo.domainRating < seo.medianCompetitorDr * 0.6)
+  const seoEvidence = seo
+    ? ` Your Domain Rating is ${seo.domainRating.toFixed(1)} against a median of ${seo.medianCompetitorDr.toFixed(0)} across the sites competing for your keywords, and you rank for ${seo.organicKeywords.toLocaleString()} against their ${Math.round(seo.medianCompetitorKeywords).toLocaleString()}.`
+    : ''
   raw.push({
     element: 'SEO and AEO',
-    headline: organic !== undefined && organic < 15
-      ? 'Your cheapest channel is carrying almost nothing'
-      : ai !== undefined && ai >= 2
-        ? 'You are already being recommended by AI. Build on it'
-        : 'Worth a proper look, but not from these numbers',
-    evidence: organicEvidence + aiEvidence,
-    action: ai !== undefined
-      ? 'Write the answers to the questions buyers ask an assistant about your category, not the keywords they used to type. Then make sure the pages carrying those answers are crawlable and quotable. A full verdict still needs your rankings and who gets cited in your category today, which no form can capture.'
-      : 'A real verdict needs your rankings, the search volume in your category and who currently gets cited in AI answers for your buying questions. None of that can be typed into a form, and anyone who grades your SEO without it is guessing.',
-    confidence: ai !== undefined ? 'medium' : 'needsData',
-    score: organic !== undefined && organic < 15 ? 75 : ai !== undefined && ai >= 2 ? 65 : 40,
+    headline: authorityBound
+      ? 'Authority is the ceiling. Earn links before publishing more'
+      : seo && seo.domainRating >= seo.medianCompetitorDr && seo.organicKeywords < seo.medianCompetitorKeywords
+        ? 'You can rank and are not. Cover the ground'
+        : organic !== undefined && organic < 15
+          ? 'Your cheapest channel is carrying almost nothing'
+          : ai !== undefined && ai >= 2
+            ? 'You are already being recommended by AI. Build on it'
+            : 'Worth a proper look, but not from these numbers',
+    evidence: organicEvidence + aiEvidence + seoEvidence,
+    action: authorityBound
+      ? `Close the ${drGap.toFixed(0)} point Domain Rating gap before scaling content: digital PR, supplier and stockist links, and anything that earns a mention rather than a placement. Publishing volume into a gap this size mostly produces pages nobody finds.`
+      : seo
+        ? 'Build pages for the questions buyers actually ask, including the ones they now ask an assistant rather than type into a search box, and make sure those pages are crawlable and quotable.'
+        : ai !== undefined
+          ? 'Write the answers to the questions buyers ask an assistant about your category, not the keywords they used to type. Then make sure the pages carrying those answers are crawlable and quotable.'
+          : 'A real verdict needs your rankings, the search volume in your category and who currently gets cited in AI answers for your buying questions. None of that can be typed into a form, and anyone who grades your SEO without it is guessing.',
+    confidence: seo ? 'high' : ai !== undefined ? 'medium' : 'needsData',
+    score: authorityBound ? 88 : seo ? 78 : organic !== undefined && organic < 15 ? 75 : ai !== undefined && ai >= 2 ? 65 : 40,
   })
 
   // Organic social
@@ -573,11 +662,12 @@ function scoreAndGrade(econ: Economics, funnel: MetricRow[]): { score: number; g
   return { score, grade, verdictLine }
 }
 
-export function buildReport(input: AuditInput): Report {
+export function buildReport(input: AuditInput, seo: SeoInsight | null = null): Report {
   const econ = computeEconomics(input)
   const funnel = funnelRows(input, econ)
   const margin = marginRows(input, econ)
   const channels = channelRows(input, econ)
+  const seoMetrics = seoRows(seo)
   const { score, grade, verdictLine } = scoreAndGrade(econ, funnel)
 
   const sourcesUsed = Array.from(new Set(
@@ -596,11 +686,16 @@ export function buildReport(input: AuditInput): Report {
     channels,
     marginImplications: marginImplications(input, econ),
     swotSynthesis: swotSynthesis(input, econ, funnel),
-    priorities: priorities(input, econ, funnel, channels),
+    seo,
+    seoRows: seoMetrics,
+    seoImplications: seoImplications(input, econ, seo),
+    priorities: priorities(input, econ, funnel, channels, seo),
     limits: [
-      input.channels?.aiAssistant !== undefined
-        ? 'SEO and AEO are still only half visible here. We can see how much traffic arrives from search and from AI assistants, but not what you rank for, how big the category is, or who gets cited instead of you.'
-        : 'SEO and AEO cannot be graded from these inputs. That needs your rankings, your category search volume and who currently owns the AI answers for your buying questions.',
+      seo
+        ? 'The SEO picture here is authority and coverage, not rankings. We can see your Domain Rating, what you rank for and who you compete with, but not which specific keywords are winnable, nor who gets cited in AI answers for your buying questions.'
+        : input.channels?.aiAssistant !== undefined
+          ? 'SEO and AEO are still only half visible here. We can see how much traffic arrives from search and from AI assistants, but not what you rank for, how big the category is, or who gets cited instead of you.'
+          : 'SEO and AEO cannot be graded from these inputs. That needs your rankings, your category search volume and who currently owns the AI answers for your buying questions.',
       'Lifetime value and repeat rate are missing, so every figure here is a first order view. A brand whose customers buy three times a year can pay far more for the first order than this report allows for.',
       'Benchmarks are medians across many stores. Your own last twelve months is a better comparison than any of them, and it is the first thing we pull on a real audit.',
       'Nothing here has seen your site, your ad accounts or your competitors.',

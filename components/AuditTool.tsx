@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { HONEYPOT_FIELD, pageAge } from '@/lib/formGuard'
 import { SECTORS, buildReport, CURRENCY_SYMBOL, type AuditInput, type Currency, type Report } from '@/lib/audit/engine'
+import type { SeoInsight } from '@/lib/audit/seo'
 import AuditReport from './AuditReport'
 import styles from './AuditTool.module.css'
 
@@ -11,7 +12,7 @@ type Fields = Record<string, string>
 const STEPS = ['Your store', 'The funnel', 'The numbers', 'Channels', 'SWOT', 'Your report'] as const
 
 const START: Fields = {
-  sectorId: 'fashion', currency: 'GBP',
+  sectorId: 'fashion', currency: 'GBP', siteUrl: '',
   sessions: '', addToCartRate: '', checkoutRate: '', conversionRate: '', aov: '',
   cogsPct: '', shippingPerOrder: '', feesPct: '3', returnsPct: '', adSpend: '', fixedCosts: '',
   // GA4's own channel names, taking session counts straight off the screen.
@@ -216,6 +217,7 @@ export default function AuditTool() {
           name: f.name.trim(),
           company: f.company.trim(),
           email: f.contactEmail.trim(),
+          siteUrl: f.siteUrl.trim(),
           [HONEYPOT_FIELD]: f[HONEYPOT_FIELD] ?? '',
           elapsed: pageAge() - openedAt.current,
         }),
@@ -231,9 +233,11 @@ export default function AuditTool() {
         return
       }
       if (!res.ok) throw new Error(String(res.status))
-      // The report is rendered from the same engine the API recomputes with,
-      // so what they read on screen is what lands in their inbox.
-      setReport(buildReport(input))
+      // The SEO half comes back from the server, because the Ahrefs key lives
+      // there. Rendering it here with the same engine the API used keeps the
+      // page and the emailed copy identical.
+      const data = await res.json().catch(() => ({} as { seo?: SeoInsight | null }))
+      setReport(buildReport(input, data.seo ?? null))
       go(5)
     } catch {
       // Their numbers are already in hand, so show the report regardless and
@@ -293,6 +297,19 @@ export default function AuditTool() {
                   <option value="EUR">EUR, euros</option>
                 </select>
                 <span className={styles.hint}>Used for your figures. Published order value benchmarks are in dollars, and the report says so where it matters.</span>
+              </label>
+            </div>
+            <div className={styles.grid2} style={{ marginTop: 22 }}>
+              <label className={`${styles.field} ${styles.span2}`}>
+                <span className={styles.fieldLabel}>Your website<span className={styles.optional}>optional</span></span>
+                <input
+                  className={styles.input}
+                  value={f.siteUrl}
+                  placeholder="yourstore.com"
+                  autoComplete="url"
+                  onChange={e => set('siteUrl')(e.target.value)}
+                />
+                <span className={styles.hint}>Give us this and the report adds your Domain Rating, what you rank for, and how both compare to the sites competing for your keywords. Leave it out and everything else still works.</span>
               </label>
             </div>
           </>

@@ -90,6 +90,9 @@ export interface AuditSheetRow {
    *  this: "valid" is confirmed deliverable, "not_checked" and "check_failed"
    *  were let through without a real verdict. */
   emailStatus: string
+  website: string
+  domainRating: number | ''
+  competitorDr: number | ''
 }
 
 const AUDIT_TAB = 'Audits'
@@ -98,6 +101,7 @@ const AUDIT_HEADERS = [
   'Sessions', 'Conversion %', 'AOV', 'Orders', 'Revenue', 'CPA', 'Ad spend', 'Fixed costs',
   'Contribution per order', 'Contribution margin %', 'Break even ROAS', 'Operating profit',
   'Top priority', 'Biggest gap', 'Channel mix', 'SWOT given', 'Email status',
+  'Website', 'Domain Rating', 'Competitor median DR',
 ]
 
 /** Creates the Audits tab the first time one is submitted, so the sheet does
@@ -109,7 +113,10 @@ async function ensureAuditTab(sheetId: string, token: string) {
   )
   if (!meta.ok) throw new Error(`Sheets metadata failed ${meta.status}: ${await meta.text()}`)
   const titles: string[] = ((await meta.json()).sheets ?? []).map((s: { properties: { title: string } }) => s.properties.title)
-  if (titles.includes(AUDIT_TAB)) return
+  // The header row is rewritten every time, not just on creation. Columns get
+  // added as the audit grows, and a sheet made by an earlier version would
+  // otherwise collect unlabelled ones.
+  if (titles.includes(AUDIT_TAB)) return writeAuditHeaders(sheetId, token)
 
   const add = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}:batchUpdate`, {
     method: 'POST',
@@ -118,6 +125,10 @@ async function ensureAuditTab(sheetId: string, token: string) {
   })
   if (!add.ok) throw new Error(`Sheets addSheet failed ${add.status}: ${await add.text()}`)
 
+  await writeAuditHeaders(sheetId, token)
+}
+
+async function writeAuditHeaders(sheetId: string, token: string) {
   await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(`${AUDIT_TAB}!A1`)}?valueInputOption=RAW`,
     {
@@ -139,7 +150,7 @@ export async function appendAuditRow(row: AuditSheetRow) {
   await ensureAuditTab(sheetId, token)
 
   const round = (n: number) => (Number.isFinite(n) ? Math.round(n * 100) / 100 : '')
-  const range = encodeURIComponent(`${AUDIT_TAB}!A:Y`)
+  const range = encodeURIComponent(`${AUDIT_TAB}!A:AB`)
   const res = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}:append?valueInputOption=USER_ENTERED`,
     {
@@ -153,6 +164,7 @@ export async function appendAuditRow(row: AuditSheetRow) {
           round(row.fixedCosts), round(row.contributionPerOrder), round(row.contributionMarginPct),
           round(row.breakEvenRoas), round(row.operatingProfit), row.topPriority, row.biggestGap,
           row.channelMix, row.swotGiven, row.emailStatus,
+          row.website, row.domainRating, row.competitorDr,
         ]],
       }),
     },

@@ -23,7 +23,10 @@ export default function AuditReport({ report, name, company }: { report: Report;
   const sym = CURRENCY_SYMBOL[currency]
   const money = (n: number) => `${n < 0 ? '-' : ''}${sym}${Math.abs(Math.round(n)).toLocaleString()}`
   const fmt = (r: MetricRow) =>
-    r.unit === '%' ? `${r.value.toFixed(1)}%` : r.unit === 'x' ? `${r.value.toFixed(2)}x` : money(r.value)
+    r.unit === '%' ? `${r.value.toFixed(1)}%`
+      : r.unit === 'x' ? `${r.value.toFixed(2)}x`
+      : r.unit === 'count' ? Math.round(r.value).toLocaleString()
+      : money(r.value)
 
   // Where an order's value goes, as shares of order value, for the waterfall.
   const slices = [
@@ -38,6 +41,19 @@ export default function AuditReport({ report, name, company }: { report: Report;
     .filter(r => r.opportunity && r.opportunity > 0)
     .sort((a, b) => (b.opportunity ?? 0) - (a.opportunity ?? 0))[0]
 
+  // Sections are numbered as they appear, so skipping the optional ones does
+  // not leave gaps in the sequence.
+  let counter = 0
+  const n = () => String(++counter).padStart(2, '0')
+  const nFunnel = n()
+  const nMargin = n()
+  const nImplications = n()
+  const nChannels = report.channels.length ? n() : ''
+  const nSeo = report.seo ? n() : ''
+  const nSwot = report.swotSynthesis.length ? n() : ''
+  const nPriorities = n()
+  const nLimits = n()
+
   const Row = ({ r }: { r: MetricRow }) => {
     const pct = r.benchmark ? Math.min(100, (r.value / Math.max(r.benchmark, r.value)) * 100) : 100
     const benchPct = r.benchmark ? Math.min(100, (r.benchmark / Math.max(r.benchmark, r.value)) * 100) : 0
@@ -51,7 +67,7 @@ export default function AuditReport({ report, name, company }: { report: Report;
           <span className={styles.metricValue}>{fmt(r)}</span>
           {r.benchmark !== undefined && (
             <span className={styles.metricBench}>
-              {r.benchmarkLabel ?? 'your sector'}: {r.unit === '%' ? `${r.benchmark.toFixed(1)}%` : r.unit === 'x' ? `${r.benchmark.toFixed(2)}x` : money(r.benchmark)}
+              {r.benchmarkLabel ?? 'your sector'}: {r.unit === '%' ? `${r.benchmark.toFixed(1)}%` : r.unit === 'x' ? `${r.benchmark.toFixed(2)}x` : r.unit === 'count' ? Math.round(r.benchmark).toLocaleString() : money(r.benchmark)}
             </span>
           )}
         </div>
@@ -116,14 +132,14 @@ export default function AuditReport({ report, name, company }: { report: Report;
       </header>
 
       <section className={styles.block}>
-        <span className="section-label">// 01 · Where the traffic leaks</span>
+        <span className="section-label">{`// ${nFunnel} · Where the traffic leaks`}</span>
         <h3 className={styles.blockTitle}>Who arrives, who actually buys.</h3>
         <p className={styles.blockIntro}>Each stage against the published median for {report.sectorLabel.toLowerCase()}. The marker on each bar is the benchmark.</p>
         {report.funnel.map(r => <Row key={r.label} r={r} />)}
       </section>
 
       <section className={styles.block}>
-        <span className="section-label">// 02 · Where the margin goes</span>
+        <span className="section-label">{`// ${nMargin} · Where the margin goes`}</span>
         <h3 className={styles.blockTitle}>What is left of a {money(aov)} order.</h3>
         <div className={styles.waterfall}>
           {slices.map(s => (
@@ -147,7 +163,7 @@ export default function AuditReport({ report, name, company }: { report: Report;
       </section>
 
       <section className={styles.block}>
-        <span className="section-label">// 03 · What your margin means</span>
+        <span className="section-label">{`// ${nImplications} · What your margin means`}</span>
         <h3 className={styles.blockTitle}>The part most reports leave out.</h3>
         {report.marginImplications.map((line, i) => (
           <p key={i} className={styles.implication}>{line}</p>
@@ -156,16 +172,47 @@ export default function AuditReport({ report, name, company }: { report: Report;
 
       {report.channels.length > 0 && (
         <section className={styles.block}>
-          <span className="section-label">// 04 · Where the traffic comes from</span>
+          <span className="section-label">{`// ${nChannels} · Where the traffic comes from`}</span>
           <h3 className={styles.blockTitle}>How much of this is yours.</h3>
           <p className={styles.blockIntro}>No league table here on purpose. The published figures for channel share disagree too much to grade you against, so these rows read the structure of your mix and what it risks instead.</p>
           {report.channels.map(r => <Row key={r.label} r={r} />)}
         </section>
       )}
 
+      {report.seo && (
+        <section className={styles.block}>
+          <span className="section-label">{`// ${nSeo} · What search is worth to you`}</span>
+          <h3 className={styles.blockTitle}>Authority, and the ground you have not covered.</h3>
+          <p className={styles.blockIntro}>
+            Measured for {report.seo.domain} against the sites competing for the same keywords.
+            Domain Rating and keyword counts come from Ahrefs. The money below comes from your own analytics, never from an estimated traffic figure.
+          </p>
+          {report.seoRows.map(r => <Row key={r.label} r={r} />)}
+
+          {report.seo.competitors.length > 0 && (
+            <div className={styles.compTable}>
+              <div className={`${styles.compRow} ${styles.compHead}`}>
+                <span>Competing for your keywords</span><span>DR</span><span>Keywords</span>
+              </div>
+              {report.seo.competitors.map(c => (
+                <div key={c.domain} className={styles.compRow}>
+                  <span className={styles.compDomain}>{c.domain}</span>
+                  <span>{c.domainRating.toFixed(0)}</span>
+                  <span>{c.keywords.toLocaleString()}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {report.seoImplications.map((line, i) => (
+            <p key={i} className={styles.implication}>{line}</p>
+          ))}
+        </section>
+      )}
+
       {report.swotSynthesis.length > 0 && (
         <section className={styles.block}>
-          <span className="section-label">// 05 · Your read against your numbers</span>
+          <span className="section-label">{`// ${nSwot} · Your read against your numbers`}</span>
           <h3 className={styles.blockTitle}>What you told us, tested.</h3>
           {report.swotSynthesis.map((line, i) => (
             <p key={i} className={styles.implication}>{line}</p>
@@ -174,7 +221,7 @@ export default function AuditReport({ report, name, company }: { report: Report;
       )}
 
       <section className={styles.block}>
-        <span className="section-label">// 06 · What to do, in order</span>
+        <span className="section-label">{`// ${nPriorities} · What to do, in order`}</span>
         <h3 className={styles.blockTitle}>Priority of action.</h3>
         <p className={styles.blockIntro}>
           Ranked across the five things that grow an ecommerce brand, by what your own numbers say is on the table.
@@ -202,7 +249,7 @@ export default function AuditReport({ report, name, company }: { report: Report;
       </section>
 
       <section className={styles.block}>
-        <span className="section-label">// 07 · What this cannot tell you</span>
+        <span className="section-label">{`// ${nLimits} · What this cannot tell you`}</span>
         <h3 className={styles.blockTitle}>The honest limits.</h3>
         <ul className={styles.limits}>
           {report.limits.map((l, i) => <li key={i}>{l}</li>)}

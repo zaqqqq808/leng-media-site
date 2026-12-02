@@ -261,3 +261,20 @@
   .priorityValue { width: 100%; margin: 10px 0 0; }
   .priorityHead { flex-wrap: wrap; }
 }
+
+/* ---------- competitor table ---------- */
+.compTable { border: 1px solid var(--line); background: var(--surface); margin: 22px 0 26px; }
+.compRow {
+  display: grid; grid-template-columns: 1fr 64px 92px; gap: 12px;
+  padding: 11px 16px; border-top: 1px solid var(--line-soft);
+  font-size: 13px; color: var(--ink-2); align-items: center;
+}
+.compRow:first-child { border-top: 0; }
+.compRow span:not(:first-child) { text-align: right; font-family: var(--font-mono), monospace; }
+.compHead {
+  background: var(--bg-alt); color: var(--neon);
+  font-family: var(--font-mono), monospace; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.compHead span:first-child { letter-spacing: 2px; }
+.compDomain { color: var(--ink); overflow-wrap: anywhere; }

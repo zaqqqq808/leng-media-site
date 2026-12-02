@@ -43,11 +43,13 @@ export function auditEmailHtml(
   const e = report.economics
   const sym = CURRENCY_SYMBOL[report.currency]
   const money = (n: number) => `${n < 0 ? '-' : ''}${sym}${Math.abs(Math.round(n)).toLocaleString()}`
-  const fmt = (r: MetricRow) =>
-    r.unit === '%' ? `${r.value.toFixed(1)}%` : r.unit === 'x' ? `${r.value.toFixed(2)}x` : money(r.value)
-  const fmtBench = (r: MetricRow) =>
-    r.benchmark === undefined ? '' :
-      r.unit === '%' ? `${r.benchmark.toFixed(1)}%` : r.unit === 'x' ? `${r.benchmark.toFixed(2)}x` : money(r.benchmark)
+  const one = (r: MetricRow, v: number) =>
+    r.unit === '%' ? `${v.toFixed(1)}%`
+      : r.unit === 'x' ? `${v.toFixed(2)}x`
+      : r.unit === 'count' ? Math.round(v).toLocaleString()
+      : money(v)
+  const fmt = (r: MetricRow) => one(r, r.value)
+  const fmtBench = (r: MetricRow) => (r.benchmark === undefined ? '' : one(r, r.benchmark))
 
   /** One measured row: value, what it is measured against, and why it matters. */
   const metric = (r: MetricRow) => `
@@ -76,6 +78,19 @@ export function auditEmailHtml(
   <p style="margin:0;font:400 24px/1.1 Georgia,serif;color:${bad ? BAD : INK}">${escapeHtml(value)}</p>
   <p style="margin:6px 0 0;font:400 12px/1.4 Arial,sans-serif;color:${MUTED}">${escapeHtml(sub)}</p>
 </td>`
+
+  // Same sequential numbering as the page: optional sections that are absent
+  // must not leave gaps.
+  let counter = 0
+  const n = () => String(++counter).padStart(2, '0')
+  const nFunnel = n()
+  const nMargin = n()
+  const nImplications = n()
+  const nChannels = report.channels.length ? n() : ''
+  const nSeo = report.seo ? n() : ''
+  const nSwot = report.swotSynthesis.length ? n() : ''
+  const nPriorities = n()
+  const nLimits = n()
 
   // Where an order's value goes, as a simple table.
   const aov = input.aov
@@ -150,33 +165,55 @@ export function auditEmailHtml(
   </table>
 
   <table role="presentation" width="100%" style="border-collapse:collapse">
-    ${h2('Who arrives, who actually buys.', '01 · Where the traffic leaks')}
+    ${h2('Who arrives, who actually buys.', `${nFunnel} · Where the traffic leaks`)}
     ${para(`Each stage against the published median for ${report.sectorLabel.toLowerCase()}.`)}
     ${report.funnel.map(metric).join('')}
 
-    ${h2(`What is left of a ${money(aov)} order.`, '02 · Where the margin goes')}
+    ${h2(`What is left of a ${money(aov)} order.`, `${nMargin} · Where the margin goes`)}
     ${waterfall}
     ${report.margin.map(metric).join('')}
 
-    ${h2('The part most reports leave out.', '03 · What your margin means')}
+    ${h2('The part most reports leave out.', `${nImplications} · What your margin means`)}
     ${report.marginImplications.map(para).join('')}
 
     ${report.channels.length ? `
-      ${h2('How much of this is yours.', '04 · Where the traffic comes from')}
+      ${h2('How much of this is yours.', `${nChannels} · Where the traffic comes from`)}
       ${para('No league table here on purpose. The published figures for channel share disagree too much to grade you against, so these read the structure of your mix and what it risks instead.')}
       ${report.channels.map(metric).join('')}
     ` : ''}
 
+    ${report.seo ? `
+      ${h2('Authority, and the ground you have not covered.', `${nSeo} · What search is worth to you`)}
+      ${para(`Measured for ${report.seo.domain} against the sites competing for the same keywords. Domain Rating and keyword counts come from Ahrefs. The money below comes from your own analytics, never from an estimated traffic figure.`)}
+      ${report.seoRows.map(metric).join('')}
+      ${report.seo.competitors.length ? `
+      <tr><td style="padding:16px 0 0">
+        <table role="presentation" width="100%" style="border-collapse:collapse;border:1px solid ${LINE}">
+          <tr>
+            <td style="padding:10px 14px;background:#fafafa;font:700 10px/1.3 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:${MUTED}">Competing for your keywords</td>
+            <td align="right" style="padding:10px 14px;background:#fafafa;font:700 10px/1.3 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:${MUTED}">DR</td>
+            <td align="right" style="padding:10px 14px;background:#fafafa;font:700 10px/1.3 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:${MUTED}">Keywords</td>
+          </tr>
+          ${report.seo.competitors.map(c => `<tr>
+            <td style="padding:9px 14px;border-top:1px solid ${LINE};font:400 13px/1.4 Arial,sans-serif;color:${INK}">${escapeHtml(c.domain)}</td>
+            <td align="right" style="padding:9px 14px;border-top:1px solid ${LINE};font:400 13px/1.4 Arial,sans-serif;color:${MUTED}">${c.domainRating.toFixed(0)}</td>
+            <td align="right" style="padding:9px 14px;border-top:1px solid ${LINE};font:400 13px/1.4 Arial,sans-serif;color:${MUTED}">${c.keywords.toLocaleString()}</td>
+          </tr>`).join('')}
+        </table>
+      </td></tr>` : ''}
+      ${report.seoImplications.map(para).join('')}
+    ` : ''}
+
     ${report.swotSynthesis.length ? `
-      ${h2('What you told us, tested.', '05 · Your read against your numbers')}
+      ${h2('What you told us, tested.', `${nSwot} · Your read against your numbers`)}
       ${report.swotSynthesis.map(para).join('')}
     ` : ''}
 
-    ${h2('Priority of action.', '06 · What to do, in order')}
+    ${h2('Priority of action.', `${nPriorities} · What to do, in order`)}
     ${para('Ranked across the five things that grow an ecommerce brand, by what your own numbers say is on the table.')}
     ${priorities}
 
-    ${h2('The honest limits.', '07 · What this cannot tell you')}
+    ${h2('The honest limits.', `${nLimits} · What this cannot tell you`)}
     ${list(report.limits)}
 
     ${h2('How the numbers were worked out.', 'Method')}
