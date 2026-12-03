@@ -30,8 +30,8 @@ const FAQS = [
     a: 'The funnel comparison is only as good as the rates you put in, and those are easy to pull exactly from Shopify or GA4. The cost figures tolerate estimates well, because contribution margin moves in bands rather than decimals: being a couple of points out will not change which band you land in or what the report tells you to do first.',
   },
   {
-    q: 'Can it grade my SEO?',
-    a: 'No, and the report says so rather than pretending. A real SEO and AEO verdict needs your rankings, the search volume in your category and who currently gets cited in AI answers for your buying questions. None of that can be typed into a form. What the tool can tell you is whether organic is carrying a fair share of your traffic, which is usually the more useful question anyway.',
+    q: 'Does it check my SEO?',
+    a: 'Partly, and only where it can measure rather than guess. Give it your domain and it pulls your Domain Rating and how many keywords you rank for, then compares both against the median of the sites competing for your terms. That tells you whether authority is what is capping your organic growth. It does not do a technical crawl, keyword research, or an AEO verdict on who gets cited in AI answers. Those need work on your real site and search results, not a form.',
   },
   {
     q: 'Do you store what I enter?',
