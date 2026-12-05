@@ -60,6 +60,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Lets `next build` nudge us when an installed version picks up a
+  // published security advisory. Set by `next upgrade --agent=security`.
+  experimental: { agentUpgrade: 'security' },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
