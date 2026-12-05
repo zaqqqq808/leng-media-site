@@ -1,11 +1,13 @@
 import Link from 'next/link'
-import { CALENDLY_INTRO } from '@/lib/calendly'
+import { calendlyUrl, type EventKey } from '@/lib/calendly'
 
 // Service page copy and config. Read by /services/[slug] and the sitemap.
 
 export interface Service {
   num: string
   name: string
+  /** The Calendly event this service's calls book into. See lib/calendly. */
+  call: EventKey
   metaTitle?: string
   tagline: string
   metaDescription: string
@@ -158,6 +160,7 @@ export interface Service {
 export const SERVICES: Record<string, Service> = {
   'ai-solutions': {
     num: '01',
+    call: 'aiSolutions',
     name: 'AI Chatbot Development Services',
     metaTitle: 'AI Chatbot Development Services | AI Automation Agency',
     tagline: 'AI chatbot development services for ecommerce and DTC brands. Custom AI chatbots for lead generation, AI agents for workflow automation, and product image revamping.',
@@ -213,6 +216,7 @@ export const SERVICES: Record<string, Service> = {
   },
   'direct-response': {
     num: '02',
+    call: 'paidAds',
     name: 'Ecommerce PPC Agency',
     metaTitle: 'Ecommerce PPC Agency | Ecommerce Marketing Agency',
     tagline: 'The ecommerce PPC agency that fixes your funnel first, then drives consistent positive ROAS across Meta, TikTok and Google.',
@@ -251,6 +255,7 @@ export const SERVICES: Record<string, Service> = {
   },
   'seo': {
     num: '03',
+    call: 'seoAeo',
     name: 'Ecommerce SEO Agency',
     metaTitle: 'Ecommerce SEO Agency | Shopify SEO Services',
     tagline: 'The ecommerce SEO agency for Shopify and DTC brands in the USA and UK. Based in London. We rank you for transactional keywords, grow organic revenue, and get your brand cited by AI.',
@@ -311,6 +316,7 @@ export const SERVICES: Record<string, Service> = {
   },
   'lead-generation': {
     num: '04',
+    call: 'leadGeneration',
     name: 'Lead Generation Agency',
     metaTitle: 'Lead Generation Agency | Performance Based Lead Gen',
     tagline: 'The lead generation agency that only gets paid when you do. Zero monthly retainer, revenue share or fixed CPA.',
@@ -328,12 +334,13 @@ export const SERVICES: Record<string, Service> = {
       risk: 'No monthly fees. If the leads don’t come, we don’t get paid.',
       qualifier: 'High-ticket products and services only. You fund the ad spend. Limited spots each month.',
       ctaLabel: 'Apply to Partner With Us →',
-      ctaHref: CALENDLY_INTRO,
+      ctaHref: calendlyUrl('leadGeneration'),
     },
     related: ['direct-response', 'ai-solutions', 'fractional-cmo'],
   },
   'fractional-cmo': {
     num: '05',
+    call: 'fractionalCmo',
     outcomesAtEnd: true,
     name: 'Fractional CMO Services',
     metaTitle: 'Fractional CMO Services for Ecommerce & DTC Brands',
@@ -512,7 +519,7 @@ export const SERVICES: Record<string, Service> = {
       risk: 'If you don’t hire us, keep the roadmap and run it yourself.',
       qualifier: 'For brands doing $100k+/month. Limited spots each quarter.',
       ctaLabel: 'Book Your Strategy Session →',
-      ctaHref: CALENDLY_INTRO,
+      ctaHref: calendlyUrl('fractionalCmo'),
     },
     caseStudy: {
       label: '// Next step',
@@ -562,6 +569,7 @@ export const SERVICES: Record<string, Service> = {
   },
   'agency-assist': {
     num: '06',
+    call: 'intro',
     name: 'White Label Marketing Agency',
     metaTitle: 'White Label Marketing Agency | Agency Fulfilment',
     tagline: 'Scale your agency without increasing your headcount.',
@@ -584,6 +592,7 @@ export const SERVICES: Record<string, Service> = {
   },
   'website-builds': {
     num: '07',
+    call: 'websiteBuild',
     name: 'Ecommerce Web Design Agency',
     metaTitle: 'Ecommerce Web Design Agency',
     tagline: 'Custom ecommerce web design in Next.js from $2,000. Fast, mobile-first and built to convert.',

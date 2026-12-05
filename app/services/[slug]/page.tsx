@@ -19,7 +19,7 @@ import { SERVICES } from '@/lib/services'
 import { FunnelDiagram, TrafficChart } from './charts'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
-import { CALENDLY_INTRO, CALENDLY_WEBSITE } from '@/lib/calendly'
+import { calendlyUrl, CALENDLY_WEBSITE } from '@/lib/calendly'
 
 // Same client list as the homepage trusted-by grid
 const CLIENTS = [
@@ -51,9 +51,8 @@ const BUILD_WHY = [
   { title: 'Makes content that spreads', body: 'We’ve made viral videos for many clients, and we build the site around the content that sells.' },
 ]
 
-// Tags a Calendly link with the service that led to the booking, so the
-// leng-media-intro-call event (shared by several services) can still be
-// told apart in the leads sheet.
+// Tags a Calendly link with the service that led to the booking, so bookings
+// can be told apart in the leads sheet even where two services share an event.
 function withCalendlyService(href: string, service: string) {
   if (!href.includes('calendly.com')) return href
   const sep = href.includes('?') ? '&' : '?'
@@ -663,7 +662,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <div className={styles.proofImageWrap}>
                   <span className={styles.proofImageLabel}>// Campaign Screenshot · May–Jun 2025</span>
                   <Image src={s.proof.proofImage} alt="Meta Ads Manager: May to Jun 2025 campaign results" width={2114} height={766} sizes="(max-width: 768px) 100vw, 1100px" className={styles.proofImage} />
-                  <p className={styles.proofImageCaption}>A snapshot of one of our clients&apos; campaigns.<br />If you&apos;d like to know how we can help you just <CalendlyPopupLink href={withCalendlyService(CALENDLY_INTRO, s.name)} className={styles.proofImageLink}>book a call</CalendlyPopupLink>.</p>
+                  <p className={styles.proofImageCaption}>A snapshot of one of our clients&apos; campaigns.<br />If you&apos;d like to know how we can help you just <CalendlyPopupLink href={withCalendlyService(calendlyUrl(s.call), s.name)} className={styles.proofImageLink}>book a call</CalendlyPopupLink>.</p>
                 </div>
               </ScrollReveal>
             )}
@@ -718,7 +717,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <>
               <h2 className="section-title">Want to <em>chat?</em></h2>
               <p className={styles.ctaSub}>Every month you wait, your competitors pull further ahead. Book a call and we&apos;ll tell you honestly if we can help.</p>
-              <CalendlyPopupLink href={withCalendlyService(CALENDLY_INTRO, s.name)} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Book a Call</CalendlyPopupLink>
+              <CalendlyPopupLink href={withCalendlyService(calendlyUrl(s.call), s.name)} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Book a Call</CalendlyPopupLink>
             </>
           )}
         </ScrollReveal>
