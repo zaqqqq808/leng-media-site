@@ -19,22 +19,19 @@ export interface CalendlyEvent {
 }
 
 export const EVENTS = {
-  /** The one event confirmed active. Everything else falls back to it. */
   websiteBuild: { slug: 'website-build-discovery-call', live: true },
-  /**
-   * General intro call, 60 min. The event still exists in Calendly but is
-   * switched OFF, which is why the link went dead. Turn it back on in
-   * Calendly, then flip this to true and the site-wide CTAs return to it.
-   */
-  intro: { slug: 'leng-media-intro-call', live: false },
-  /* The calls worth preparing for. Create each in Calendly, then flip to true.
+  /** General intro call, 60 min. Switched back on in Calendly 5 Dec 2026. */
+  intro: { slug: 'leng-media-intro-call', live: true },
+  /* One call per service, each with its own description and five booking
+     questions. Built in Calendly 5 Dec 2026 and verified against the account
+     with calendly_check_booking_url.
      Setup text and booking questions: Templates/calendly-call-setup.md */
-  ecomLaunch: { slug: 'ecom-launch-call', live: false },
-  seoAeo: { slug: 'seo-aeo-call', live: false },
-  paidAds: { slug: 'paid-ads-call', live: false },
-  leadGeneration: { slug: 'lead-generation-call', live: false },
-  aiSolutions: { slug: 'ai-solutions-call', live: false },
-  fractionalCmo: { slug: 'fractional-cmo-call', live: false },
+  ecomLaunch: { slug: 'ecom-launch-call', live: true },
+  seoAeo: { slug: 'seo-aeo-call', live: true },
+  paidAds: { slug: 'paid-ads-call', live: true },
+  leadGeneration: { slug: 'lead-generation-call', live: true },
+  aiSolutions: { slug: 'ai-solutions-call', live: true },
+  fractionalCmo: { slug: 'fractional-cmo-call', live: true },
 } satisfies Record<string, CalendlyEvent>
 
 export type EventKey = keyof typeof EVENTS
