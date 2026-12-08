@@ -61,12 +61,6 @@ export interface Service {
       mobileImg: string
     }[]
   }
-  examples?: {
-    heading: string
-    intro: string
-    galleryUrl: string
-    items: { name: string; tag: string; url: string }[]
-  }
   process?: {
     steps: { num: string; title: string; body: string; time: string }[]
   }
@@ -639,18 +633,6 @@ export const SERVICES: Record<string, Service> = {
       { q: 'What platform is it built on?', a: 'Next.js, the same stack powering this site. Fast, SEO-friendly, and scales without hitting the platform limits that Shopify and WordPress regularly hit.' },
       { q: 'How is this different from Squarespace or Wix?', a: 'No shared templates. No platform constraints. No monthly subscription to a builder. You own the code outright. The performance, SEO and visual quality are in a completely different league.' },
     ],
-    examples: {
-      heading: 'More examples of what we can do for you.',
-      intro: 'Real concepts, live in your browser. Scroll, click and play.',
-      galleryUrl: 'https://scroll-animation-mockups.vercel.app',
-      items: [
-        { name: 'MATRIX: Petroleum & Energy', tag: 'Cinematic reveal · Gold accents', url: 'https://scroll-animation-mockups.vercel.app/matrix-home.html' },
-        { name: 'MATRIX: Petroleum & Energy (Variation)', tag: 'Origin-story hero · Canvas animation', url: 'https://scroll-animation-mockups.vercel.app/matrix-origin-hero.html' },
-        { name: 'SILVIA: Fine Silver', tag: 'Pinned hero · Layered parallax', url: 'https://scroll-animation-mockups.vercel.app/11-silvia.html' },
-        { name: 'PHG: Home Sauna & Recovery', tag: 'Ecommerce product page', url: 'https://scroll-animation-mockups.vercel.app/phg-product.html' },
-        { name: 'COCOCHOCO: Hair & Beauty', tag: 'Editorial · Countdown offer', url: 'https://scroll-animation-mockups.vercel.app/cocochoco-home.html' },
-      ],
-    },
     portfolio: {
       projects: [
         {

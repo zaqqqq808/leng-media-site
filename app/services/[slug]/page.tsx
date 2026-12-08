@@ -42,13 +42,10 @@ const BUILD_PROOF = [
   { value: 'Fully custom', label: 'No templates or page builders. You own the code.', tag: 'Built in Next.js' },
 ]
 
-// Website-builds "why us": what it takes for a site to actually sell.
+// Website-builds "why us": why clients pick us over freelancers and big agencies.
 const BUILD_WHY = [
-  { title: 'Converts on mobile', body: 'Floating call to action, reviews and delivery info above the fold, and the key facts top left, where the eye lands first.' },
-  { title: 'Knows your customer', body: 'We find your audience’s real needs and pain points, then say them on the page in as few words as possible.' },
-  { title: 'Understands offers', body: 'The game theory behind bundles and email capture popups, so more visits turn into orders and subscribers.' },
-  { title: 'Sees the whole funnel', body: 'Email marketing, Meta ads, SEO, AI search (GEO) and Reddit. The site is built to work with every one of them.' },
-  { title: 'Makes content that spreads', body: 'We’ve made viral videos for many clients, and we build the site around the content that sells.' },
+  { title: 'The sweet spot on price', body: 'We offer the sweet spot of low prices and a highly professional standard. We have many years of experience both agency side and client side. Freelancers do the bare minimum, and large agencies charge a lot to cover their overheads. We sit in the middle and simply offer the best option available to many people.' },
+  { title: 'Skin in the game', body: 'We have our own brands and our own tech companies, so we are constantly trying new things on our own projects, keeping our ear to the ground for the latest developments in the industry. We are young and hungry growth hackers.' },
 ]
 
 // Tags a Calendly link with the service that led to the booking, so bookings
@@ -176,12 +173,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {slug === 'website-builds' ? (
         <VideoScrollHeroWrapper>
           <Link href="/#services" className={styles.back}>← All Services</Link>
-          <p className={styles.num}>{s.num} / 07</p>
-          <h1 className={styles.title}>Websites worth staring at.</h1>
-          <p className={styles.tagline}>{s.tagline}</p>
+          <h1 className={styles.title}>Websites that convert.</h1>
+          <p className={`${styles.tagline} ${styles.taglineBright}`}>Get a Leng Media custom website from $2,000. Fast, mobile-first and built to convert.</p>
           <div className={styles.heroCtas}>
             <CalendlyPopupLink href={withCalendlyService(CALENDLY_WEBSITE, 'Website Building')} className={styles.heroCtaBtn}>Get Your Quote →</CalendlyPopupLink>
-            <ScrollToLink targetId="examples" className={styles.heroCtaBtnGhost}>See Our Work</ScrollToLink>
+            <ScrollToLink targetId="portfolio" className={styles.heroCtaBtnGhost}>See Our Work</ScrollToLink>
           </div>
           <p className={styles.heroNote}><span className={styles.heroNoteDot} aria-hidden="true" />We only take on a few builds each month.</p>
         </VideoScrollHeroWrapper>
@@ -218,11 +214,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <section className={styles.whySection}>
           <ScrollReveal>
             <span className="section-label">// Why Leng Media</span>
-            <h2 className={styles.seoHeading}>Building a site is easy now. Selling from it isn&apos;t.</h2>
-            <p className={styles.whyIntro}>A good-looking site doesn&apos;t mean anyone will buy. You need an agency that knows what makes people buy, especially on mobile.</p>
+            <h2 className={styles.seoHeading}>Building a site is easy now. Convincing people to buy is still difficult.</h2>
+            <p className={styles.whyIntro}>A good looking site doesn&apos;t mean anybody will buy what you&apos;re selling. You still need to convince your customers by using all and every technique available, from easy UX and well placed reviews, to above the fold CRO, to GMB and AEO optimisation. We cover all of this with our website builds.</p>
           </ScrollReveal>
           <ScrollReveal>
-            <h3 className={styles.whySub}>So why are clients coming to us over bigger agencies?</h3>
+            <h3 className={styles.whySub}>So why are clients coming to us over freelancers and big agencies?</h3>
           </ScrollReveal>
           <ol className={styles.whyList}>
             {BUILD_WHY.map((w, i) => (
@@ -268,24 +264,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <span className={styles.performanceImageLabel}>// Conversion rate · Jan – Aug 2026</span>
               <p className={styles.performanceImageCaption}>Same site, same period. Weekly split testing and heat map reviews pushed conversion rate from 0.2% to 1.1% and rising.</p>
               <Image src="/conversion-rate-growth.png" alt="Conversion rate climbing steadily from 0.2% in January to 1.1% by August after weekly split testing and CRO work" width={1744} height={902} sizes="(max-width: 768px) 100vw, 720px" className={styles.performanceImage} />
-            </div>
-          </ScrollReveal>
-        </section>
-      )}
-
-      {/* TRUSTED BY — website-builds only */}
-      {slug === 'website-builds' && (
-        <section className={styles.clientsSection}>
-          <ScrollReveal style={{ marginBottom: 36 }}>
-            <span className="section-label">// Trusted by</span>
-          </ScrollReveal>
-          <ScrollReveal delay={2}>
-            <div className={styles.clientGrid}>
-              {CLIENTS.map(c => (
-                <div key={c.name} className={styles.clientLogo}>
-                  <ClientLogo name={c.name} domain={c.domain} />
-                </div>
-              ))}
             </div>
           </ScrollReveal>
         </section>
@@ -501,29 +479,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      {/* EXAMPLES — interactive concept showcase */}
-      {s.examples && (
-        <section id="examples" className={styles.examples}>
-          <ScrollReveal className={styles.examplesHead}>
-            <span className="section-label">// More examples of what we can do for you</span>
-            <h2 className={styles.examplesTitle}>{s.examples.heading}</h2>
-            <p className={styles.examplesIntro}>{s.examples.intro}</p>
+      {/* TRUSTED BY — website-builds only */}
+      {slug === 'website-builds' && (
+        <section className={styles.clientsSection}>
+          <ScrollReveal style={{ marginBottom: 36 }}>
+            <span className="section-label">// Trusted by</span>
           </ScrollReveal>
-          <div className={styles.examplesGrid}>
-            {s.examples.items.map((ex, i) => (
-              <ScrollReveal key={ex.name} delay={((i % 3) + 1) as 1|2|3}>
-                <a href={ex.url} target="_blank" rel="noopener noreferrer" className={styles.exCard}>
-                  <span className={styles.exNum}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className={styles.exName}>{ex.name}</span>
-                  <span className={styles.exTag}>{ex.tag}</span>
-                </a>
-              </ScrollReveal>
-            ))}
-          </div>
-          <ScrollReveal>
-            <a href={s.examples.galleryUrl} target="_blank" rel="noopener noreferrer" className={styles.examplesCta}>
-              View the full gallery →
-            </a>
+          <ScrollReveal delay={2}>
+            <div className={styles.clientGrid}>
+              {CLIENTS.map(c => (
+                <div key={c.name} className={styles.clientLogo}>
+                  <ClientLogo name={c.name} domain={c.domain} />
+                </div>
+              ))}
+            </div>
           </ScrollReveal>
         </section>
       )}
