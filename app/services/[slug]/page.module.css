@@ -436,6 +436,30 @@
 @media (max-width: 768px) {
   .performanceImageWrap { max-width: 100%; padding: 16px 16px 20px; }
 }
+/* Website-builds charts: two side by side on desktop, the third centred
+   under them, so the section takes about half the scroll it used to. */
+@media (min-width: 900px) {
+  .performanceGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    max-width: 1480px;
+    margin: 40px auto 0;
+  }
+  .performanceGrid > * { min-width: 0; }
+  .performanceGrid .performanceImageWrap {
+    margin: 0;
+    max-width: none;
+    height: 100%;
+  }
+  .performanceGrid > *:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: calc(50% - 12px);
+  }
+}
 .caseStudyResult {
   font-family: var(--font-inter), sans-serif;
   font-size: 15px;

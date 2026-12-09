@@ -245,6 +245,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className={styles.seoHeading}>A site that performs.</h2>
             <p className={styles.performanceCopy}>Real screenshots from a real client, Ayla Property, before and after we rebuilt their site.</p>
           </ScrollReveal>
+          <div className={styles.performanceGrid}>
           <ScrollReveal delay={1}>
             <div className={styles.performanceImageWrap}>
               <span className={styles.performanceImageLabel}>// Google Search Console · 3 months</span>
@@ -259,13 +260,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <Image src="/gsc-wordpress-switch.png" alt="Google Search Console clicks and impressions climbing after switching from WordPress to a custom build" width={2222} height={944} sizes="(max-width: 768px) 100vw, 720px" className={styles.performanceImage} />
             </div>
           </ScrollReveal>
-          <ScrollReveal delay={2}>
+          <ScrollReveal delay={3}>
             <div className={styles.performanceImageWrap}>
               <span className={styles.performanceImageLabel}>// Conversion rate · Jan – Aug 2026</span>
               <p className={styles.performanceImageCaption}>Same site, same period. Weekly split testing and heat map reviews pushed conversion rate from 0.2% to 1.1% and rising.</p>
               <Image src="/conversion-rate-growth.png" alt="Conversion rate climbing steadily from 0.2% in January to 1.1% by August after weekly split testing and CRO work" width={1744} height={902} sizes="(max-width: 768px) 100vw, 720px" className={styles.performanceImage} />
             </div>
           </ScrollReveal>
+          </div>
         </section>
       )}
 
