@@ -215,7 +215,7 @@ export const SERVICES: Record<string, Service> = {
       { label: 'PPC AI skills for Claude', href: '/free-tools/ppc-ai-skills' },
     ],
     proof: {
-      funnelTagline: 'One campaign, straight from Meta Ads Manager.',
+      funnelTagline: 'Platform Agnostic. Result Obsessed.',
       statsLabel: '// Real Results · May–Jun 2025',
       stats: [
         { label: 'Campaign ROAS', value: '3.59×', sub: '90 purchases · £1,450 spend' },
@@ -247,12 +247,19 @@ export const SERVICES: Record<string, Service> = {
     ],
     caseStudy: {
       label: '// Real results',
-      heading: 'Conversion rate from 0.2% to 1.1%.',
-      intro: 'Ayla Property, the same site over eight months. Weekly split testing and heat map reviews, one leak at a time.',
+      heading: 'Conversion rate from 0.35% to 1.75% in a year.',
+      intro: 'No extra traffic, just more of it converting, one leak at a time.',
       items: [
         {
+          label: '// Conversion rate · Jan to Dec 2026',
+          caption: 'An ecommerce client over twelve months: 0.35% in January, 1.75% by December. Five times the sales from every visit they paid for.',
+          src: '/cro-conversion-rate-2026.png',
+          alt: 'Conversion rate over time climbing from 0.35% in January to 1.75% in December 2026',
+          width: 564, height: 363,
+        },
+        {
           label: '// Conversion rate · Jan to Aug 2026',
-          caption: 'Same site, same audience. No extra traffic, just more of it converting.',
+          caption: 'Ayla Property over eight months: weekly split testing and heat map reviews took conversion rate from 0.2% to 1.1%.',
           src: '/conversion-rate-growth.png',
           alt: 'Conversion rate climbing steadily from 0.2% in January to 1.1% by August after weekly split testing and CRO work',
           width: 1744, height: 902,

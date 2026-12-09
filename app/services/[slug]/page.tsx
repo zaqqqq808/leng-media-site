@@ -15,6 +15,7 @@ import PortfolioGrid from '@/components/PortfolioGrid'
 import GrowthStack from '@/components/GrowthStack'
 import { LeakFunnel, MarginSplit, ProfitCentres, SwotGrid, AuditTiles } from '@/components/AuditVisuals'
 import styles from './page.module.css'
+import { FunnelDiagram } from './charts'
 import { SERVICE_SLUGS, SERVICES } from '@/lib/services'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
@@ -323,13 +324,42 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      {/* PROOF — live results, straight after the overview */}
+      {/* PROOF — platform funnel + live results, straight after the overview */}
       {s.proof && (
         <>
+          <section className={styles.proofFunnel}>
+            <ScrollReveal>
+              <h2 className={styles.proofHeadline}>{s.proof.funnelTagline}</h2>
+            </ScrollReveal>
+            <ScrollReveal delay={1}>
+              <div className={styles.funnelDesktop}>
+                <FunnelDiagram />
+              </div>
+              <div className={styles.funnelMobile}>
+                <div className={styles.funnelMobileCols}>
+                  <div className={styles.funnelMobileGroup}>
+                    <p className={styles.funnelMobileGroupLabel}>// Digital</p>
+                    {['META','GOOGLE ADS','TIKTOK','LINKEDIN','DISPLAY'].map(c => (
+                      <span key={c} className={styles.funnelMobileChip}>{c}</span>
+                    ))}
+                  </div>
+                  <div className={styles.funnelMobileGroup}>
+                    <p className={styles.funnelMobileGroupLabel}>// Traditional</p>
+                    {['DAYTIME TV','PRESS ADS','DIRECT MAIL'].map(c => (
+                      <span key={c} className={`${styles.funnelMobileChip} ${styles.funnelMobileChipMuted}`}>{c}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className={styles.funnelMobileArrow}>↓</div>
+                <div className={styles.funnelMobileStrategy}>SMART STRATEGY</div>
+                <div className={styles.funnelMobileArrow}>↓</div>
+                <div className={styles.funnelMobileResult}>ROI &amp; PROFIT</div>
+              </div>
+            </ScrollReveal>
+          </section>
           <section className={styles.proofStats}>
             <ScrollReveal style={{marginBottom:40}}>
               <span className="section-label">{s.proof.statsLabel}</span>
-              <h2 className={styles.seoHeading}>{s.proof.funnelTagline}</h2>
             </ScrollReveal>
             <div className={styles.proofGrid}>
               {s.proof.stats.map((stat, i) => (
