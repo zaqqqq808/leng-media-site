@@ -133,14 +133,31 @@ export default function Home() {
       </section>
 
       {/* ── STATS ── */}
-      <div className={styles.stats}>
-        {[{n:'3.59',s:'×',l:'Avg Campaign ROAS'},{n:'7',s:'+',l:'Brands Launched'},{n:'£3.2',s:'M+',l:'Ad Spend Managed'},{n:'14',s:'yr',l:'Industry Experience'}].map((st,i)=>(
-          <ScrollReveal key={st.l} className={styles.stat} delay={(i+1) as 1|2|3|4}>
-            <div className={styles.statNum}>{st.n}<em>{st.s}</em></div>
-            <span className={styles.statLabel}>{st.l}</span>
+      <section className={styles.stats}>
+        <ScrollReveal>
+          <span className="section-label">// 03 · Track record</span>
+          <h2 className={styles.statsTitle}>Some numbers we&apos;re proud of.</h2>
+        </ScrollReveal>
+        <div className={styles.statsGrid}>
+          <ScrollReveal className={styles.statHero}>
+            <span className={styles.statHeroKicker}>The big one</span>
+            <span className={styles.statHeroNum}>90%<em>+</em></span>
+            <span className={styles.statHeroLabel}>Client retention rate</span>
+            <span className={styles.statHeroNote}>Brands that start with us stay with us.</span>
           </ScrollReveal>
-        ))}
-      </div>
+          {[
+            { n: '0→6', s: 'fig', l: 'Brands grown from zero to six figures a month' },
+            { n: '7→8', s: 'fig', l: 'Seven figure brands grown to eight figures a year' },
+            { n: '$40', s: 'M+', l: 'In ad spend managed' },
+            { n: '14+', s: 'yrs', l: 'Years of industry experience' },
+          ].map((st, i) => (
+            <ScrollReveal key={st.l} className={styles.stat} delay={(i + 1) as 1|2|3|4}>
+              <span className={styles.statNum}>{st.n}<em>{st.s}</em></span>
+              <span className={styles.statLabel}>{st.l}</span>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
 
       {/* ── RESOURCES ── */}
       <section className={styles.resources} id="resources">
