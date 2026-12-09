@@ -16,7 +16,6 @@ import GrowthStack from '@/components/GrowthStack'
 import { LeakFunnel, MarginSplit, ProfitCentres, SwotGrid, AuditTiles } from '@/components/AuditVisuals'
 import styles from './page.module.css'
 import { SERVICE_SLUGS, SERVICES } from '@/lib/services'
-import { FunnelDiagram } from './charts'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { calendlyUrl, CALENDLY_WEBSITE } from '@/lib/calendly'
@@ -322,6 +321,38 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </div>
           )}
         </section>
+      )}
+
+      {/* PROOF — live results, straight after the overview */}
+      {s.proof && (
+        <>
+          <section className={styles.proofStats}>
+            <ScrollReveal style={{marginBottom:40}}>
+              <span className="section-label">{s.proof.statsLabel}</span>
+              <h2 className={styles.seoHeading}>{s.proof.funnelTagline}</h2>
+            </ScrollReveal>
+            <div className={styles.proofGrid}>
+              {s.proof.stats.map((stat, i) => (
+                <ScrollReveal key={i} delay={(i < 2 ? 1 : 2) as 1|2}>
+                  <div className={styles.proofStat}>
+                    <span className={styles.proofValue}>{stat.value}</span>
+                    <span className={styles.proofLabel}>{stat.label}</span>
+                    <span className={styles.proofSub}>{stat.sub}</span>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+            {s.proof.proofImage && (
+              <ScrollReveal style={{marginTop:2}}>
+                <div className={styles.proofImageWrap}>
+                  <span className={styles.proofImageLabel}>// Campaign Screenshot · May–Jun 2025</span>
+                  <Image src={s.proof.proofImage} alt="Meta Ads Manager: May to Jun 2025 campaign results" width={2114} height={766} sizes="(max-width: 768px) 100vw, 1100px" className={styles.proofImage} />
+                  <p className={styles.proofImageCaption}>A snapshot of one of our clients&apos; campaigns.<br />If you&apos;d like to know how we can help you just <CalendlyPopupLink href={withCalendlyService(calendlyUrl(s.call), s.name)} className={styles.proofImageLink}>book a call</CalendlyPopupLink>.</p>
+                </div>
+              </ScrollReveal>
+            )}
+          </section>
+        </>
       )}
 
       {/* AUDIT — the commercial audit we run first */}
@@ -633,67 +664,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </ScrollReveal>
         </section>
       ))}
-
-      {/* PROOF — platform funnel + live results */}
-      {s.proof && (
-        <>
-          <section className={styles.proofFunnel}>
-            <ScrollReveal>
-              <h2 className={styles.proofHeadline}>{s.proof.funnelTagline}</h2>
-            </ScrollReveal>
-            <ScrollReveal delay={1}>
-              <div className={styles.funnelDesktop}>
-                <FunnelDiagram />
-              </div>
-              <div className={styles.funnelMobile}>
-                <div className={styles.funnelMobileCols}>
-                  <div className={styles.funnelMobileGroup}>
-                    <p className={styles.funnelMobileGroupLabel}>// Digital</p>
-                    {['META','GOOGLE ADS','TIKTOK','LINKEDIN','DISPLAY'].map(c => (
-                      <span key={c} className={styles.funnelMobileChip}>{c}</span>
-                    ))}
-                  </div>
-                  <div className={styles.funnelMobileGroup}>
-                    <p className={styles.funnelMobileGroupLabel}>// Traditional</p>
-                    {['DAYTIME TV','PRESS ADS','DIRECT MAIL'].map(c => (
-                      <span key={c} className={`${styles.funnelMobileChip} ${styles.funnelMobileChipMuted}`}>{c}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className={styles.funnelMobileArrow}>↓</div>
-                <div className={styles.funnelMobileStrategy}>SMART STRATEGY</div>
-                <div className={styles.funnelMobileArrow}>↓</div>
-                <div className={styles.funnelMobileResult}>ROI &amp; PROFIT</div>
-              </div>
-            </ScrollReveal>
-          </section>
-          <section className={styles.proofStats}>
-            <ScrollReveal style={{marginBottom:40}}>
-              <span className="section-label">{s.proof.statsLabel}</span>
-            </ScrollReveal>
-            <div className={styles.proofGrid}>
-              {s.proof.stats.map((stat, i) => (
-                <ScrollReveal key={i} delay={(i < 2 ? 1 : 2) as 1|2}>
-                  <div className={styles.proofStat}>
-                    <span className={styles.proofValue}>{stat.value}</span>
-                    <span className={styles.proofLabel}>{stat.label}</span>
-                    <span className={styles.proofSub}>{stat.sub}</span>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-            {s.proof.proofImage && (
-              <ScrollReveal style={{marginTop:2}}>
-                <div className={styles.proofImageWrap}>
-                  <span className={styles.proofImageLabel}>// Campaign Screenshot · May–Jun 2025</span>
-                  <Image src={s.proof.proofImage} alt="Meta Ads Manager: May to Jun 2025 campaign results" width={2114} height={766} sizes="(max-width: 768px) 100vw, 1100px" className={styles.proofImage} />
-                  <p className={styles.proofImageCaption}>A snapshot of one of our clients&apos; campaigns.<br />If you&apos;d like to know how we can help you just <CalendlyPopupLink href={withCalendlyService(calendlyUrl(s.call), s.name)} className={styles.proofImageLink}>book a call</CalendlyPopupLink>.</p>
-                </div>
-              </ScrollReveal>
-            )}
-          </section>
-        </>
-      )}
 
       {/* WEBSITE FAQ */}
       {s.websiteFaq && (

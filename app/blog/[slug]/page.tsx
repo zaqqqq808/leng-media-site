@@ -29,7 +29,7 @@ function renderText(text: string) {
 const SERVICES_BY_CATEGORY: Record<string, { label: string; href: string }[]> = {
   AI: [
     { label: 'Fractional CMO Services', href: '/services/fractional-cmo' },
-    { label: 'Ecommerce PPC Agency', href: '/services/direct-response' },
+    { label: 'Ecommerce Paid Media Agency', href: '/services/direct-response' },
     { label: 'Lead Generation Agency', href: '/services/lead-generation' },
   ],
   SEO: [
@@ -40,7 +40,7 @@ const SERVICES_BY_CATEGORY: Record<string, { label: string; href: string }[]> = 
   Ecommerce: [
     { label: 'Ecommerce Web Design', href: '/services/website-builds' },
     { label: 'Ecommerce SEO Agency', href: '/services/seo' },
-    { label: 'Ecommerce PPC Agency', href: '/services/direct-response' },
+    { label: 'Ecommerce Paid Media Agency', href: '/services/direct-response' },
   ],
 }
 

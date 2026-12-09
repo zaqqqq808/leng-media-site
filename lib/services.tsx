@@ -166,15 +166,15 @@ export const SERVICES: Record<string, Service> = {
   'direct-response': {
     num: '01',
     call: 'paidAds',
-    name: 'Ecommerce PPC Agency',
-    metaTitle: 'Ecommerce PPC Agency | Ecommerce Marketing Agency',
-    tagline: 'The ecommerce PPC agency that fixes your funnel first, then drives consistent positive ROAS across Meta, TikTok, Google and ChatGPT.',
-    metaDescription: 'Leng Media is an ecommerce PPC agency managing Google Ads, Meta, TikTok and ChatGPT ads for Shopify and DTC brands in the USA and UK.',
+    name: 'Ecommerce Paid Media Agency',
+    metaTitle: 'Ecommerce Paid Media Agency | PPC, Meta & Google Ads',
+    tagline: 'The paid media agency for ecommerce brands that fixes your funnel first, then drives consistent positive ROAS across Meta, Google, TikTok, display and AI ads.',
+    metaDescription: 'Leng Media is an ecommerce paid media and PPC agency running Meta, Google, TikTok, display and ChatGPT ads for Shopify and DTC brands in the USA and UK.',
     description: [
       'We fix the funnel first. Most agencies will happily take your money and drive traffic to a site that converts at 0.3%. We refuse to do that. Before a penny is spent on ads, we audit and improve your user experience by moving key purchase drivers above the fold, implementing reviews, FAQs and clear guarantees, and simplifying the path to purchase.',
       "We don't identify as a \"Facebook Agency\" or a \"PPC Agency.\" We identify as a Revenue Agency. We go where your customers are: Meta, TikTok, Google, or wherever the data points. We fit the platform to the strategy, not the other way around. Whether it's DTC, Ecom or Lead Generation, we'll have the answer.",
     ],
-    outcomes: ['Pre campaign landing page audit & CRO','Meta, TikTok & Google Ads management','ChatGPT ads through the OpenAI ads platform','Creative strategy, production briefs & AI image revamping','Rapid A/B testing to find winners fast','Monthly performance reporting'],
+    outcomes: ['Pre campaign landing page audit & CRO','Meta, Google, TikTok & display ads management','Creative strategy, production briefs & AI image revamping','Rapid A/B testing to find winners fast','Monthly performance reporting'],
     offer: {
       heading: 'We’ll tear down your ad account before you pay us a penny.',
       what: 'A recorded video teardown of your ad account and funnel: what’s wasting spend, what’s capping ROAS, and exactly what we’d fix first.',
@@ -215,7 +215,7 @@ export const SERVICES: Record<string, Service> = {
       { label: 'PPC AI skills for Claude', href: '/free-tools/ppc-ai-skills' },
     ],
     proof: {
-      funnelTagline: 'Platform Agnostic. Result Obsessed.',
+      funnelTagline: 'One campaign, straight from Meta Ads Manager.',
       statsLabel: '// Real Results · May–Jun 2025',
       stats: [
         { label: 'Campaign ROAS', value: '3.59×', sub: '90 purchases · £1,450 spend' },
