@@ -226,8 +226,69 @@ export const SERVICES: Record<string, Service> = {
       proofImage: '/roas-proof.png',
     },
   },
-  'seo': {
+  'cro': {
     num: '02',
+    call: 'intro',
+    name: 'Ecommerce CRO Agency',
+    metaTitle: 'Ecommerce CRO Agency | Shopify Conversion Rate Optimisation',
+    tagline: 'Conversion rate optimisation for Shopify and D2C brands in the USA and UK. More sales from the traffic you already pay for.',
+    metaDescription: 'Leng Media is an ecommerce CRO agency for Shopify and D2C brands: product page and checkout optimisation, split testing and heat map reviews that lift conversion rate.',
+    description: [
+      'Most brands try to fix slow sales by buying more traffic. Usually the cheaper fix is the store itself: product pages that bury the reasons to buy, a checkout with too many steps, an offer that gives nobody a reason to act today. Lift conversion rate from 1% to 1.5% and every channel you run gets 50% more sales on the same spend.',
+      'We start with the numbers, not opinions. Analytics, heat maps and session recordings show where people drop out, then we fix the biggest leaks first and split test the changes so you know what actually moved revenue. Take CRO on its own, or alongside our paid ads, SEO and website work.',
+    ],
+    outcomes: [
+      'Full funnel audit from landing page to order confirmation',
+      'Heat maps and session recordings on real mobile traffic',
+      'Product page rebuilds: imagery, proof, objections, delivery promise',
+      'Checkout fixes: fields, payment methods, wallets and guest checkout',
+      'Offer testing: bundles, thresholds, upsells and gifting',
+      'Weekly split tests, with a monthly report on what moved revenue',
+    ],
+    caseStudy: {
+      label: '// Real results',
+      heading: 'Conversion rate from 0.2% to 1.1%.',
+      intro: 'Ayla Property, the same site over eight months. Weekly split testing and heat map reviews, one leak at a time.',
+      items: [
+        {
+          label: '// Conversion rate · Jan to Aug 2026',
+          caption: 'Same site, same audience. No extra traffic, just more of it converting.',
+          src: '/conversion-rate-growth.png',
+          alt: 'Conversion rate climbing steadily from 0.2% in January to 1.1% by August after weekly split testing and CRO work',
+          width: 1744, height: 902,
+        },
+      ],
+      result: 'Every channel they ran got cheaper per sale, because the site stopped wasting the visits they paid for.',
+    },
+    spotlights: [
+      {
+        id: 'what-we-test',
+        label: '// What we test',
+        heading: 'Product pages, checkout, then the offer.',
+        copy: [
+          'We work in the order that pays back fastest. Product pages first, because that is where most buyers decide. Then checkout, where people who already want to buy still leave. Then the offer, which beats design changes more often than anyone expects.',
+        ],
+        points: [
+          'Key reasons to buy moved above the fold on mobile',
+          'Reviews, guarantees and delivery dates where the doubt is',
+          'Fewer checkout steps and the payment methods buyers expect',
+          'Free shipping thresholds, bundles and upsells that lift order value',
+        ],
+      },
+    ],
+    offer: {
+      heading: 'Your store’s biggest conversion leaks, on video, free.',
+      what: 'A recorded CRO audit of your product pages and checkout: where buyers drop out, why, and the first three fixes we would test.',
+      time: 'Delivered within 72 hours.',
+      risk: 'Free. No call required. Run the fixes yourself if you’d rather.',
+      qualifier: 'For Shopify and ecommerce stores with steady traffic. Limited audits each month.',
+      ctaLabel: 'Get Your Free CRO Audit →',
+      ctaHref: '/business-enquiry',
+    },
+    related: ['direct-response', 'website-builds', 'seo'],
+  },
+  'seo': {
+    num: '03',
     call: 'seoAeo',
     name: 'Ecommerce & Shopify SEO Agency',
     metaTitle: 'Ecommerce & Shopify SEO Agency for D2C Brands',
@@ -321,7 +382,7 @@ export const SERVICES: Record<string, Service> = {
     },
   },
   'organic-growth': {
-    num: '03',
+    num: '04',
     call: 'intro',
     name: 'Organic Growth Agency',
     metaTitle: 'Organic Growth Agency | Reddit, Clipping & Organic Content',
@@ -400,7 +461,7 @@ export const SERVICES: Record<string, Service> = {
     related: ['direct-response', 'seo', 'fractional-cmo'],
   },
   'lead-generation': {
-    num: '04',
+    num: '05',
     call: 'leadGeneration',
     name: 'Lead Generation Agency',
     metaTitle: 'Lead Generation Agency | Performance Based Lead Gen',
@@ -424,7 +485,7 @@ export const SERVICES: Record<string, Service> = {
     related: ['direct-response', 'fractional-cmo', 'seo'],
   },
   'website-builds': {
-    num: '05',
+    num: '06',
     call: 'websiteBuild',
     name: 'Ecommerce Web Design Agency',
     metaTitle: 'Ecommerce Web Design Agency',
@@ -591,7 +652,7 @@ export const SERVICES: Record<string, Service> = {
     },
   },
   'fractional-cmo': {
-    num: '06',
+    num: '07',
     call: 'fractionalCmo',
     outcomesAtEnd: true,
     name: 'Fractional CMO Services',
@@ -851,7 +912,7 @@ export const SERVICES: Record<string, Service> = {
     related: ['direct-response', 'lead-generation', 'agency-assist'],
   },
   'agency-assist': {
-    num: '07',
+    num: '08',
     call: 'intro',
     name: 'White Label Marketing Agency',
     metaTitle: 'White Label Marketing Agency | Agency Fulfilment',
