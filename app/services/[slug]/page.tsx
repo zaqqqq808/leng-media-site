@@ -133,27 +133,42 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <ScrollReveal>
               <span className="section-label">// The Offer</span>
               <h2 className={styles.offerHeading}>{s.offer.heading}</h2>
+              {s.offer.intro && <p className={styles.offerIntro}>{s.offer.intro}</p>}
             </ScrollReveal>
-            <div className={styles.offerGrid}>
-              <ScrollReveal delay={1}>
-                <div className={styles.offerCell}>
-                  <span className={styles.offerCellLabel}>// What you get</span>
-                  <p className={styles.offerCellText}>{s.offer.what}</p>
-                </div>
-              </ScrollReveal>
-              <ScrollReveal delay={2}>
-                <div className={styles.offerCell}>
-                  <span className={styles.offerCellLabel}>// Timeframe</span>
-                  <p className={styles.offerCellText}>{s.offer.time}</p>
-                </div>
-              </ScrollReveal>
-              <ScrollReveal delay={3}>
-                <div className={styles.offerCell}>
-                  <span className={styles.offerCellLabel}>// The risk</span>
-                  <p className={styles.offerCellText}>{s.offer.risk}</p>
-                </div>
-              </ScrollReveal>
-            </div>
+            {s.offer.steps ? (
+              <div className={`${styles.offerGrid} ${styles.offerGridSteps}`}>
+                {s.offer.steps.map((step, i) => (
+                  <ScrollReveal key={step.num} delay={(i + 1) as 1|2|3|4}>
+                    <div className={styles.offerCell}>
+                      <span className={styles.offerCellLabel}>// {step.num}</span>
+                      <h3 className={styles.offerCellTitle}>{step.title}</h3>
+                      <p className={styles.offerCellText}>{step.body}</p>
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
+            ) : (
+              <div className={styles.offerGrid}>
+                <ScrollReveal delay={1}>
+                  <div className={styles.offerCell}>
+                    <span className={styles.offerCellLabel}>// What you get</span>
+                    <p className={styles.offerCellText}>{s.offer.what}</p>
+                  </div>
+                </ScrollReveal>
+                <ScrollReveal delay={2}>
+                  <div className={styles.offerCell}>
+                    <span className={styles.offerCellLabel}>// Timeframe</span>
+                    <p className={styles.offerCellText}>{s.offer.time}</p>
+                  </div>
+                </ScrollReveal>
+                <ScrollReveal delay={3}>
+                  <div className={styles.offerCell}>
+                    <span className={styles.offerCellLabel}>// The risk</span>
+                    <p className={styles.offerCellText}>{s.offer.risk}</p>
+                  </div>
+                </ScrollReveal>
+              </div>
+            )}
             <div className={styles.offerFooter}>
               {s.offer.ctaHref.includes('calendly.com') ? (
                 <CalendlyPopupLink href={withCalendlyService(s.offer.ctaHref, s.name)} className={styles.heroCtaBtn}>{s.offer.ctaLabel}</CalendlyPopupLink>
@@ -500,26 +515,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       )}
 
       {slug === 'website-builds' && offerSection}
-
-      {/* PROCESS — how it works */}
-      {s.process && (
-        <section className={styles.processSection}>
-          <ScrollReveal style={{ marginBottom: 48 }}>
-            <span className="section-label">// How it works</span>
-            <h2 className={styles.processHeading}>From call to launch in days.</h2>
-          </ScrollReveal>
-          <div className={styles.processGrid}>
-            {s.process.steps.map((step) => (
-              <div key={step.num} className={styles.processStep}>
-                <span className={styles.processNum}>// {step.num}</span>
-                <h3 className={styles.processTitle}>{step.title}</h3>
-                <p className={styles.processBody}>{step.body}</p>
-                <span className={styles.processTime}>{step.time}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* SEO — 4 pillars + traffic chart */}
       {s.seoPillars && (

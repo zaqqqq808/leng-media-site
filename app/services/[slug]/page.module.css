@@ -804,12 +804,30 @@
   margin-bottom: 44px;
   max-width: 720px;
 }
+.offerIntro {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--grey-5);
+  max-width: 620px;
+  margin: -28px 0 40px;
+}
 .offerGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: var(--line-soft);
   border: 1px solid var(--line);
+}
+/* Four numbered steps rather than the what/time/risk trio. */
+.offerGridSteps { grid-template-columns: repeat(4, 1fr); }
+.offerCellTitle {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--white);
+  letter-spacing: -0.2px;
+  margin: 0 0 10px;
 }
 .offerCell {
   background: var(--surface);
@@ -845,72 +863,16 @@
   color: var(--grey-4);
   text-transform: uppercase;
 }
+@media (max-width: 1100px) {
+  .offerGridSteps { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 900px) {
   .offerSection { padding: 56px 24px; }
   .offerHeading { margin-bottom: 28px; }
-  .offerGrid { grid-template-columns: 1fr; }
+  .offerIntro { font-size: 15px; margin: -16px 0 28px; }
+  .offerGrid,
+  .offerGridSteps { grid-template-columns: 1fr; }
   .offerCell { padding: 20px; }
-}
-/* ── PROCESS SECTION ── */
-.processSection {
-  padding: 80px 52px;
-  background: var(--off-black);
-  border-bottom: 1px solid var(--line);
-}
-.processHeading {
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 500;
-  font-size: clamp(28px, 3.5vw, 48px);
-  color: var(--ink);
-  letter-spacing: -0.5px;
-  margin-top: 16px;
-  margin-bottom: 0;
-}
-.processGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  margin-top: 48px;
-  border: 1px solid var(--line);
-}
-.processStep {
-  padding: 36px 32px 40px;
-  border-right: 1px solid var(--line);
-}
-.processStep:last-child { border-right: none; }
-.processNum {
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: var(--accent-ink);
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 14px;
-}
-.processTitle {
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--ink);
-  margin-bottom: 10px;
-  line-height: 1.3;
-}
-.processBody {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 13px;
-  color: var(--ink-2);
-  line-height: 1.65;
-  margin: 0 0 16px;
-}
-.processTime {
-  display: inline-block;
-  font-family: var(--font-mono), monospace;
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: var(--accent-ink);
-  text-transform: uppercase;
-  border: 1px solid rgba(212,255,0,0.25);
-  padding: 4px 10px;
 }
 /* ── WEBSITE FAQ ── */
 .websiteFaq {
@@ -961,11 +923,6 @@
   .seoPillarCard { padding: 32px 24px; }
   .portfolio { padding: 60px 24px; }
   .heroCtas { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .processSection { padding: 60px 24px; }
-  .processGrid { grid-template-columns: 1fr 1fr; }
-  .processStep { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .processStep:nth-child(even) { border-right: none; }
-  .processStep:nth-last-child(-n+2) { border-bottom: none; }
   .websiteFaq { padding: 60px 24px; }
 }
 /* ===== AUDIT (fractional CMO) ===== */

@@ -61,15 +61,16 @@ export interface Service {
       mobileImg: string
     }[]
   }
-  process?: {
-    steps: { num: string; title: string; body: string; time: string }[]
-  }
   websiteFaq?: { q: string; a: string }[]
   offer?: {
     heading: string
-    what: string
-    time: string
-    risk: string
+    /** Lead line under the heading. Used with `steps`. */
+    intro?: string
+    /** Numbered run-through of the engagement. Replaces what/time/risk. */
+    steps?: { num: string; title: string; body: string }[]
+    what?: string
+    time?: string
+    risk?: string
     qualifier?: string
     ctaLabel: string
     ctaHref: string
@@ -604,27 +605,23 @@ export const SERVICES: Record<string, Service> = {
       'CRM integration and backend architecture available as add-ons',
     ],
     offer: {
-      heading: 'We’ll rebuild your homepage before you pay a penny.',
-      what: 'Send us your website link. We rebuild your homepage with scroll animation, using your brand and your content, and send you a video of it working.',
-      time: 'Preview in your inbox within 5 days.',
-      risk: 'Love it? We finish the site in days. Don’t? You pay nothing and keep the ideas.',
-      qualifier: 'Only 3 free previews a month. First come, first served.',
-      ctaLabel: 'Claim a Free Preview →',
-      ctaHref: '/business-enquiry',
+      heading: 'Book your discovery call now.',
+      intro: 'Your much better site is a short call away.',
+      steps: [
+        { num: '01', title: 'Discovery call', body: 'We work out exactly what you need: what the site has to do, who it has to convince, and what it is worth to you.' },
+        { num: '02', title: 'Mockups', body: 'We prepare mockups so you can see the direction before a line of code is written.' },
+        { num: '03', title: 'Build', body: 'You pay 50% and we get to work until you are happy. Then we add pixels, tags, Google Analytics, Search Console, your Google Business Profile and the rest, all set up ready for scaling.' },
+        { num: '04', title: 'Launch', body: 'On final payment we put the site live. Anywhere you want it hosted.' },
+      ],
+      qualifier: 'The whole process can be as quick as two weeks.',
+      ctaLabel: 'Book Your Discovery Call →',
+      ctaHref: calendlyUrl('websiteBuild'),
     },
     related: ['seo', 'ai-solutions', 'lead-generation'],
     reading: [
       { label: 'How to start an ecommerce business in 2026', href: '/blog/how-to-start-an-ecommerce-business' },
       { label: 'How to start dropshipping (an honest guide)', href: '/blog/how-to-start-dropshipping' },
     ],
-    process: {
-      steps: [
-        { num: '01', title: 'Discovery Call', body: 'A 20-minute call to scope your project. Fixed quote within 24 hours.', time: 'Day 1' },
-        { num: '02', title: 'Design', body: 'Full design in Figma. You approve before we write a line of code.', time: 'Days 2–10' },
-        { num: '03', title: 'Build', body: 'Custom Next.js build with regular updates and a staging environment.', time: 'Days 10–30' },
-        { num: '04', title: 'Launch', body: 'You give the green light, we go live. 30 days of support included.', time: 'Day 30+' },
-      ],
-    },
     websiteFaq: [
       { q: 'How long does a build take?', a: 'It depends on scope. We run discovery, design and build in tight sequence with regular check-ins so nothing stalls. Most projects complete in days, not months.' },
       { q: 'What is included in the price?', a: 'Discovery, custom design in Figma, development, SEO setup, mobile optimisation, and 30 days of post-launch support. CRM and backend integrations are available as add-ons, quoted separately based on your needs.' },
