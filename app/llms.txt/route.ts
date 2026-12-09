@@ -17,12 +17,11 @@ export function GET() {
 
   const body = `# Leng Media
 
-> London performance marketing agency for ecommerce and DTC brands in the UK and USA: paid media, ecommerce SEO, AI automation, custom Next.js websites and performance-based lead generation.
+> London performance marketing agency for ecommerce and DTC brands in the UK and USA: paid media including ChatGPT ads, D2C SEO, fractional CMO, custom Next.js websites and performance-based lead generation.
 
 ## Services
 
 ${services}
-- [ChatGPT Ads Agency](${SITE_URL}/chatgpt-ads-agency): Ads inside ChatGPT via OpenAI, plus AI-built creative across Meta, TikTok and Google.
 - [Reddit & Forum Marketing Agency](${SITE_URL}/forum-marketing-agency): Forum advertising, organic and paid: Reddit, Quora, Mumsnet and Hacker News marketing, plus our ranking of the English-language forums by size, audience income and buying intent.
 
 ## Courses

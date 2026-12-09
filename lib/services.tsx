@@ -25,6 +25,8 @@ export interface Service {
     stats: { label: string; value: string; sub: string }[]
     proofImage?: string
   }
+  /** Optional heading shown above the showcase blocks. */
+  showcaseIntro?: { label: string; heading: string; intro: string }
   showcase?: {
     imageRevamp?: {
       before: string
@@ -139,6 +141,8 @@ export interface Service {
     }[]
     close: string[]
   }
+  /** Short feature sections: copy on the left, key points on the right. */
+  spotlights?: { id?: string; label: string; heading: string; copy: string[]; points: string[] }[]
   /** Screenshot-led case study shown after the overview. */
   caseStudy?: {
     /** Defaults to "// Case study". */
@@ -153,74 +157,18 @@ export interface Service {
 }
 
 export const SERVICES: Record<string, Service> = {
-  'ai-solutions': {
-    num: '01',
-    call: 'aiSolutions',
-    name: 'AI Chatbot Development Services',
-    metaTitle: 'AI Chatbot Development Services | AI Automation Agency',
-    tagline: 'AI chatbot development services for ecommerce and DTC brands. Custom AI chatbots for lead generation, AI agents for workflow automation, and product image revamping.',
-    metaDescription: 'Leng Media builds AI chatbots and AI agents for ecommerce and DTC brands in the USA and UK, plus AI product image revamping.',
-    description: [
-      <>We have listed our core AI services below, but with the pace at which AI is evolving, new capabilities are emerging constantly. We stay at the forefront, testing and applying the latest tools with ecommerce and DTC brands always in mind. This is why we keep a regularly updated <Link href="/free-tools" style={{color:'var(--neon)',textDecoration:'underline'}}>AI for Ecommerce Cheat Sheet</Link> so you can stay current too.</>,
-      'Our AI chatbots generate and qualify leads around the clock. They capture contact details, record data directly into Google Sheets or your CRM, and book meetings and appointments into your calendar without any human involvement. For ecommerce brands this means your pipeline keeps moving even while you sleep.',
-      'We also revamp product imagery using AI. Better visuals directly improve conversion rates and reduce your dependency on expensive shoots. We price this based on the size of your image library, making it viable whether you have 20 products or 2,000.',
-      'For wider business automation we build custom workflows using Make.com. The goal is simple: if a task is repetitive, we automate it. Typical setups include social media content creation, CRM pipeline management, email marketing optimisation, and reporting. Your team gets their time back and the business runs leaner.',
-      'If you are interested in saving time, reducing costs, or finding ways to use AI to increase your revenue, get on a call with us. We will look at your current operations, identify where AI can have the biggest impact, and give you a clear picture of what is possible.',
-    ],
-    outcomes: [
-      'Custom AI chatbot for ecommerce: captures leads and books meetings 24/7',
-      'AI agents installed across your highest-value workflows, saving hours every day',
-      'Full product catalogue image revamping using AI: ready for ads, social and web',
-      'CRM and Google Sheets integration so every lead lands in your pipeline automatically',
-      'Full chat transcripts and conversation summaries handed off to your sales team',
-      'AI strategy audit and roadmap tailored to your specific ecommerce operation',
-    ],
-    offer: {
-      heading: 'See your chatbot working before you spend anything.',
-      what: 'A working demo chatbot trained on your business. Watch it answer your customers’ real questions on a live preview link.',
-      time: 'Built and in your inbox within 5 days.',
-      risk: 'Free to see. You only pay if you want it on your site.',
-      ctaLabel: 'Get Your Demo Bot →',
-      ctaHref: '/business-enquiry',
-    },
-    related: ['website-builds', 'lead-generation', 'direct-response'],
-    reading: [
-      { label: 'Best AI chatbot for ecommerce in 2026', href: '/blog/best-ai-chatbot-for-ecommerce' },
-      { label: 'What is an AI automation agency?', href: '/blog/what-is-an-ai-automation-agency' },
-      { label: 'Free AI for Ecommerce Cheat Sheet', href: '/free-tools/ai-cheat-sheet' },
-      { label: 'AI software tutorials', href: '/ai-software-tutorials' },
-    ],
-    showcase: {
-      imageRevamp: {
-        before: '/ai-before.png',
-        after: '/ai-after.jpg',
-        heading: 'AI Product Image Revamping',
-        copy: 'We take your existing product photography and transform it into high converting campaign imagery using AI. Studio-quality visuals at a fraction of the cost. No photographer, no studio hire, no waiting weeks for a reshoot. We process your entire catalogue and deliver assets ready for ads, social media, and your website. Drag the slider to see the difference.',
-      },
-      chatbot: {
-        image: '/ai-chatbot-leads.webp',
-        heading: 'AI Chatbot for Lead Generation',
-        copy: 'Our AI chatbots qualify visitors, capture contact details, and book meetings straight into your calendar around the clock. Every lead is automatically logged to a Google Sheet or your CRM, so your sales team has full context before the first call. One closed deal per year covers the entire cost of the software. For ecommerce brands, the chatbot also handles FAQs, order queries, and post-purchase support without a single human touch.',
-      },
-      agents: {
-        image: '/ai-automation-make.webp',
-        heading: 'AI Agents for Business Automation',
-        copy: 'AI agents are software that thinks and acts on your behalf. They monitor inboxes, process orders, update spreadsheets, respond to customer queries, generate reports, and escalate exceptions to a human only when necessary. For a growing ecommerce or D2C brand, this is the difference between hiring three additional team members or not. We map your existing workflows, identify the highest-value bottlenecks, and install AI agents that run in the background and save you hours every single day.',
-      },
-    },
-  },
   'direct-response': {
-    num: '02',
+    num: '01',
     call: 'paidAds',
     name: 'Ecommerce PPC Agency',
     metaTitle: 'Ecommerce PPC Agency | Ecommerce Marketing Agency',
-    tagline: 'The ecommerce PPC agency that fixes your funnel first, then drives consistent positive ROAS across Meta, TikTok and Google.',
-    metaDescription: 'Leng Media is an ecommerce PPC agency managing Google Ads, Meta and TikTok for Shopify and DTC brands in the USA and UK.',
+    tagline: 'The ecommerce PPC agency that fixes your funnel first, then drives consistent positive ROAS across Meta, TikTok, Google and ChatGPT.',
+    metaDescription: 'Leng Media is an ecommerce PPC agency managing Google Ads, Meta, TikTok and ChatGPT ads for Shopify and DTC brands in the USA and UK.',
     description: [
       'We fix the funnel first. Most agencies will happily take your money and drive traffic to a site that converts at 0.3%. We refuse to do that. Before a penny is spent on ads, we audit and improve your user experience by moving key purchase drivers above the fold, implementing reviews, FAQs and clear guarantees, and simplifying the path to purchase.',
       "We don't identify as a \"Facebook Agency\" or a \"PPC Agency.\" We identify as a Revenue Agency. We go where your customers are: Meta, TikTok, Google, or wherever the data points. We fit the platform to the strategy, not the other way around. Whether it's DTC, Ecom or Lead Generation, we'll have the answer.",
     ],
-    outcomes: ['Pre campaign landing page audit & CRO','Meta, TikTok & Google Ads management','Creative strategy & production briefs','Rapid A/B testing to find winners fast','Monthly performance reporting'],
+    outcomes: ['Pre campaign landing page audit & CRO','Meta, TikTok & Google Ads management','ChatGPT ads through the OpenAI ads platform','Creative strategy, production briefs & AI image revamping','Rapid A/B testing to find winners fast','Monthly performance reporting'],
     offer: {
       heading: 'We’ll tear down your ad account before you pay us a penny.',
       what: 'A recorded video teardown of your ad account and funnel: what’s wasting spend, what’s capping ROAS, and exactly what we’d fix first.',
@@ -231,8 +179,32 @@ export const SERVICES: Record<string, Service> = {
       ctaHref: '/business-enquiry',
     },
     related: ['lead-generation', 'seo', 'website-builds'],
+    showcase: {
+      imageRevamp: {
+        before: '/ai-before.png',
+        after: '/ai-after.jpg',
+        heading: 'AI Product Image Revamping',
+        copy: 'Ads live and die on the creative. We take your existing product photography and turn it into campaign-ready imagery with AI: new scenes, new angles, new seasons, without booking a shoot. You get more creative to test every month, for a fraction of the cost of a reshoot. Drag the slider to see the difference.',
+      },
+    },
+    spotlights: [
+      {
+        id: 'chatgpt-ads',
+        label: '// ChatGPT Ads',
+        heading: 'Ads inside ChatGPT, while the channel is still cheap.',
+        copy: [
+          'ChatGPT now shows sponsored results when people ask it what to buy. These ads run through OpenAI and reach buyers in the middle of making a decision. Few brands are advertising there yet, so the cost per acquisition is a fraction of what it will be once everyone arrives.',
+          'We run it like any other channel: separate campaigns for each stage of the buying journey, matched to the questions people actually ask, and judged on margin, not clicks.',
+        ],
+        points: [
+          'Campaigns through the OpenAI ads platform',
+          'Questions and prompts mapped to each funnel stage',
+          'Ad copy and creative built and tested with AI',
+          'Reported alongside Meta, TikTok and Google in one view',
+        ],
+      },
+    ],
     reading: [
-      { label: 'Running ads inside ChatGPT', href: '/chatgpt-ads-agency' },
       { label: 'Free GDN ad specs cheat sheet', href: '/free-tools/gdn-ad-specs' },
       { label: 'PPC AI skills for Claude', href: '/free-tools/ppc-ai-skills' },
     ],
@@ -249,12 +221,12 @@ export const SERVICES: Record<string, Service> = {
     },
   },
   'seo': {
-    num: '03',
+    num: '02',
     call: 'seoAeo',
-    name: 'Ecommerce SEO Agency',
-    metaTitle: 'Ecommerce SEO Agency | Shopify SEO Services',
-    tagline: 'The ecommerce SEO agency for Shopify and DTC brands in the USA and UK. Based in London. We rank you for transactional keywords, grow organic revenue, and get your brand cited by AI.',
-    metaDescription: 'Leng Media is an ecommerce SEO agency in London, serving Shopify and DTC brands in the USA and UK with technical SEO and link building.',
+    name: 'D2C SEO Agency',
+    metaTitle: 'D2C SEO Agency | Shopify SEO Services',
+    tagline: 'The D2C SEO agency for Shopify and direct to consumer brands in the USA and UK. Based in London. We rank you for transactional keywords, grow organic revenue, and get your brand cited by AI.',
+    metaDescription: 'Leng Media is a D2C SEO agency in London, serving Shopify and DTC brands in the USA and UK with technical SEO and link building.',
     description: [
       'Ecommerce SEO is not the same as regular SEO. For a Shopify store or DTC brand, the pages that drive revenue are your collection pages and product pages. Informational blog content sits at the top of the funnel, and in 2026 AI has already taken that territory. We focus entirely on transactional keywords where people are ready to buy. That is where rankings convert directly into revenue.',
       'We cover the full stack: technical SEO, collection and product page optimisation, and link building that actually moves domain authority. We research and identify relevant contacts in your industry, create genuinely linkable assets worth pointing to, and build authority through editorial outreach and digital PR. The result is a site that earns trust over time and compounds in organic traffic.',
@@ -267,6 +239,7 @@ export const SERVICES: Record<string, Service> = {
       'Link building: finding relevant contacts, creating linkable assets, editorial outreach',
       'Generative Engine Optimisation (GEO): get cited by ChatGPT and Perplexity',
       'Reddit and forum presence, the sources AI answers cite most',
+      'Google Business Profile setup, optimisation and review management',
       'Monthly reporting tied to organic revenue, not just keyword rankings',
     ],
     offer: {
@@ -279,6 +252,22 @@ export const SERVICES: Record<string, Service> = {
       ctaHref: '/business-enquiry',
     },
     related: ['website-builds', 'direct-response', 'agency-assist'],
+    spotlights: [
+      {
+        id: 'google-business-profile',
+        label: '// Google Business Profile',
+        heading: 'Your Google Business Profile is your other homepage.',
+        copy: [
+          'For any brand with a showroom, stockists or a local service area, the Business Profile is often the first thing a buyer sees, before your website. It decides whether you appear in the map pack and in Google\u2019s AI answers for nearby searches, and it costs nothing. Most profiles are half filled in and never touched again.',
+        ],
+        points: [
+          'Categories chosen against the competitors who outrank you',
+          'Services, products, hours and photos filled in completely',
+          'Regular posts so the profile never looks abandoned',
+          'A steady flow of reviews, every one answered',
+        ],
+      },
+    ],
     reading: [
       { label: 'Reddit and forum marketing: the forums ranked by audience income', href: '/forum-marketing-agency' },
       { label: 'How to start an ecommerce business in 2026', href: '/blog/how-to-start-an-ecommerce-business' },
@@ -310,7 +299,7 @@ export const SERVICES: Record<string, Service> = {
     },
   },
   'lead-generation': {
-    num: '04',
+    num: '03',
     call: 'leadGeneration',
     name: 'Lead Generation Agency',
     metaTitle: 'Lead Generation Agency | Performance Based Lead Gen',
@@ -331,10 +320,10 @@ export const SERVICES: Record<string, Service> = {
       ctaLabel: 'Apply to Partner With Us →',
       ctaHref: calendlyUrl('leadGeneration'),
     },
-    related: ['direct-response', 'ai-solutions', 'fractional-cmo'],
+    related: ['direct-response', 'fractional-cmo', 'seo'],
   },
   'fractional-cmo': {
-    num: '05',
+    num: '04',
     call: 'fractionalCmo',
     outcomesAtEnd: true,
     name: 'Fractional CMO Services',
@@ -560,10 +549,27 @@ export const SERVICES: Record<string, Service> = {
       ],
       result: 'No monthly plan, no cut of the sales, and a programme that looks like the brand. Finding openings like this and shipping them in days is the part of the job that pays for itself. Screens show sample data, client details hidden.',
     },
+    showcaseIntro: {
+      label: '// Built along the way',
+      heading: 'We build the tools that make the plan cheaper to run.',
+      intro: 'A strategy deck only gets you so far. Where AI can take work off the team or keep the pipeline moving, we build it as part of the engagement. Two examples of what that looks like.',
+    },
+    showcase: {
+      chatbot: {
+        image: '/ai-chatbot-leads.webp',
+        heading: 'An AI chatbot that qualifies and books',
+        copy: 'A chatbot trained on the business that answers questions, qualifies visitors and books calls straight into the calendar, around the clock. Every conversation lands in a Google Sheet or the CRM, so sales has the full context before the first call. For ecommerce brands it also handles FAQs, order queries and post-purchase support.',
+      },
+      agents: {
+        image: '/ai-automation-make.webp',
+        heading: 'AI agents that take work off the team',
+        copy: 'Software that watches inboxes, processes orders, updates spreadsheets, writes the weekly report and only escalates to a human when it has to. We map the workflows, find the repetitive ones that cost the most hours, and automate them. For a growing brand that can be the difference between hiring three more people or not.',
+      },
+    },
     related: ['direct-response', 'lead-generation', 'agency-assist'],
   },
   'agency-assist': {
-    num: '06',
+    num: '05',
     call: 'intro',
     name: 'White Label Marketing Agency',
     metaTitle: 'White Label Marketing Agency | Agency Fulfilment',
@@ -583,10 +589,10 @@ export const SERVICES: Record<string, Service> = {
       ctaLabel: 'Send Us a Brief →',
       ctaHref: '/business-enquiry',
     },
-    related: ['fractional-cmo', 'ai-solutions', 'seo'],
+    related: ['fractional-cmo', 'seo', 'direct-response'],
   },
   'website-builds': {
-    num: '07',
+    num: '06',
     call: 'websiteBuild',
     name: 'Ecommerce Web Design Agency',
     metaTitle: 'Ecommerce Web Design Agency',
@@ -617,7 +623,7 @@ export const SERVICES: Record<string, Service> = {
       ctaLabel: 'Book Your Discovery Call →',
       ctaHref: calendlyUrl('websiteBuild'),
     },
-    related: ['seo', 'ai-solutions', 'lead-generation'],
+    related: ['seo', 'direct-response', 'lead-generation'],
     reading: [
       { label: 'How to start an ecommerce business in 2026', href: '/blog/how-to-start-an-ecommerce-business' },
       { label: 'How to start dropshipping (an honest guide)', href: '/blog/how-to-start-dropshipping' },

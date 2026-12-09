@@ -69,16 +69,19 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // ── Old WordPress service pages → new Next.js routes ──
+      // Services folded into others (Dec 2026)
+      { source: '/services/ai-solutions', destination: '/services/fractional-cmo', permanent: true },
+      { source: '/chatgpt-ads-agency', destination: '/services/direct-response#chatgpt-ads', permanent: true },
       { source: '/direct-response', destination: '/services/direct-response', permanent: true },
       { source: '/direct-response/', destination: '/services/direct-response', permanent: true },
       { source: '/seo', destination: '/services/seo', permanent: true },
       { source: '/seo/', destination: '/services/seo', permanent: true },
       { source: '/agency-assistance', destination: '/services/agency-assist', permanent: true },
       { source: '/agency-assistance/', destination: '/services/agency-assist', permanent: true },
-      { source: '/a-i-solutions', destination: '/services/ai-solutions', permanent: true },
-      { source: '/a-i-solutions/', destination: '/services/ai-solutions', permanent: true },
-      { source: '/ai-solutions', destination: '/services/ai-solutions', permanent: true },
-      { source: '/ai-solutions/', destination: '/services/ai-solutions', permanent: true },
+      { source: '/a-i-solutions', destination: '/services/fractional-cmo', permanent: true },
+      { source: '/a-i-solutions/', destination: '/services/fractional-cmo', permanent: true },
+      { source: '/ai-solutions', destination: '/services/fractional-cmo', permanent: true },
+      { source: '/ai-solutions/', destination: '/services/fractional-cmo', permanent: true },
       { source: '/cmoaas', destination: '/services/fractional-cmo', permanent: true },
       { source: '/cmoaas/', destination: '/services/fractional-cmo', permanent: true },
       { source: '/cmo-as-a-service', destination: '/services/fractional-cmo', permanent: true },
@@ -91,7 +94,7 @@ const nextConfig: NextConfig = {
       { source: '/website-builds/', destination: '/services/website-builds', permanent: true },
       { source: '/agency-assist', destination: '/services/agency-assist', permanent: true },
       { source: '/agency-assist/', destination: '/services/agency-assist', permanent: true },
-      { source: '/ai-dashboard', destination: '/services/ai-solutions', permanent: true },
+      { source: '/ai-dashboard', destination: '/services/fractional-cmo', permanent: true },
       { source: '/ai-cheat-sheet', destination: '/free-tools/ai-cheat-sheet', permanent: true },
 
       // ── Old WordPress dashboard module pages → ecommerce protocol ──

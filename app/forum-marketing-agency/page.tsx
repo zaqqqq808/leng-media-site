@@ -302,8 +302,8 @@ export default function ForumMarketingAgencyPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
           {[
             { href: '/blog/reddit-seo-ai-search', label: 'Reddit SEO & AI search guide' },
-            { href: '/services/seo', label: 'Ecommerce SEO & GEO' },
-            { href: '/chatgpt-ads-agency', label: 'ChatGPT Ads Agency' },
+            { href: '/services/seo', label: 'D2C SEO & GEO' },
+            { href: '/services/direct-response', label: 'Paid Ads & ChatGPT Ads' },
           ].map(r => (
             <Link
               key={r.href}

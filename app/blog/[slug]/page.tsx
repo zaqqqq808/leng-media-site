@@ -28,18 +28,18 @@ function renderText(text: string) {
 // sent most internal links to the same two service pages.
 const SERVICES_BY_CATEGORY: Record<string, { label: string; href: string }[]> = {
   AI: [
-    { label: 'AI Chatbot Development', href: '/services/ai-solutions' },
-    { label: 'ChatGPT Ads Agency', href: '/chatgpt-ads-agency' },
+    { label: 'Fractional CMO Services', href: '/services/fractional-cmo' },
+    { label: 'Ecommerce PPC Agency', href: '/services/direct-response' },
     { label: 'Lead Generation Agency', href: '/services/lead-generation' },
   ],
   SEO: [
     { label: 'Reddit & Forum Marketing', href: '/forum-marketing-agency' },
-    { label: 'Ecommerce SEO Agency', href: '/services/seo' },
-    { label: 'ChatGPT Ads Agency', href: '/chatgpt-ads-agency' },
+    { label: 'D2C SEO Agency', href: '/services/seo' },
+    { label: 'Ecommerce Web Design', href: '/services/website-builds' },
   ],
   Ecommerce: [
     { label: 'Ecommerce Web Design', href: '/services/website-builds' },
-    { label: 'Ecommerce SEO Agency', href: '/services/seo' },
+    { label: 'D2C SEO Agency', href: '/services/seo' },
     { label: 'Ecommerce PPC Agency', href: '/services/direct-response' },
   ],
 }

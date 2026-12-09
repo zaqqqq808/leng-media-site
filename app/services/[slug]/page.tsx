@@ -15,11 +15,13 @@ import PortfolioGrid from '@/components/PortfolioGrid'
 import GrowthStack from '@/components/GrowthStack'
 import { LeakFunnel, MarginSplit, ProfitCentres, SwotGrid, AuditTiles } from '@/components/AuditVisuals'
 import styles from './page.module.css'
-import { SERVICES } from '@/lib/services'
+import { SERVICE_SLUGS, SERVICES } from '@/lib/services'
 import { FunnelDiagram, TrafficChart } from './charts'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { calendlyUrl, CALENDLY_WEBSITE } from '@/lib/calendly'
+
+const SERVICE_TOTAL = String(SERVICE_SLUGS.length).padStart(2, '0')
 
 // Same client list as the homepage trusted-by grid
 const CLIENTS = [
@@ -202,7 +204,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className={styles.heroScanlines} />
           <div className={styles.heroContent}>
             <Link href="/#services" className={styles.back}>← All Services</Link>
-            <p className={styles.num}>{s.num} / 07</p>
+            <p className={styles.num}>{s.num} / {SERVICE_TOTAL}</p>
             <h1 className={styles.title}>{s.name}</h1>
             <p className={styles.tagline}>{s.tagline}</p>
           </div>
@@ -432,6 +434,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* SHOWCASE — interactive examples */}
       {s.showcase && (
         <section className={styles.showcase}>
+          {s.showcaseIntro && (
+            <ScrollReveal>
+              <div className={styles.showcaseIntro}>
+                <span className="section-label">{s.showcaseIntro.label}</span>
+                <h2 className={styles.seoHeading}>{s.showcaseIntro.heading}</h2>
+                <p className={styles.showcaseCopy}>{s.showcaseIntro.intro}</p>
+              </div>
+            </ScrollReveal>
+          )}
           {s.showcase.imageRevamp && (
             <ScrollReveal>
               <div className={styles.showcaseBlock}>
@@ -522,7 +533,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className={styles.seoPillarsWrap}>
             <ScrollReveal style={{ marginBottom: 48 }}>
               <span className="section-label">// Our Process</span>
-              <h2 className={styles.seoHeading}>The four pillars of ecommerce SEO.</h2>
+              <h2 className={styles.seoHeading}>The four pillars of D2C SEO.</h2>
             </ScrollReveal>
             <div className={styles.seoPillarsGrid}>
               {s.seoPillars.pillars.map((pillar, i) => (
@@ -574,6 +585,28 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           )}
         </section>
       )}
+
+      {/* SPOTLIGHTS: short feature sections, copy left and key points right */}
+      {s.spotlights?.map(sp => (
+        <section key={sp.label} id={sp.id} className={styles.spotlight}>
+          <ScrollReveal>
+            <div className={styles.spotlightGrid}>
+              <div>
+                <span className={styles.showcaseLabel}>{sp.label}</span>
+                <h2 className={styles.showcaseHeading}>{sp.heading}</h2>
+                {sp.copy.map(c => <p key={c} className={styles.showcaseCopy}>{c}</p>)}
+              </div>
+              <ul className={styles.spotlightPoints}>
+                {sp.points.map(pt => (
+                  <li key={pt} className={styles.seoPillarItem}>
+                    <span className={styles.seoPillarDot}>◆</span>{pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+        </section>
+      ))}
 
       {/* PROOF — platform funnel + live results */}
       {s.proof && (
@@ -712,7 +745,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               return (
                 <Link key={relSlug} href={`/services/${relSlug}`} className={styles.relatedCard}>
                   <div>
-                    <p style={{fontFamily:'var(--font-mono)',fontSize:'9px',letterSpacing:'2px',color:'var(--accent-ink)',textTransform:'uppercase',marginBottom:10}}>{rel.num} / 07</p>
+                    <p style={{fontFamily:'var(--font-mono)',fontSize:'9px',letterSpacing:'2px',color:'var(--accent-ink)',textTransform:'uppercase',marginBottom:10}}>{rel.num} / {SERVICE_TOTAL}</p>
                     <span className={styles.relatedName}>{rel.name}</span>
                   </div>
                   <span className={styles.relatedArrow}>↗</span>

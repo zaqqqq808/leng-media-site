@@ -7,7 +7,6 @@ import { SITE_URL } from '@/lib/seo'
 // files below, so publishing one never needs a sitemap edit.
 const PAGES: { path: string; priority: number }[] = [
   { path: '', priority: 1 },
-  { path: '/chatgpt-ads-agency', priority: 0.9 },
   { path: '/forum-marketing-agency', priority: 0.9 },
   { path: '/ecommerce-protocol', priority: 0.8 },
   { path: '/blog', priority: 0.8 },

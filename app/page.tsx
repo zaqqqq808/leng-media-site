@@ -11,19 +11,17 @@ import { CALENDLY_INTRO } from '@/lib/calendly'
 
 export const metadata = pageMetadata({
   title: 'Leng Media – Performance Marketing & AI Agency for Ecommerce Brands',
-  description: 'London performance marketing agency scaling DTC brands through paid ads, AI solutions and SEO — trusted by Nat Geo Traveller and Skin+Me.',
+  description: 'London performance marketing agency scaling DTC brands through paid ads, SEO and fractional CMO work, trusted by Nat Geo Traveller and Skin+Me.',
   path: '/',
 })
 
-const SERVICES = [
-  { num:'01', slug:'direct-response',    name:'Direct Response',    desc:'Meta Ads & creative strategy that converts and scales.' },
-  { num:'02', slug:'chatgpt-ads-agency', name:'ChatGPT Ads Agency', desc:'Run ads inside ChatGPT and use AI to build creatives that convert.', href:'/chatgpt-ads-agency' },
-  { num:'03', slug:'ai-solutions',       name:'AI Solutions',       desc:'Custom chatbots & workflow automation to supercharge your operations.' },
-  { num:'04', slug:'seo',               name:'Ecommerce SEO',       desc:'Technical SEO & intent-driven scaling for ambitious brands.' },
-  { num:'05', slug:'lead-generation',   name:'Lead Generation',     desc:'High-quality B2B & B2C prospecting that fills your pipeline.' },
-  { num:'06', slug:'website-builds',    name:'Website Building',    desc:'High converting, performance first websites built to grow your brand online.' },
-  { num:'07', slug:'fractional-cmo',    name:'Fractional CMO',      desc:'Executive-level marketing leadership, without the executive price tag.', gold: true },
-  { num:'08', slug:'agency-assist',     name:'Agency Assistance',   desc:'White label fulfilment support for agencies that need a trusted partner.', gold: true },
+const SERVICES: { num: string; slug: string; name: string; desc: string; href?: string; gold?: boolean }[] = [
+  { num:'01', slug:'direct-response',    name:'Direct Response',    desc:'Meta, Google and ChatGPT ads, with creative that converts and scales.' },
+  { num:'02', slug:'seo',               name:'D2C SEO',             desc:'Technical SEO, Google Business Profile and intent-driven growth for ambitious brands.' },
+  { num:'03', slug:'lead-generation',   name:'Lead Generation',     desc:'High-quality B2B & B2C prospecting that fills your pipeline.' },
+  { num:'04', slug:'website-builds',    name:'Website Building',    desc:'High converting, performance first websites built to grow your brand online.' },
+  { num:'05', slug:'fractional-cmo',    name:'Fractional CMO',      desc:'Executive-level marketing leadership, without the executive price tag.', gold: true },
+  { num:'06', slug:'agency-assist',     name:'Agency Assistance',   desc:'White label fulfilment support for agencies that need a trusted partner.', gold: true },
 ]
 
 const CLIENTS = [

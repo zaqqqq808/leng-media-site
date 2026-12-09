@@ -12,10 +12,8 @@ export interface SiteLink {
 export const SERVICE_LINKS: SiteLink[] = [
   { label: 'Ecommerce Web Design', navLabel: 'Website Design', href: '/services/website-builds' },
   { label: 'Ecommerce PPC Agency', navLabel: 'Paid Ads', href: '/services/direct-response' },
-  { label: 'ChatGPT Ads Agency', navLabel: 'ChatGPT Ads', href: '/chatgpt-ads-agency' },
-  { label: 'Ecommerce SEO Agency', navLabel: 'SEO', href: '/services/seo' },
+  { label: 'D2C SEO Agency', navLabel: 'D2C SEO', href: '/services/seo' },
   { label: 'Reddit & Forum Marketing', navLabel: 'Forum Marketing', href: '/forum-marketing-agency' },
-  { label: 'AI Chatbot Development', navLabel: 'AI Chatbots & Automation', href: '/services/ai-solutions' },
   { label: 'Lead Generation Agency', navLabel: 'Lead Generation', href: '/services/lead-generation' },
   { label: 'Fractional CMO Services', navLabel: 'Fractional CMO', href: '/services/fractional-cmo' },
   { label: 'White Label Marketing', navLabel: 'White Label for Agencies', href: '/services/agency-assist' },
