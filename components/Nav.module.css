@@ -67,17 +67,6 @@
 }
 .links a:hover { color: var(--white); }
 .links a:hover::after { width: 100%; }
-.course {
-  color: #FFB700 !important;
-  border: 1px solid rgba(255,183,0,0.4);
-  padding: 8px 16px !important;
-}
-.course::after { display: none !important; }
-.course:hover {
-  background: rgba(255,183,0,0.1) !important;
-  border-color: #FFB700 !important;
-  color: #FFB700 !important;
-}
 .enquiry {
   color: var(--neon) !important;
   border: 1px solid rgba(212,255,0,0.5);
@@ -210,9 +199,6 @@
   letter-spacing: 2px;
   padding: 9px 0;
   color: var(--grey-4);
-}
-.mobileCourse {
-  color: #FFB700 !important;
 }
 .mobileEnquiry {
   color: var(--neon) !important;

@@ -48,7 +48,6 @@ export default function Nav() {
           </li>
           <li><Link href="/blog">Blog</Link></li>
           <li><Link href="/free-tools">Resources</Link></li>
-          <li><Link href="/ecommerce-protocol" className={styles.course}>Ecom Launch Protocol</Link></li>
           <li><Link href="/business-enquiry" className={styles.enquiry}>Business Enquiry</Link></li>
           <li className={styles.authControls}>
             <Link href="/login" className={styles.signIn}>Sign In</Link>
@@ -80,7 +79,6 @@ export default function Nav() {
           </li>
           <li><Link href="/blog" onClick={close}>Blog</Link></li>
           <li><Link href="/free-tools" onClick={close}>Resources</Link></li>
-          <li><Link href="/ecommerce-protocol" className={styles.mobileCourse} onClick={close}>Ecom Launch Protocol</Link></li>
           <li><Link href="/business-enquiry" className={styles.mobileEnquiry} onClick={close}>Business Enquiry</Link></li>
         </ul>
       </div>

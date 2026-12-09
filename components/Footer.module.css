@@ -52,6 +52,23 @@
   color: var(--grey-3);
   font-style: normal;
 }
+.bottomLinks { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+/* Ecom Launch Protocol, our course */
+.protocol {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #FFB700;
+  border: 1px solid rgba(255,183,0,0.4);
+  padding: 8px 16px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.protocol:hover {
+  background: rgba(255,183,0,0.1);
+  border-color: #FFB700;
+}
 /* Leng Chronicle, our publishing arm (lengchronicle.org) */
 .chronicle {
   font-family: var(--font-mono), monospace;

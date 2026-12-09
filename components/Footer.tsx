@@ -28,7 +28,10 @@ export default function Footer() {
         <Link href="/" className={styles.logo}>
           Leng. <span className={styles.logoSub}>MEDIA</span>
         </Link>
-        <a href="https://www.lengchronicle.org" target="_blank" rel="noopener" className={styles.chronicle}>Leng Chronicle</a>
+        <div className={styles.bottomLinks}>
+          <Link href="/ecommerce-protocol" className={styles.protocol}>Ecom Launch Protocol</Link>
+          <a href="https://www.lengchronicle.org" target="_blank" rel="noopener" className={styles.chronicle}>Leng Chronicle</a>
+        </div>
         <span className={styles.copy}>© {new Date().getFullYear()} Leng Media. All rights reserved.</span>
       </div>
     </footer>
