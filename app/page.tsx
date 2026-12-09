@@ -19,7 +19,7 @@ const SERVICES: { num: string; slug: string; name: string; desc: string; href?: 
   { num:'01', slug:'direct-response',    name:'Paid Ads',           desc:'Meta, Google and ChatGPT ads, with creative that converts and scales.' },
   { num:'02', slug:'cro',               name:'CRO',                 desc:'Product page, checkout and offer testing that turns the traffic you already pay for into more sales.' },
   { num:'03', slug:'seo',               name:'D2C SEO',             desc:'Technical SEO, Google Business Profile and intent-driven growth for ambitious brands.' },
-  { num:'04', slug:'organic-growth',    name:'Organic Growth',      desc:'Reddit and forum marketing, content clipping and organic content that keep selling after the ads stop.' },
+  { num:'04', slug:'organic-growth',    name:'Organic Growth',      desc:'SEO, Google Business Profile, Reddit and forums, clipping and organic content that keep selling after the ads stop.' },
   { num:'05', slug:'lead-generation',   name:'Lead Generation',     desc:'High-quality B2B & B2C prospecting that fills your pipeline.' },
   { num:'06', slug:'website-builds',    name:'Website Design',      desc:'High converting, performance first websites built to grow your brand online.' },
   { num:'07', slug:'fractional-cmo',    name:'Fractional CMO',      desc:'Senior marketing leadership that owns the whole plan, without a full time salary.', gold: true, kicker:'Leadership', note:'For brands doing $100k+ a month' },
