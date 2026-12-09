@@ -300,6 +300,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className={styles.bodyText}>{p}</p>
               </ScrollReveal>
             ))}
+            {s.definition && (
+              <ScrollReveal className={styles.definition}>
+                <h2 className={styles.definitionHeading}>{s.definition.question}</h2>
+                {s.definition.answer.map(p => <p key={p} className={styles.bodyText}>{p}</p>)}
+              </ScrollReveal>
+            )}
           </div>
           {s.outcomes.length > 0 && !s.outcomesAtEnd && (
             <div className={styles.bodyRight}>

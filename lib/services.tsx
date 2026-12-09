@@ -12,6 +12,8 @@ export interface Service {
   tagline: string
   metaDescription: string
   description: React.ReactNode[]
+  /** A plain answer to the main question buyers search, shown under the overview. */
+  definition?: { question: string; answer: string[] }
   outcomes: string[]
   /** Render the deliverables list as its own section near the foot of the page. */
   outcomesAtEnd?: boolean
@@ -583,6 +585,13 @@ export const SERVICES: Record<string, Service> = {
     description: [
       'For businesses doing over $100K a month, a one to six month intense marketing overhaul. We take control, revamp, set protocols, then set the direction of every channel, and if need be, sit in with your leadership.',
     ],
+    definition: {
+      question: 'What is a fractional CMO?',
+      answer: [
+        'A fractional CMO is a senior marketing leader you bring in part time, for a set period, instead of hiring a full time Chief Marketing Officer. They own the marketing strategy, the budget and the direction of every channel, so you get senior judgement without a six figure salary, equity or a long notice period.',
+        'At Leng Media that means one to six months of hands on work: we audit the business, fix what is leaking, set the plan for every channel and stay until your team can run it.',
+      ],
+    },
     outcomes: [
       'Marketing strategy, annual planning and full budget allocation',
       'Campaign ideation and creative direction across every channel',

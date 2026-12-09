@@ -69,6 +69,12 @@
   font-size: 15px; color: var(--ink-2);
   line-height: 1.8; margin-bottom: 24px;
 }
+.definition { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); max-width: 760px; }
+.definitionHeading {
+  font-family: var(--font-serif), serif; font-weight: 400;
+  font-size: clamp(28px, 3vw, 40px); line-height: 1.1; color: var(--ink);
+  margin-bottom: 20px;
+}
 .outcomes { list-style: none; display: flex; flex-direction: column; gap: 0; }
 .outcome {
   display: flex; align-items: flex-start; gap: 14px;
