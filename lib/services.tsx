@@ -149,6 +149,10 @@ export interface Service {
     label?: string
     /** 'grid' condenses the shots into squares instead of a long scroll. */
     layout?: 'grid'
+    /** Render inside the showcase section instead of as its own section. */
+    inShowcase?: boolean
+    /** Small label shown above the heading when inShowcase. */
+    showcaseLabel?: string
     heading: string
     intro: string
     items: { label: string; caption: string; src: string; alt: string; width: number; height: number }[]
@@ -575,9 +579,9 @@ export const SERVICES: Record<string, Service> = {
     name: 'Fractional CMO Services',
     metaTitle: 'Fractional CMO Services for Ecommerce & DTC Brands',
     tagline: 'For ecommerce and DTC brands doing over $100,000 a month. Senior marketing leadership in the USA and UK, without the full time salary.',
-    metaDescription: 'Fractional CMO services for ecommerce and DTC brands over $100,000 a month, in the USA and UK. $10,000 to $20,000 a month, one to three months.',
+    metaDescription: 'Fractional CMO services for ecommerce and DTC brands over $100,000 a month, in the USA and UK. $10,000 to $20,000 a month, for one to six months.',
     description: [
-      'We work with brands doing over $100,000 a month. At $10,000 to $20,000 a month for a one to three month engagement, that is the line where the maths works for both of us. Above it, most brands find us at the same point: revenue is growing, marketing half works, and nobody senior owns it. The founder is still signing off creative, the junior team has no north star, and a full time CMO at $200,000 a year feels premature. That is the gap we fill. We have decades on both the brand and the agency side, online and offline, and we will either set the direction and sit in your leadership meetings or take full control of execution across every channel.',
+      'For businesses doing over $100K a month, a one to six month intense marketing overhaul. We take control, revamp, set protocols, then set the direction of every channel, and if need be, sit in with your leadership.',
     ],
     outcomes: [
       'Marketing strategy, annual planning and full budget allocation',
@@ -752,10 +756,11 @@ export const SERVICES: Record<string, Service> = {
       ctaHref: calendlyUrl('fractionalCmo'),
     },
     caseStudy: {
-      label: '// Next step',
       layout: 'grid',
-      heading: 'Then we spot the revenue opportunities.',
-      intro: 'The audit almost always turns up growth that is not on anyone\u2019s channel plan. Here is a recent one. A UK ecommerce client was running its affiliate programme on an off the shelf app: a monthly fee plus up to 2% of every referral sale, on a page that looked nothing like their brand. So we built them their own.',
+      inShowcase: true,
+      showcaseLabel: '// Revenue opportunities',
+      heading: 'An affiliate programme with no monthly fee and no cut of sales.',
+      intro: 'A UK ecommerce client was running its affiliate programme on an off the shelf app: a monthly fee plus up to 2% of every referral sale, on a page that looked nothing like their brand. So we built them their own.',
       items: [
         {
           label: '// 01 · The old way',
@@ -797,10 +802,16 @@ export const SERVICES: Record<string, Service> = {
     },
     showcaseIntro: {
       label: '// Built along the way',
-      heading: 'We build the tools that make the plan cheaper to run.',
-      intro: 'A strategy deck only gets you so far. Where AI can take work off the team or keep the pipeline moving, we build it as part of the engagement. Two examples of what that looks like.',
+      heading: 'We build tools that save money and increase revenue.',
+      intro: 'A strategy deck only gets you so far. The audit almost always turns up growth that is not on anyone’s channel plan, and work that AI can take off the team. Where it pays, we build it as part of the engagement. Four examples of what that looks like.',
     },
     showcase: {
+      imageRevamp: {
+        before: '/ai-before.png',
+        after: '/ai-after.jpg',
+        heading: 'AI product image revamping',
+        copy: 'We take your existing product photography and turn it into campaign ready imagery with AI: new scenes, new angles, new seasons, without booking a shoot. More creative to test every month, for a fraction of the cost of a reshoot. Drag the slider to see the difference.',
+      },
       chatbot: {
         image: '/ai-chatbot-leads.webp',
         heading: 'An AI chatbot that qualifies and books',

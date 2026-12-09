@@ -376,7 +376,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       )}
 
       {/* CASE STUDY — screenshot-led example of the service in action */}
-      {s.caseStudy && s.caseStudy.layout === 'grid' && (
+      {s.caseStudy && s.caseStudy.layout === 'grid' && !s.caseStudy.inShowcase && (
         <section className={styles.caseSection}>
           <ScrollReveal className={styles.auditHead}>
             <span className="section-label">{s.caseStudy.label ?? '// Case study'}</span>
@@ -457,6 +457,33 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </div>
               </div>
             </ScrollReveal>
+          )}
+          {s.caseStudy?.inShowcase && (
+            <div className={styles.showcaseCase}>
+              <ScrollReveal>
+                <span className={styles.showcaseLabel}>{s.caseStudy.showcaseLabel ?? '// Case study'}</span>
+                <h2 className={styles.showcaseHeading}>{s.caseStudy.heading}</h2>
+                <p className={styles.showcaseCopy}>{s.caseStudy.intro}</p>
+              </ScrollReveal>
+              <ScrollReveal delay={1}>
+                <ul className={styles.caseGrid}>
+                  {s.caseStudy.items.map(item => (
+                    <li key={item.src} className={styles.caseCard}>
+                      <span className={styles.caseShot}>
+                        <Image src={item.src} alt={item.alt} fill sizes="(max-width: 760px) 50vw, (max-width: 1200px) 33vw, 20vw" className={styles.caseImg} />
+                      </span>
+                      <span className={styles.caseText}>
+                        <span className={styles.caseLabel}>{item.label}</span>
+                        <span className={styles.caseCaption}>{item.caption}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </ScrollReveal>
+              <ScrollReveal>
+                <p className={styles.caseResult}>{s.caseStudy.result}</p>
+              </ScrollReveal>
+            </div>
           )}
           {s.showcase.chatbot && (
             <ScrollReveal delay={1}>
