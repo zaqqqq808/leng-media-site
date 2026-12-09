@@ -11,7 +11,7 @@ export interface SiteLink {
 
 export const SERVICE_LINKS: SiteLink[] = [
   { label: 'Ecommerce PPC Agency', navLabel: 'Paid Ads', href: '/services/direct-response' },
-  { label: 'D2C SEO Agency', navLabel: 'D2C SEO', href: '/services/seo' },
+  { label: 'Ecommerce SEO Agency', navLabel: 'D2C SEO', href: '/services/seo' },
   { label: 'Organic Growth Agency', navLabel: 'Organic Growth', href: '/services/organic-growth' },
   { label: 'Reddit Marketing Agency', navLabel: 'Reddit Marketing', href: '/forum-marketing-agency' },
   { label: 'Lead Generation Agency', navLabel: 'Lead Generation', href: '/services/lead-generation' },

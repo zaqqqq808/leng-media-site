@@ -465,6 +465,7 @@
     width: 100%;
     max-width: calc(50% - 12px);
   }
+  .performanceGridPair > *:last-child { grid-column: auto; max-width: none; }
 }
 .caseStudyResult {
   font-family: var(--font-inter), sans-serif;

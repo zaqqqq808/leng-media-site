@@ -16,7 +16,7 @@ import GrowthStack from '@/components/GrowthStack'
 import { LeakFunnel, MarginSplit, ProfitCentres, SwotGrid, AuditTiles } from '@/components/AuditVisuals'
 import styles from './page.module.css'
 import { SERVICE_SLUGS, SERVICES } from '@/lib/services'
-import { FunnelDiagram, TrafficChart } from './charts'
+import { FunnelDiagram } from './charts'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { calendlyUrl, CALENDLY_WEBSITE } from '@/lib/calendly'
@@ -273,7 +273,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ScrollReveal delay={2}>
             <div className={styles.performanceImageWrap}>
               <span className={styles.performanceImageLabel}>// Google Search Console · 6 months</span>
-              <p className={styles.performanceImageCaption}>We were already running Ayla Property&apos;s SEO on their old WordPress site. When we rebuilt it as a custom Next.js build in May, clicks and impressions jumped anyway — the platform itself was the bottleneck, not the strategy.</p>
+              <p className={styles.performanceImageCaption}>We were already running Ayla Property&apos;s SEO on their old WordPress site. When we rebuilt it as a custom Next.js build in May, clicks and impressions jumped anyway. The platform itself was the bottleneck, not the strategy.</p>
               <Image src="/gsc-wordpress-switch.png" alt="Google Search Console clicks and impressions climbing after switching from WordPress to a custom build" width={2222} height={944} sizes="(max-width: 768px) 100vw, 720px" className={styles.performanceImage} />
             </div>
           </ScrollReveal>
@@ -566,7 +566,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className={styles.seoPillarsWrap}>
             <ScrollReveal style={{ marginBottom: 48 }}>
               <span className="section-label">// Our Process</span>
-              <h2 className={styles.seoHeading}>The four pillars of D2C SEO.</h2>
+              <h2 className={styles.seoHeading}>The four pillars of ecommerce SEO.</h2>
             </ScrollReveal>
             <div className={styles.seoPillarsGrid}>
               {s.seoPillars.pillars.map((pillar, i) => (
@@ -589,31 +589,24 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </div>
-          {s.seoPillars.proofImages && s.seoPillars.proofImages.length > 0 ? (
-            <div className={`${styles.seoChart} theme-dark`}>
+          {s.seoPillars.proofImages && s.seoPillars.proofImages.length > 0 && (
+            <div className={`${styles.performanceSection} theme-dark`}>
               <ScrollReveal>
-                <span className="section-label">// Real Results</span>
+                <span className="section-label">// Real results</span>
                 <h2 className={styles.seoHeading}>What the traffic looks like.</h2>
-                <p className={styles.seoCopy}>Real clients. Names omitted, results are not.</p>
+                <p className={styles.performanceCopy}>Screenshots straight from a client&apos;s Google Search Console.</p>
               </ScrollReveal>
-              <ScrollReveal delay={1}>
-                <div className={styles.seoProofImages}>
-                  {s.seoPillars.proofImages.map(img => (
-                    <img key={img.src} src={img.src} alt={img.alt} className={styles.seoProofImg} />
-                  ))}
-                </div>
-              </ScrollReveal>
-            </div>
-          ) : (
-            <div className={`${styles.seoChart} theme-dark`}>
-              <ScrollReveal>
-                <span className="section-label">// Real Results</span>
-                <h2 className={styles.seoHeading}>What the traffic looks like.</h2>
-                <p className={styles.seoCopy}>A real client. The name is omitted. The results are not.</p>
-              </ScrollReveal>
-              <ScrollReveal delay={1}>
-                <TrafficChart />
-              </ScrollReveal>
+              <div className={`${styles.performanceGrid} ${styles.performanceGridPair}`}>
+                {s.seoPillars.proofImages.map((img, i) => (
+                  <ScrollReveal key={img.src} delay={(i + 1) as 1|2}>
+                    <div className={styles.performanceImageWrap}>
+                      <span className={styles.performanceImageLabel}>{img.label}</span>
+                      <p className={styles.performanceImageCaption}>{img.caption}</p>
+                      <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 768px) 100vw, 720px" className={styles.performanceImage} />
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
             </div>
           )}
         </section>

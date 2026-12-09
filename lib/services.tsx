@@ -86,7 +86,7 @@ export interface Service {
       body: string
       items?: string[]
     }[]
-    proofImages?: { src: string; alt: string }[]
+    proofImages?: { src: string; alt: string; label: string; caption: string; width: number; height: number }[]
   }
   /** Opening audit: the four charts we build before touching a channel. */
   audit?: {
@@ -229,10 +229,10 @@ export const SERVICES: Record<string, Service> = {
   'seo': {
     num: '02',
     call: 'seoAeo',
-    name: 'D2C SEO Agency',
-    metaTitle: 'D2C SEO Agency | Shopify SEO Services',
-    tagline: 'The D2C SEO agency for Shopify and direct to consumer brands in the USA and UK. Based in London. We rank you for transactional keywords, grow organic revenue, and get your brand cited by AI.',
-    metaDescription: 'Leng Media is a D2C SEO agency in London, serving Shopify and DTC brands in the USA and UK with technical SEO and link building.',
+    name: 'Ecommerce & Shopify SEO Agency',
+    metaTitle: 'Ecommerce & Shopify SEO Agency for D2C Brands',
+    tagline: 'The ecommerce SEO agency for Shopify and D2C brands in the USA and UK. Based in London. We rank you for the searches where people are ready to buy, grow organic revenue, and get your brand cited by AI.',
+    metaDescription: 'Leng Media is an ecommerce and Shopify SEO agency in London for D2C brands in the USA and UK: technical SEO, collection pages, link building and AI search.',
     description: [
       'Ecommerce SEO is not the same as regular SEO. For a Shopify store or DTC brand, the pages that drive revenue are your collection pages and product pages. Informational blog content sits at the top of the funnel, and in 2026 AI has already taken that territory. We focus entirely on transactional keywords where people are ready to buy. That is where rankings convert directly into revenue.',
       'We cover the full stack: technical SEO, collection and product page optimisation, and link building that actually moves domain authority. We research and identify relevant contacts in your industry, create genuinely linkable assets worth pointing to, and build authority through editorial outreach and digital PR. The result is a site that earns trust over time and compounds in organic traffic.',
@@ -280,6 +280,22 @@ export const SERVICES: Record<string, Service> = {
       { label: 'How to start dropshipping (an honest guide)', href: '/blog/how-to-start-dropshipping' },
     ],
     seoPillars: {
+      proofImages: [
+        {
+          src: '/gsc-search-performance.png',
+          alt: 'Google Search Console: clicks and impressions climbing over 3 months',
+          label: '// Google Search Console · 3 months',
+          caption: 'Ayla Property, three months after their new site went live: 6.28K clicks and 448K impressions, still climbing week over week.',
+          width: 1818, height: 865,
+        },
+        {
+          src: '/gsc-wordpress-switch.png',
+          alt: 'Google Search Console clicks and impressions climbing after switching from WordPress to a custom build',
+          label: '// Google Search Console · 6 months',
+          caption: 'We were already running Ayla Property’s SEO on WordPress. When we moved them to a custom Next.js build in May, clicks and impressions jumped again: the platform was the bottleneck, not the strategy.',
+          width: 2222, height: 944,
+        },
+      ],
       pillars: [
         {
           num: '01',

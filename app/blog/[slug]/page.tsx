@@ -34,12 +34,12 @@ const SERVICES_BY_CATEGORY: Record<string, { label: string; href: string }[]> = 
   ],
   SEO: [
     { label: 'Reddit Marketing Agency', href: '/forum-marketing-agency' },
-    { label: 'D2C SEO Agency', href: '/services/seo' },
+    { label: 'Ecommerce SEO Agency', href: '/services/seo' },
     { label: 'Ecommerce Web Design', href: '/services/website-builds' },
   ],
   Ecommerce: [
     { label: 'Ecommerce Web Design', href: '/services/website-builds' },
-    { label: 'D2C SEO Agency', href: '/services/seo' },
+    { label: 'Ecommerce SEO Agency', href: '/services/seo' },
     { label: 'Ecommerce PPC Agency', href: '/services/direct-response' },
   ],
 }
