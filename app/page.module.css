@@ -109,52 +109,84 @@
   pointer-events: none;
   z-index: 4;
 }
-/* ── SERVICES ── */
+/* ── SERVICES: editorial index rows + two solid colour panels ── */
 .services { padding: 110px 52px; background: var(--bg); border-top: 1px solid var(--line); }
-.servicesHeader { text-align: center; margin-bottom: 64px; }
+.servicesHeader {
+  display: grid; grid-template-columns: 1fr minmax(0, 420px);
+  gap: 48px; align-items: end; margin-bottom: 56px;
+}
+.servicesTitle {
+  font-family: var(--font-serif), serif; font-weight: 400;
+  font-size: clamp(48px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.02em;
+  color: var(--ink); margin-top: 14px;
+}
 .servicesSub {
-  font-family: var(--font-inter), sans-serif; font-size: 16px; line-height: 1.65;
-  color: var(--ink-2); max-width: 560px; margin: 18px auto 0;
+  font-family: var(--font-inter), sans-serif; font-size: 15px; line-height: 1.65;
+  color: var(--ink-2); margin: 0;
 }
-/* Seamless hairline grid — cells share 1px seams like the stats/clients sections */
-.servicesGrid {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  gap: 1px; background: var(--line-soft);
-  border: 1px solid var(--line);
+.svcList { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.svcRow {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 72px minmax(0, 1.15fr) minmax(0, 1fr) 48px;
+  gap: 24px; align-items: center;
+  padding: 30px 8px; border-bottom: 1px solid var(--line);
+  color: var(--ink); text-decoration: none;
 }
-.servicesGoldRow {
-  display: grid; grid-template-columns: repeat(2,1fr);
-  gap: 1px; background: var(--line-soft);
-  border: 1px solid var(--line); border-top: none;
+.svcRow::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--neon); transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
 }
-.serviceCard {
-  background: var(--surface);
-  padding: 32px 32px 64px; position: relative;
-  overflow: hidden; cursor: pointer;
-  transition: background 0.3s ease;
-  text-decoration: none; display: block; text-align: left;
-  height: 100%;
+.svcNum { font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 2px; color: var(--neon); transition: color .25s; }
+.svcName {
+  font-family: var(--font-serif), serif; font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.01em;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
-.serviceCard::after {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-  background: var(--neon); transform: scaleX(0); transform-origin: left;
-  transition: transform 0.45s ease;
+.svcDesc { font-family: var(--font-inter), sans-serif; font-size: 14px; line-height: 1.6; color: var(--ink-3); transition: color .25s; }
+.svcArrow {
+  justify-self: end; font-size: 22px; color: var(--ink-3);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), color .25s;
 }
-.serviceCard:hover { background: #2e2e2e; }
-.serviceCard:hover::after { transform: scaleX(1); }
-.scGold { background: #2b2716; }
-.scGold:hover { background: #332d18; }
-.scGold::after { background: #FFB700; }
-.scNum { font-family: var(--font-mono),monospace; font-size: 9px; color: var(--neon); letter-spacing: 3px; display: block; }
-.scNum::after { content: ''; display: block; width: 26px; height: 1px; background: rgba(255,255,255,0.16); margin: 14px 0 16px; transition: width 0.35s ease, background 0.35s ease; }
-.serviceCard:hover .scNum::after { width: 44px; background: rgba(212,255,0,0.4); }
-.scGold:hover .scNum::after { background: rgba(255,183,0,0.4); }
-.scGold .scNum { color: #FFB700; }
-.scName { font-family: var(--font-inter),sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink); display: block; margin-bottom: 8px; line-height: 1.25; }
-.scDesc { font-family: var(--font-inter),sans-serif; font-size: 12.5px; color: var(--ink-3); line-height: 1.6; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.scArrow { position: absolute; bottom: 22px; right: 24px; font-family: var(--font-mono),monospace; font-size: 14px; color: rgba(255,255,255,0.22); transition: color .3s,transform .3s; }
-.serviceCard:hover .scArrow { color: var(--neon); transform: translate(3px,-3px); }
-.scGold:hover .scArrow { color: #FFB700; }
+.svcRow:hover::before, .svcRow:focus-visible::before { transform: scaleY(1); }
+.svcRow:hover, .svcRow:focus-visible { color: #111; outline: none; }
+.svcRow:hover .svcNum, .svcRow:hover .svcDesc, .svcRow:hover .svcArrow,
+.svcRow:focus-visible .svcNum, .svcRow:focus-visible .svcDesc, .svcRow:focus-visible .svcArrow { color: #111; }
+.svcRow:hover .svcName { transform: translateX(10px); }
+.svcRow:hover .svcArrow { transform: translateX(-6px); }
+
+.svcPanels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.svcPanel {
+  display: flex; flex-direction: column; min-height: 360px; height: 100%;
+  padding: 32px 36px; border-radius: 4px; text-decoration: none; color: #111;
+}
+.svcPanelCmo { background: #FFB700; }
+.svcPanelAgency { background: #5CE1E6; }
+.svcPanelTop {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(17,17,17,0.35);
+}
+.svcPanelName {
+  font-family: var(--font-serif), serif; font-weight: 400;
+  font-size: clamp(40px, 4.6vw, 68px); line-height: 0.95; letter-spacing: -0.02em;
+  margin-top: auto; padding-top: 48px;
+}
+.svcPanelDesc { font-family: var(--font-inter), sans-serif; font-size: 15px; line-height: 1.55; margin-top: 16px; max-width: 420px; }
+.svcPanelFoot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px;
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.svcPanelArrow {
+  flex: none; width: 48px; height: 48px; border-radius: 50%; background: #111; color: #fff;
+  display: grid; place-items: center; font-size: 18px; font-family: var(--font-inter), sans-serif; letter-spacing: 0;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.svcPanel:hover .svcPanelArrow, .svcPanel:focus-visible .svcPanelArrow { transform: translateX(6px) rotate(-45deg); }
+.svcPanel:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .svcRow::before, .svcName, .svcArrow, .svcPanelArrow { transition: none; }
+}
 /* ── STATS ── */
 .stats { display: grid; grid-template-columns: repeat(4,1fr); background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .stat { padding: 46px 26px; text-align: center; border-right: 1px solid var(--line-soft); }
@@ -208,8 +240,6 @@
 .ctaSub { font-family: var(--font-mono),monospace; font-size: 10px; letter-spacing: 3px; color: var(--grey-5); text-transform: uppercase; margin: 16px 0 52px; }
 /* ── RESPONSIVE ── */
 @media (max-width: 1100px) {
-  .servicesGrid { grid-template-columns: repeat(2,1fr); }
-  .servicesGoldRow { grid-template-columns: repeat(2,1fr); }
 }
 @media (max-width: 900px) {
   .hero { padding: 96px 24px 64px; flex-direction: column; min-height: 100svh; align-items: flex-start; }
@@ -241,13 +271,6 @@
   }
   .services { padding: 44px 16px; }
   .servicesHeader { margin-bottom: 32px; }
-  .servicesGrid { grid-template-columns: 1fr; }
-  .servicesGoldRow { grid-template-columns: 1fr; }
-  .serviceCard { padding: 18px 18px 20px; }
-  .scNum::after { margin: 8px 0 10px; }
-  .scName { font-size: 14px; }
-  .scDesc { font-size: 12px; display: block; -webkit-line-clamp: 2; margin-top: 4px; }
-  .scArrow { display: none; }
   .stats { grid-template-columns: repeat(2,1fr); }
   .stat { padding: 30px 16px; }
   .clients { padding: 64px 24px; }
@@ -262,4 +285,24 @@
   .clientLogo[data-domain="fox.com"] { order: -1; }
   .resources { padding: 64px 24px; }
   .cta { padding: 80px 24px; }
+}
+
+/* Services: tablet and phone */
+@media (max-width: 900px) {
+  .servicesHeader { grid-template-columns: 1fr; gap: 20px; }
+  .svcRow { grid-template-columns: 48px minmax(0, 1fr) 32px; row-gap: 8px; }
+  .svcDesc { grid-column: 2 / 3; grid-row: 2; }
+  .svcArrow { grid-column: 3; grid-row: 1; }
+  .svcPanels { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .services { padding: 56px 16px; }
+  .servicesHeader { margin-bottom: 32px; }
+  .svcRow { grid-template-columns: 36px minmax(0, 1fr) 24px; gap: 12px; padding: 22px 4px; }
+  .svcNum { font-size: 10px; }
+  .svcName { font-size: 30px; }
+  .svcDesc { font-size: 13px; }
+  .svcPanel { min-height: 300px; padding: 24px 22px; }
+  .svcPanelName { font-size: 44px; padding-top: 36px; }
+  .svcPanelArrow { width: 42px; height: 42px; }
 }

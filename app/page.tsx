@@ -15,13 +15,13 @@ export const metadata = pageMetadata({
   path: '/',
 })
 
-const SERVICES: { num: string; slug: string; name: string; desc: string; href?: string; gold?: boolean }[] = [
+const SERVICES: { num: string; slug: string; name: string; desc: string; href?: string; gold?: boolean; kicker?: string; note?: string }[] = [
   { num:'01', slug:'direct-response',    name:'Direct Response',    desc:'Meta, Google and ChatGPT ads, with creative that converts and scales.' },
   { num:'02', slug:'seo',               name:'D2C SEO',             desc:'Technical SEO, Google Business Profile and intent-driven growth for ambitious brands.' },
   { num:'03', slug:'lead-generation',   name:'Lead Generation',     desc:'High-quality B2B & B2C prospecting that fills your pipeline.' },
   { num:'04', slug:'website-builds',    name:'Website Building',    desc:'High converting, performance first websites built to grow your brand online.' },
-  { num:'05', slug:'fractional-cmo',    name:'Fractional CMO',      desc:'Executive-level marketing leadership, without the executive price tag.', gold: true },
-  { num:'06', slug:'agency-assist',     name:'Agency Assistance',   desc:'White label fulfilment support for agencies that need a trusted partner.', gold: true },
+  { num:'05', slug:'fractional-cmo',    name:'Fractional CMO',      desc:'Senior marketing leadership that owns the whole plan, without a full time salary.', gold: true, kicker:'Leadership', note:'For brands doing $100k+ a month' },
+  { num:'06', slug:'agency-assist',     name:'Agency Assistance',   desc:'We deliver the work for your clients, under your brand and under NDA.', gold: true, kicker:'White label', note:'Your clients never see our name' },
 ]
 
 const CLIENTS = [
@@ -92,30 +92,40 @@ export default function Home() {
       {/* ── SERVICES ── */}
       <section className={styles.services} id="services">
         <ScrollReveal className={styles.servicesHeader}>
-          <span className="section-label">// 02 — What we do</span>
-          <h2 className="section-title">Our services.</h2>
+          <div>
+            <span className="section-label">// 02 · What we do</span>
+            <h2 className={styles.servicesTitle}>Our services.</h2>
+          </div>
           <p className={styles.servicesSub}>Why are brands leaving bigger agencies for us? You deal directly with the people doing the work, not an account manager.</p>
         </ScrollReveal>
-        <div className={styles.servicesGrid}>
-          {SERVICES.filter(s => !s.gold).map((s, i) => (
-            <ScrollReveal key={s.slug} delay={((i % 3) + 1) as 1|2|3}>
-              <Link href={s.href ?? `/services/${s.slug}`} data-num={s.num} className={styles.serviceCard}>
-                <span className={styles.scNum}>{s.num}</span>
-                <span className={styles.scName}>{s.name}</span>
-                <p className={styles.scDesc}>{s.desc}</p>
-                <span className={styles.scArrow}>↗</span>
-              </Link>
-            </ScrollReveal>
-          ))}
-        </div>
-        <div className={styles.servicesGoldRow}>
+        <ScrollReveal>
+          <ol className={styles.svcList}>
+            {SERVICES.filter(s => !s.gold).map(s => (
+              <li key={s.slug}>
+                <Link href={s.href ?? `/services/${s.slug}`} className={styles.svcRow}>
+                  <span className={styles.svcNum}>{s.num}</span>
+                  <span className={styles.svcName}>{s.name}</span>
+                  <span className={styles.svcDesc}>{s.desc}</span>
+                  <span className={styles.svcArrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </ScrollReveal>
+        <div className={styles.svcPanels}>
           {SERVICES.filter(s => s.gold).map((s, i) => (
-            <ScrollReveal key={s.slug} delay={(i + 1) as 1|2|3}>
-              <Link href={s.href ?? `/services/${s.slug}`} data-num={s.num} className={`${styles.serviceCard} ${styles.scGold}`}>
-                <span className={styles.scNum}>{s.num}</span>
-                <span className={styles.scName}>{s.name}</span>
-                <p className={styles.scDesc}>{s.desc}</p>
-                <span className={styles.scArrow}>↗</span>
+            <ScrollReveal key={s.slug} delay={(i + 1) as 1|2}>
+              <Link href={s.href ?? `/services/${s.slug}`} className={`${styles.svcPanel} ${s.slug === 'fractional-cmo' ? styles.svcPanelCmo : styles.svcPanelAgency}`}>
+                <span className={styles.svcPanelTop}>
+                  <span>{s.num}</span>
+                  <span>{s.kicker}</span>
+                </span>
+                <span className={styles.svcPanelName}>{s.name}</span>
+                <span className={styles.svcPanelDesc}>{s.desc}</span>
+                <span className={styles.svcPanelFoot}>
+                  <span>{s.note}</span>
+                  <span className={styles.svcPanelArrow} aria-hidden="true">→</span>
+                </span>
               </Link>
             </ScrollReveal>
           ))}
