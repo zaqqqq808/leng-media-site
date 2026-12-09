@@ -17,12 +17,12 @@ export function GET() {
 
   const body = `# Leng Media
 
-> London performance marketing agency for ecommerce and DTC brands in the UK and USA: paid media including ChatGPT ads, D2C SEO, fractional CMO, custom Next.js websites and performance-based lead generation.
+> London performance marketing agency for ecommerce and DTC brands in the UK and USA: paid media including ChatGPT ads, D2C SEO, organic growth (Reddit, clipping and organic content), fractional CMO, custom Next.js websites and performance-based lead generation.
 
 ## Services
 
 ${services}
-- [Reddit & Forum Marketing Agency](${SITE_URL}/forum-marketing-agency): Forum advertising, organic and paid: Reddit, Quora, Mumsnet and Hacker News marketing, plus our ranking of the English-language forums by size, audience income and buying intent.
+- [Reddit Marketing Agency](${SITE_URL}/forum-marketing-agency): Reddit and forum marketing, organic and paid, part of our Organic Growth service: Reddit, Quora, Mumsnet and Hacker News marketing, plus our ranking of the English-language forums by size, audience income and buying intent.
 
 ## Courses
 

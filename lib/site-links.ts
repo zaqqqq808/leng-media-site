@@ -10,13 +10,14 @@ export interface SiteLink {
 }
 
 export const SERVICE_LINKS: SiteLink[] = [
-  { label: 'Ecommerce Web Design', navLabel: 'Website Design', href: '/services/website-builds' },
   { label: 'Ecommerce PPC Agency', navLabel: 'Paid Ads', href: '/services/direct-response' },
   { label: 'D2C SEO Agency', navLabel: 'D2C SEO', href: '/services/seo' },
-  { label: 'Reddit & Forum Marketing', navLabel: 'Forum Marketing', href: '/forum-marketing-agency' },
+  { label: 'Organic Growth Agency', navLabel: 'Organic Growth', href: '/services/organic-growth' },
+  { label: 'Reddit Marketing Agency', navLabel: 'Reddit Marketing', href: '/forum-marketing-agency' },
   { label: 'Lead Generation Agency', navLabel: 'Lead Generation', href: '/services/lead-generation' },
+  { label: 'Ecommerce Web Design', navLabel: 'Website Design', href: '/services/website-builds' },
   { label: 'Fractional CMO Services', navLabel: 'Fractional CMO', href: '/services/fractional-cmo' },
-  { label: 'White Label Marketing', navLabel: 'White Label for Agencies', href: '/services/agency-assist' },
+  { label: 'White Label Marketing', navLabel: 'White Label', href: '/services/agency-assist' },
 ]
 
 export const RESOURCE_LINKS: SiteLink[] = [

@@ -33,7 +33,7 @@ const SERVICES_BY_CATEGORY: Record<string, { label: string; href: string }[]> = 
     { label: 'Lead Generation Agency', href: '/services/lead-generation' },
   ],
   SEO: [
-    { label: 'Reddit & Forum Marketing', href: '/forum-marketing-agency' },
+    { label: 'Reddit Marketing Agency', href: '/forum-marketing-agency' },
     { label: 'D2C SEO Agency', href: '/services/seo' },
     { label: 'Ecommerce Web Design', href: '/services/website-builds' },
   ],

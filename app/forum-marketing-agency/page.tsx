@@ -13,10 +13,10 @@ const CALENDLY = `${CALENDLY_INTRO}?utm_campaign=Forum+Marketing+Agency`
 const LINK = { color: 'var(--neon)', textDecoration: 'underline' }
 
 export const metadata = pageMetadata({
-  title: 'Reddit & Forum Marketing Agency | Forum Advertising – Leng Media',
+  title: 'Reddit Marketing Agency | Reddit & Forum Marketing – Leng Media',
   description: 'AI trusts real conversations. We ranked the internet’s forums to find where the most valuable discourse happens, then put your brand into it. Forum advertising, organic and paid.',
   path: PATH,
-  socialTitle: 'Reddit & Forum Marketing Agency – Leng Media',
+  socialTitle: 'Reddit Marketing Agency – Leng Media',
 })
 
 // How the shortlist was made: each step and how many forums survived it.
@@ -77,11 +77,11 @@ const FAQ = [
 export default function ForumMarketingAgencyPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Forum Marketing Agency', path: PATH }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Organic Growth', path: '/services/organic-growth' }, { name: 'Reddit Marketing Agency', path: PATH }])} />
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'Reddit & Forum Marketing',
+        name: 'Reddit Marketing Agency',
         description: 'Forum advertising, organic and paid, across Reddit, Mumsnet, Hacker News, Quora and PistonHeads: starting conversations, answering questions and building presence that drives traffic and AI citations.',
         url: `${SITE_URL}${PATH}`,
         provider: { '@type': 'Organization', name: 'Leng Media', url: SITE_URL },
@@ -106,9 +106,9 @@ export default function ForumMarketingAgencyPage() {
         <div className={styles.heroGrid} />
         <div className={styles.heroScanlines} />
         <div className={styles.heroContent}>
-          <span className={styles.heroTag}>Leng Media · Reddit & Forum Marketing Agency</span>
+          <span className={styles.heroTag}>Leng Media · Reddit & Forum Marketing</span>
           <h1 className={styles.heroTitle}>
-            The <em>Forum</em><br />
+            The <em>Reddit</em><br />
             Marketing Agency.
           </h1>
           <p className={styles.heroSub}>
