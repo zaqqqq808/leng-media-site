@@ -73,7 +73,7 @@ export default function Home() {
       {/* ── CLIENTS ── */}
       <section className={styles.clients}>
         <ScrollReveal style={{marginBottom:36}}>
-          <span className="section-label">// 01 — Trusted by</span>
+          <span className="section-label">// 01 · Trusted by</span>
         </ScrollReveal>
         <ScrollReveal delay={2}>
           <div className={styles.clientGrid}>
@@ -162,7 +162,7 @@ export default function Home() {
       {/* ── RESOURCES ── */}
       <section className={styles.resources} id="resources">
         <ScrollReveal className={styles.resourcesLeft}>
-          <span className="section-label">// 03 — Resources</span>
+          <span className="section-label">// 04 · Resources</span>
           <h2 className="section-title">Free growth<br />tools.</h2>
           <p className={styles.resourcesSub}>Strategies &amp; templates used by our top-performing clients. No gatekeeping — this is just us showing how we think.</p>
           <Link href="/free-tools" className="btn-primary" style={{marginTop:36,display:'inline-block'}}>Access All Tools</Link>
@@ -180,7 +180,7 @@ export default function Home() {
       {/* ── CTA ── */}
       <section className={`${styles.cta} theme-dark`} id="contact">
         <ScrollReveal>
-          <span className="section-label">// 04 — Get in touch</span>
+          <span className="section-label">// 05 · Get in touch</span>
           <h2 className="section-title">Want to <em>chat?</em></h2>
           <p className={styles.ctaSub}>We only take on a few new clients each month. Book a call before this month&apos;s spots go.</p>
           <CalendlyPopupLink href={`${CALENDLY_INTRO}?utm_campaign=Homepage+Footer`} className="btn-primary" style={{fontSize:12,padding:'18px 52px'}}>Book a Call</CalendlyPopupLink>

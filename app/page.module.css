@@ -157,8 +157,8 @@
 
 .svcPanels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
 .svcPanel {
-  display: flex; flex-direction: column; min-height: 360px; height: 100%;
-  padding: 32px 36px; border-radius: 4px; text-decoration: none; color: #111;
+  display: flex; flex-direction: column; min-height: 250px; height: 100%;
+  padding: 26px 30px; border-radius: 4px; text-decoration: none; color: #111;
 }
 .svcPanelCmo { background: #FFB700; }
 .svcPanelAgency { background: #5CE1E6; }
@@ -169,16 +169,16 @@
 }
 .svcPanelName {
   font-family: var(--font-serif), serif; font-weight: 400;
-  font-size: clamp(40px, 4.6vw, 68px); line-height: 0.95; letter-spacing: -0.02em;
-  margin-top: auto; padding-top: 48px;
+  font-size: clamp(32px, 3.4vw, 48px); line-height: 0.95; letter-spacing: -0.02em;
+  margin-top: auto; padding-top: 28px;
 }
-.svcPanelDesc { font-family: var(--font-inter), sans-serif; font-size: 15px; line-height: 1.55; margin-top: 16px; max-width: 420px; }
+.svcPanelDesc { font-family: var(--font-inter), sans-serif; font-size: 14px; line-height: 1.55; margin-top: 12px; max-width: 420px; }
 .svcPanelFoot {
-  display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px;
   font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
 }
 .svcPanelArrow {
-  flex: none; width: 48px; height: 48px; border-radius: 50%; background: #111; color: #fff;
+  flex: none; width: 40px; height: 40px; border-radius: 50%; background: #111; color: #fff;
   display: grid; place-items: center; font-size: 18px; font-family: var(--font-inter), sans-serif; letter-spacing: 0;
   transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
@@ -195,23 +195,23 @@
   color: var(--ink); margin: 14px 0 48px; max-width: 900px;
 }
 .statsGrid {
-  display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 1fr 1fr;
+  display: grid; grid-template-columns: 0.9fr 1fr 1fr; grid-template-rows: 1fr 1fr;
   gap: 1px; background: var(--line); border: 1px solid var(--line);
 }
 .statHero {
   grid-row: 1 / 3; background: var(--neon); color: #111;
-  padding: 36px; display: flex; flex-direction: column;
+  padding: 28px; display: flex; flex-direction: column;
 }
 .statHeroKicker { font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
 .statHeroNum {
   font-family: var(--font-serif), serif; font-weight: 400; font-variant-numeric: lining-nums;
-  font-size: clamp(96px, 13vw, 200px); line-height: 0.85; letter-spacing: -0.04em;
-  margin-top: auto; padding-top: 40px;
+  font-size: clamp(64px, 7.5vw, 120px); line-height: 0.85; letter-spacing: -0.04em;
+  margin-top: auto; padding-top: 24px;
 }
 .statHeroNum em { font-style: normal; }
-.statHeroLabel { font-family: var(--font-inter), sans-serif; font-weight: 600; font-size: 20px; margin-top: 18px; }
+.statHeroLabel { font-family: var(--font-inter), sans-serif; font-weight: 600; font-size: 17px; margin-top: 14px; }
 .statHeroNote { font-family: var(--font-inter), sans-serif; font-size: 14px; line-height: 1.5; margin-top: 6px; opacity: 0.75; }
-.stat { background: var(--surface); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 200px; }
+.stat { background: var(--surface); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 160px; }
 .statNum {
   font-family: var(--font-serif), serif; font-weight: 400; font-variant-numeric: lining-nums;
   font-size: clamp(48px, 5vw, 76px); line-height: 0.9; letter-spacing: -0.02em; color: var(--ink);
@@ -324,22 +324,22 @@
   .svcNum { font-size: 10px; }
   .svcName { font-size: 30px; }
   .svcDesc { font-size: 13px; }
-  .svcPanel { min-height: 300px; padding: 24px 22px; }
-  .svcPanelName { font-size: 44px; padding-top: 36px; }
-  .svcPanelArrow { width: 42px; height: 42px; }
+  .svcPanel { min-height: 210px; padding: 20px; }
+  .svcPanelName { font-size: 34px; padding-top: 24px; }
+  .svcPanelArrow { width: 36px; height: 36px; }
 }
 
 /* Stats: tablet and phone */
 @media (max-width: 900px) {
   .statsGrid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-  .statHero { grid-row: auto; grid-column: 1 / -1; min-height: 300px; }
+  .statHero { grid-row: auto; grid-column: 1 / -1; min-height: 200px; }
 }
 @media (max-width: 600px) {
   .stats { padding: 56px 16px; }
   .statsTitle { margin-bottom: 28px; }
-  .statHero { padding: 24px; min-height: 260px; }
-  .statHeroNum { font-size: 112px; }
-  .statHeroLabel { font-size: 18px; }
+  .statHero { padding: 20px; min-height: 180px; }
+  .statHeroNum { font-size: 72px; }
+  .statHeroLabel { font-size: 16px; }
   .stat { padding: 20px 16px; min-height: 160px; gap: 18px; }
   .statNum { font-size: 40px; }
   .statLabel { font-size: 12.5px; }
